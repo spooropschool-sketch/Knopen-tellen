@@ -36,7 +36,7 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-600.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="/fonts/inter-400.woff" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="/fonts/inter-600.woff" crossorigin>
-<link rel="stylesheet" href="/app.css?v=a8f26082">
+<link rel="stylesheet" href="/app.css?v=27b626f5">
 <link rel="preload" as="image" href="/img/hero-overzicht.webp" fetchpriority="high">
 <script data-goatcounter="https://countingbuttons.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -514,7 +514,7 @@
 </div>
 
 <script src="/model.js?v=b8be8ccd" data-model></script>
-<script src="/i18n/nl.js?v=f2dd830d"></script>
+<script src="/i18n/nl.js?v=4fcd1bf5"></script>
 <script>
 (function () {
   /* ================= landen, talen en gegevens ================= */
@@ -4518,7 +4518,9 @@ var TRK = {
     if (id === 'bud') {
       var chips = lvlOk() ? '<div class="tvr-chips">' + [1, 2, 3].map(function (n) { return '<button type="button" class="tvr-chip lvl" data-tvr-lvl="' + n + '"><b>' + esc(t1('lvl.' + n + '.n')) + '</b><span>' + esc(eur(lvlAmt(n))) + '</span></button>'; }).join('') + '</div>' : tvChipRow([1500, 2500, 3500, 5000]);
       /* testversie 8: "in geld van nu" staat achter het i'tje (Paul, 28 nov) */
-      var ibud = '<p class="tvr-h iq-p"><span>' + esc(t1('tv.h.bud')) + '</span><button type="button" class="ib iq-ib" data-tvr-ib aria-expanded="false" aria-label="' + esc(t1('ib.more')) + '">' + IB_SVG + '</button></p><p class="tvr-h tvr-more" hidden>' + esc(t1('tv.i.bud')) + '</p>';
+      /* ⓘ direct achter de zin en de uitleg in hetzelfde kadertje als overal in de app (Paul, 29 nov: uitlijning) */
+      var ibud = '<p class="tvr-h tvr-ibp"><span>' + esc(t1('tv.h.bud')) + '</span> <button type="button" class="ib" data-ib="bud" aria-controls="tvr-ibud" aria-expanded="false" aria-label="' + esc(t1('ib.more')) + '">' + IB_SVG + '</button></p>' +
+        '<div class="ipop" id="tvr-ibud" hidden><button type="button" class="ipop-x" aria-label="' + esc(t1('b.close')) + '"><span aria-hidden="true">✕</span></button><p class="hint">' + esc(t1('tv.i.bud')) + '</p></div>';
       return qq(state.opbouw ? 'tv.q.bud' : 'tv.q.budNow') + ibud + chips + tvField('budget', t1('tv.own'), t1('tv.pic.pm')) + tvNav(q);
     }
     if (id === 'cap') return qq('tv.q.cap') + hh('tv.h.cap') + tvChipRow(state.opbouw ? [0, 5000, 20000, 50000, 100000] : [50000, 150000, 300000, 500000, 750000]) + tvField('startkapitaal', t1('tv.own')) + tvNav(q);
@@ -4551,7 +4553,9 @@ var TRK = {
     el.scrollTop = 0;
     var hd = $('tvr-q'); if (hd) { try { hd.focus({ preventScroll: true }); } catch (e) {} }
   }
-  document.addEventListener('click', function (ev) { var b = ev.target.closest ? ev.target.closest('[data-tvr-ib]') : null; if (!b) return; var m = b.parentNode.nextElementSibling; if (!m) return; m.hidden = !m.hidden; b.setAttribute('aria-expanded', m.hidden ? 'false' : 'true'); if (!m.hidden) track('extra-info-bud'); });
+  /* de ⓘ bij het maandbedrag in de route werkt nu via de gewone ⓘ-afhandeling (meetpunt extra-info-bud) */
+  TRK['extra-info-bud'] = ['extra', 'Uitleg (ⓘ) geopend: maandbedrag in de route (versie 29)'];
+  TRK['extra-info-start'] = ['extra', 'Uitleg (ⓘ) geopend: startscherm (versie 29)'];
   var tvBasisOpen = false;
   document.addEventListener('toggle', function (ev) { if (ev.target && ev.target.id === 'tvh-fold') tvBasisOpen = ev.target.open; }, true);
   function tvOpenUi() {

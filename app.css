@@ -2762,3 +2762,13 @@ html[data-tvc="pp"] #step-2 .pcard .field.opb-q { display: none !important; }
 .pp-intro { grid-column: 1 / -1; margin: 0 0 4px; }
 html[data-tvc="curve"] .curve-f .ftop .pro-tag, html[data-tvc="curve"] .curve-f .curve-intro { display: none !important; }
 html[data-tvc="pp"] #step-2 .pcard .wk { border-top: 0 !important; margin-top: 0 !important; padding-top: 0 !important; }
+
+/* ⓘ direct achter de tekst, en een label dat niet past breekt zelf af in plaats van het label 'zelf invullen' of 'bron' naar een eigen regel te duwen (Paul, 29 nov 2026) */
+.tvr-ibp + .ipop { margin-top: 8px; }
+.field .ftop:has(> .ib-row):has(> .tag), .knob-top:has(> .ib-row):has(> .tag) { flex-wrap: nowrap; align-items: flex-start; }
+.field .ftop:has(> .ib-row):has(> .tag) > .tag, .knob-top:has(> .ib-row):has(> .tag) > .tag { margin-top: 1px; }
+/* een label dat afbreekt: twee gelijke regels, zodat de ⓘ niet alleen op de tweede regel komt; normale regelafstand */
+.field .ftop > .ib-row, .knob-top > .ib-row { line-height: 1.4; text-wrap: balance; }
+/* lange Pro-knoptekst (bv. Spaans op 320 px) breekt af in plaats van het slotje buiten beeld te duwen (gevonden 29 nov 2026) */
+html.tv3 .inl-pro, html.tv3 .wk-tog:has(.pro-tag) { white-space: normal; }
+html.tv3 .inl-pro > .pro-tag, html.tv3 .wk-tog:has(.pro-tag) > .pro-tag { flex: none; }
