@@ -200,7 +200,7 @@
             <div class="field opb-q" id="lvl-box"><span class="flabel" data-t="lvl.q"></span><div class="lvl" id="lvl" role="radiogroup" data-t-aria="lvl.q"></div><p class="hint" id="lvl-hint" data-t="lvl.hint"></p><p class="hint lvl-own" data-t="lvl.own"></p></div>
             <div class="field"><label for="q-budget"><span class="not-opb" data-t="f.budget"></span><span class="opb-q" data-t="f.budgetOpb"></span></label><div class="inrow"><input id="q-budget" type="text" inputmode="numeric" autocomplete="off" data-money="1" data-t-ph="q.budgetPh"><span class="unit" data-t="u.netMonth"></span></div></div>
             <div class="field curve-f"><div class="ftop"><span class="flabel" data-t="f.curve"></span><span class="pro-tag" data-pro="spend-curve"></span></div><p class="hint curve-intro" data-t="curve.intro"></p>
-              <div class="seg seg3" role="radiogroup" data-t-aria="f.curve"><label class="seg-opt"><input type="radio" name="q-uitgaveDaling" data-k="uitgaveDaling" value="0"><span><img class="curve-img" src="img/verloop-vlak.webp" alt=""><span data-t="curve.o0"></span><small class="curve-cap" data-cap="0"></small></span></label><label class="seg-opt"><input type="radio" name="q-uitgaveDaling" data-k="uitgaveDaling" value="1"><span><img class="curve-img" src="img/verloop-typisch.webp" alt=""><span data-t="curve.o1"></span><small class="curve-cap" data-cap="1"></small></span></label><label class="seg-opt"><input type="radio" name="q-uitgaveDaling" data-k="uitgaveDaling" value="2"><span><img class="curve-img" src="img/verloop-sterk.webp" alt=""><span data-t="curve.o2"></span><small class="curve-cap" data-cap="2"></small></span></label></div>
+              <div class="seg seg3 seg4" role="radiogroup" data-t-aria="f.curve"><label class="seg-opt"><input type="radio" name="q-uitgaveDaling" data-k="uitgaveDaling" value="0"><span><img class="curve-img" src="img/verloop-vlak.webp" alt=""><span data-t="curve.o0"></span><small class="curve-cap" data-cap="0"></small></span></label><label class="seg-opt"><input type="radio" name="q-uitgaveDaling" data-k="uitgaveDaling" value="1"><span><img class="curve-img" src="img/verloop-typisch.webp" alt=""><span data-t="curve.o1"></span><small class="curve-cap" data-cap="1"></small></span></label><label class="seg-opt"><input type="radio" name="q-uitgaveDaling" data-k="uitgaveDaling" value="2"><span><img class="curve-img" src="img/verloop-sterk.webp" alt=""><span data-t="curve.o2"></span><small class="curve-cap" data-cap="2"></small></span></label><label class="seg-opt"><input type="radio" name="q-uitgaveDaling" data-k="uitgaveDaling" value="3"><span><img class="curve-img" src="img/verloop-eigen.webp" alt=""><span data-t="curve.o3"></span><small class="curve-cap" data-cap="3"></small></span></label></div><div class="upr" id="upr"></div>
               <p class="zk-cap" id="curve-cap" hidden></p><p class="zk-d" id="curve-delta" hidden></p>
               <p class="hint" id="curve-hint"></p></div>
             <div class="field"><label for="q-startkapitaal"><span data-t="q.capital"></span> <span class="opt" data-t="q.optional"></span></label><div class="inrow"><input id="q-startkapitaal" type="text" inputmode="numeric" autocomplete="off" data-money="1" placeholder="0"><span class="unit" data-t="u.cur"></span></div></div>
@@ -782,13 +782,14 @@
   Object.keys(DEF).forEach(function (k) { state[k] = DEF[k]; });
   var names = { n1: '', n2: '' };
   /* lijsten naast de getallen: inkomen per periode (per partner) en extra potten */
-  var lists = { perP: [], perD: [], pots: [], debts: [], stud: [], oth: [], inl: [], big: [] };
+  var lists = { perP: [], perD: [], pots: [], debts: [], stud: [], oth: [], inl: [], big: [], upr: [] };
   function fin(v, lo, hi, d) { v = parseFloat(v); return isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d; }
   function cleanLists(o) {
-    var r = { perP: [], perD: [], pots: [], debts: [], stud: [], oth: [], inl: [], big: [] };
+    var r = { perP: [], perD: [], pots: [], debts: [], stud: [], oth: [], inl: [], big: [], upr: [] };
     /* eerst controleren of er lijsten zijn: een deellink zonder lijsten (o = undefined) liep hier vast, waardoor land en valuta uit de link niet werden overgenomen */
     if (!o || typeof o !== 'object') return r;
     (Array.isArray(o.big) ? o.big : []).slice(0, 3).forEach(function (x) { if (x) r.big.push({ a: fin(x.a, 0, 1e8, 0), f: fin(x.f, 18, 110, 60) }); });
+    (Array.isArray(o.upr) ? o.upr : []).slice(0, 3).forEach(function (x) { if (x) r.upr.push({ j: fin(x.j, 1, 60, 5), m: fin(x.m, 0, 1e5, 0) }); });   /* testversie 10: eigen uitgavenverloop */
     (Array.isArray(o.inl) ? o.inl : []).slice(0, 4).forEach(function (x) { if (x) r.inl.push({ a: fin(x.a, 18, 100, 30), m: fin(x.m, 0, 1e5, 0) }); });
     (Array.isArray(o.stud) ? o.stud : []).slice(0, 2).forEach(function (x) {
       r.stud.push(x ? { r: fin(x.r, 0, 1e8, 0), m: fin(x.m, 0, 1e6, 0), e: fin(x.e, 0, 2200, 0), i: fin(x.i, -1, 30, -1) } : { r: 0, m: 0, e: 0, i: -1 });
@@ -811,7 +812,7 @@
      naar inkomen van de eerste persoon tot het moment waarop de oude regel stopte, zodat de uitslag gelijk blijft */
   function loadNums(st, src) {
     Object.keys(DEF).forEach(function (k) { st[k] = DEF[k]; var v = src && src[k]; if (typeof v === 'number' && isFinite(v)) st[k] = v; });
-    if (st.uitgaveDaling !== 1 && st.uitgaveDaling !== 2) st.uitgaveDaling = 0;
+    if (st.uitgaveDaling !== 1 && st.uitgaveDaling !== 2 && st.uitgaveDaling !== 3) st.uitgaveDaling = 0;
     if (src && typeof src.werk === 'number' && src.werk > 0 && typeof src.werkP !== 'number') {
       st.werkP = src.werk; st.werkD = 0; st.autoWerk = 0;
       st.werkTotP = st.personen !== 1 ? Math.max(67, st.leeftijdPaul + 67 - st.leeftijdDiana) : 67;
@@ -1331,7 +1332,7 @@
   });
 
   /* ================= automatisch invullen en advies ================= */
-  var adv = null, last = null, altC90 = null;
+  var adv = null, last = null, altC90 = null, uprMax = null;
   /* levensstijlniveaus: richtbedrag per persoon per maand in geld van vandaag (NL 2025): Nibud-minimum alleenstaande, CBS-gemiddelde en bovenste inkomensgroepen omgerekend naar een alleenstaande */
   var LVL = [1750, 2450, 3900];
   function lvlOk() { return !!(CTRY[prefs.country] && CTRY[prefs.country].cur === 'EUR' && PLI[prefs.country]); }
@@ -1362,7 +1363,7 @@
     var p = {};
     Object.keys(DEF).forEach(function (k) { p[k] = isFinite(state[k]) ? state[k] : DEF[k]; });
     p.startkapitaal = capEff();
-    p.perP = lists.perP; p.perD = lists.perD; p.pots = lists.pots; p.debts = debtsList(); p.big = lists.big;
+    p.perP = lists.perP; p.perD = lists.perD; p.pots = lists.pots; p.debts = debtsList(); p.big = lists.big; p.uPer = lists.upr;
     p.inlRows = state.opbouw && bandOf(state.leeftijdPaul) === 0 ? lists.inl : []; p.inlBase = state.inleg;
     p.taxMode = isNL() ? 'nlbox3' : 'returns';
     if (isNL()) p.box3 = state.box3;
@@ -1485,9 +1486,10 @@
   /* Onder elke keuze van het uitgavenverloop staat het vermogen dat je daarbij nodig hebt (90% kans), plus het verschil met Vlak */
   function renderZeker() {
     var cap = $('curve-cap'), dl = $('curve-delta'); if (!cap || !dl) return;
-    var cd = state.uitgaveDaling === 1 || state.uitgaveDaling === 2 ? state.uitgaveDaling : 0, all = {}, ok = !!adv && state.budget > 0 && !!altC90;
-    if (ok) { [0, 1, 2].forEach(function (k) { all[k] = k === cd ? adv.c90 : altC90[k]; }); ok = [0, 1, 2].every(function (k) { return typeof all[k] === 'number'; }) && Math.min(all[0], all[1], all[2]) > 0; }
-    each('.curve-cap', function (e) { e.textContent = ok ? eur(all[+e.getAttribute('data-cap')]) : ''; });
+    var cd = state.uitgaveDaling === 1 || state.uitgaveDaling === 2 || state.uitgaveDaling === 3 ? state.uitgaveDaling : 0, all = {}, ok = !!adv && state.budget > 0 && !!altC90;
+    if (ok) { [0, 1, 2, 3].forEach(function (k) { all[k] = k === cd ? adv.c90 : altC90[k]; }); ok = [0, 1, 2].every(function (k) { return typeof all[k] === 'number'; }) && Math.min(all[0], all[1], all[2]) > 0; }
+    /* testversie 10: onder Eigen alleen een bedrag als er perioden zijn ingevuld */
+    each('.curve-cap', function (e) { var k = +e.getAttribute('data-cap'); e.textContent = ok && typeof all[k] === 'number' && (k !== 3 || lists.upr.length) ? eur(all[k]) : ''; });
     cap.hidden = dl.hidden = !ok;
     if (!ok) return;
     var d = all[0] - all[cd > 0 ? cd : 1];
@@ -2256,10 +2258,10 @@
   function hvCtx() {
     var st = {}, ports = {};
     Object.keys(DEF).forEach(function (k) { st[k] = isFinite(state[k]) ? state[k] : DEF[k]; });
-    st.perP = lists.perP; st.perD = lists.perD; st.pots = lists.pots; st.debts = debtsList(); st.big = lists.big;
+    st.perP = lists.perP; st.perD = lists.perD; st.pots = lists.pots; st.debts = debtsList(); st.big = lists.big; st.uPer = lists.upr;
     st.inlRows = state.opbouw && bandOf(state.leeftijdPaul) === 0 ? lists.inl : []; st.inlBase = state.inleg;
     [1, 2, 3, 4].forEach(function (i) { var ps = portStat(i); ports[i] = { w: ps.w, mu: ps.mu, sd: ps.sd }; });
-    return { st: st, cap: state.startkapitaal, nl: isNL(), pfUser: state.portfolio, autoIdx: autoIdx, ports: ports, alts: [0, 1, 2].filter(function (k) { return k !== state.uitgaveDaling; }) };
+    return { st: st, cap: state.startkapitaal, nl: isNL(), pfUser: state.portfolio, autoIdx: autoIdx, ports: ports, alts: [0, 1, 2].concat(lists.upr.length ? [3] : []).filter(function (k) { return k !== state.uitgaveDaling; }) };
   }
   /* Elke berekening krijgt een eigen nummer. De hoofduitslag gebruikt alleen het antwoord op de laatste vraag;
      scenario's rekenen in dezelfde worker mee zonder de hoofduitslag te verstoren. */
@@ -2310,7 +2312,7 @@
     applyNames();
     syncInputs();
     heavy(hvCtx(), function (res) {
-      adv = res.adv; altC90 = res.altC90; autoInfo = res.autoInfo; autoIdx = res.autoIdx; curSucc = res.curSucc; max90 = res.max90;
+      adv = res.adv; altC90 = res.altC90; uprMax = typeof res.uprMax === 'number' ? res.uprMax : null; autoInfo = res.autoInfo; autoIdx = res.autoIdx; curSucc = res.curSucc; max90 = res.max90;
       finishUpdate();
       /* na de eerste uitslag: de kaart en de grafiek uitrekenen en dan pas alles onder de kop laten zien */
       if (!firstDone) { firstDone = true; setTimeout(function () { scheduleSim(true); document.documentElement.classList.remove('is-boot'); }, 0); }
@@ -2654,7 +2656,7 @@ var TRK = {
     var base = location.origin + location.pathname, o = { s: d, c: prefs.country, u: prefs.cur };
     /* alle lijsten gaan mee, ook studieschuld, overige schulden en 'later meer opzij'. De cijfers staan achter het hekje:
        dat deel van een adres blijft in de browser en gaat niet mee naar de server. */
-    var Ls = { perP: lists.perP, perD: lists.perD, pots: lists.pots, debts: debtsList(), stud: lists.stud, oth: lists.oth, inl: lists.inl, big: lists.big };
+    var Ls = { perP: lists.perP, perD: lists.perD, pots: lists.pots, debts: debtsList(), stud: lists.stud, oth: lists.oth, inl: lists.inl, big: lists.big, upr: lists.upr };
     if (Object.keys(Ls).some(function (k) { return Ls[k] && Ls[k].length; })) o.l = Ls;
     return base + '#plan=' + b64u(JSON.stringify(o));
   }
@@ -3115,7 +3117,7 @@ var TRK = {
       return state['werk' + s] > 0 ? money(state['werk' + s]) + '/m until ' + ag(state['werkTot' + s]) : 'none';
     }
     L.push('People: ' + state.personen, 'Age: ' + both(state.leeftijdPaul, state.leeftijdDiana),
-      'Monthly budget: ' + money(state.budget), 'Spending path: ' + ['flat', 'typical (-1% a year from 65)', 'falling faster (-2% a year from 65)'][state.uitgaveDaling || 0], 'Savings: ' + money(state.startkapitaal) + (state.startkapitaal > 0 ? '' : ' (using 90% capital ' + money(capEff()) + ')'),
+      'Monthly budget: ' + money(state.budget), 'Spending path: ' + ['flat', 'typical (-1% a year from 65)', 'falling faster (-2% a year from 65)', 'own periods ' + JSON.stringify(lists.upr)][state.uitgaveDaling || 0], 'Savings: ' + money(state.startkapitaal) + (state.startkapitaal > 0 ? '' : ' (using 90% capital ' + money(capEff()) + ')'),
       'State pension: ' + both(state.aowAanP !== 0 ? money(state.spP) + ' from ' + ag(state.aowPaul) : 'off', state.aowAanD !== 0 ? money(state.spD) + ' from ' + ag(state.aowDiana) : 'off'),
       'Pension: ' + both(state.pensAanP !== 0 ? money(state.pensioenPaul) + ' from ' + ag(state.pensioenLeeftijd) : 'off', state.pensAanD !== 0 ? money(state.pensioenDiana) + ' from ' + ag(state.pensioenLeeftijdDiana) : 'off'),
       'Work income (net): ' + both(wk('P'), wk('D')));
@@ -3874,6 +3876,52 @@ var TRK = {
   ['inleg', 'budget', 'stop'].forEach(function (k) { TRK['extra-step-' + k] = ['extra', 'Uitkomstkaart: plus/min ' + k]; });
 
 
+  /* ================= eigen uitgavenverloop (testversie 10, Paul 1 dec) =================
+     Vaste perioden met een eigen maandbedrag, vanaf het stoppen met werken (opbouw) of vanaf nu. Daarna geldt het maandbudget;
+     dat bedrag zoekt de app (haalbaar). De keuze Eigen zit op slot (Pro), net als Typisch en Sterk dalend; de perioden kun je
+     wel invullen, en onder Eigen zie je dan wat je ermee nodig hebt. */
+  TRK['extra-upr-add'] = ['extra', 'Eigen uitgavenverloop: periode toegevoegd'];
+  var uprSig = '';
+  function uprRender(force) {
+    var host = $('upr'); if (!host) return;
+    var sig = [prefs.lang, prefs.cur, state.opbouw, state.budget, uprMax, JSON.stringify(lists.upr)].join('|');
+    if (!force && sig === uprSig) return; uprSig = sig;
+    var R = lists.upr;
+    if (!R.length) { host.innerHTML = '<button type="button" class="btn ghost sm" id="upr-add">' + esc(t1('upr.start')) + '</button>'; return; }
+    host.innerHTML = '<span class="flabel">' + esc(t1(state.opbouw ? 'upr.hStop' : 'upr.hNow')) + '</span>' +
+      R.map(function (r, i) {
+        var A = 'data-upr="' + i + '"';
+        return '<div class="inl-row upr-row"><span>' + esc(t1(i ? 'upr.then' : 'upr.first')) + '</span>' +
+          '<input type="text" inputmode="numeric" maxlength="2" class="inl-a" ' + A + ' data-f="j" value="' + r.j + '" aria-label="' + esc(t1('upr.years')) + '"><span>' + esc(t1('u.years')) + '</span>' +
+          numIn('upr-m-' + i, A + ' data-f="m" aria-label="' + esc(t1('upr.amount')) + '"', r.m, true) + '<span class="unit">' + esc(t1('u.netMonth', { cur: curSym() })) + '</span>' +
+          '<button type="button" class="per-x" data-upr-del="' + i + '" aria-label="' + esc(t1('upr.del')) + '">✕</button></div>';
+      }).join('') +
+      '<p class="upr-rest">' + esc(state.budget > 0 ? t1('upr.rest', { b: eur(state.budget) }) : t1('upr.restEmpty')) + '</p>' +
+      (state.budget > 0 && uprMax !== null ? '<p class="upr-max">' + esc(t1('upr.max', { a: eur(Math.min(uprMax, state.budget * 10)), b: eur(state.budget) })) + '</p>' : '') +
+      (R.length < 3 ? '<button type="button" class="btn ghost sm" id="upr-add">' + esc(t1('upr.add')) + '</button>' : '') +
+      '<p class="hint">' + esc(t1('upr.hint')) + '</p>';
+  }
+  document.addEventListener('input', function (ev) {
+    var e = ev.target, a = e.getAttribute ? e.getAttribute('data-upr') : null; if (a == null) return;
+    var r = lists.upr[parseInt(a, 10)]; if (!r) return;
+    if (e.getAttribute('data-f') === 'j') { var v = parseInt(String(e.value).replace(/\D/g, ''), 10); if (!(v >= 1 && v <= 60)) return; r.j = v; }
+    else { var m = e.value === '' ? 0 : numOf(e); if (!isFinite(m)) return; r.m = Math.max(0, m); }
+    uprSig = [prefs.lang, prefs.cur, state.opbouw, state.budget, uprMax, JSON.stringify(lists.upr)].join('|');
+    persist(); updateSoon();
+  });
+  document.addEventListener('click', function (ev) {
+    if (!ev.target.closest) return;
+    if (ev.target.closest('#upr-add')) {
+      var last = lists.upr[lists.upr.length - 1];
+      lists.upr.push({ j: 5, m: last ? last.m : Math.max(0, Math.round((state.budget || 0) * 0.75 / 100) * 100) });
+      track('extra-upr-add'); uprRender(true); persist(); update();
+      var n = $('upr-m-' + (lists.upr.length - 1)); if (n) n.focus();
+      return;
+    }
+    var d = ev.target.closest('[data-upr-del]');
+    if (d) { lists.upr.splice(parseInt(d.getAttribute('data-upr-del'), 10), 1); uprRender(true); persist(); update(); }
+  });
+
   /* sparen per periode (18-34, gratis): "vanaf [leeftijd] [bedrag] per maand opzij". Bij 35-49 alleen een Pro-knop. */
   TRK['extra-inl-period'] = ['extra', 'Sparen per periode: stap toegevoegd'];
   function inlAt(age) {
@@ -3923,8 +3971,8 @@ var TRK = {
     if (ev.target.closest('.inl-pro')) { ev.preventDefault(); ev.stopPropagation(); plOpen('period'); $('pl-why').textContent = t1('inl.proWhy'); }
   });
   var finishUpdate20d = finishUpdate;
-  finishUpdate = function () { finishUpdate20d(); inlRender(false); };
-  inlRender(true);
+  finishUpdate = function () { finishUpdate20d(); inlRender(false); uprRender(false); };
+  inlRender(true); uprRender(true);
 
 
   /* leeftijdsgrens: wie in het welkomstscherm 18-34 koos, kan hooguit 34 invullen; bij 35-49 hooguit 49. Ouder? Dan kies je een andere groep. */
@@ -4242,7 +4290,7 @@ var TRK = {
     return {
       pers: '' + s.personen, age: s.leeftijdPaul + '|' + s.leeftijdDiana, bud: s.budget + '|' + s.levend, cap: '' + s.startkapitaal, inl: '' + s.inleg, stop: '' + s.stopLeeftijd,
       work: s.opbouw ? '' : wk, sp: s.spP + '|' + s.spD + (flat ? '' : '|' + s.aowPaul + '|' + s.aowDiana), pen: s.pensioenPaul + '|' + s.pensioenDiana + '|' + s.pensAanP + '|' + s.pensAanD + '|' + s.pensioenLeeftijd + '|' + s.pensioenLeeftijdDiana,
-      nm: s.geslP + '|' + s.geslD, curve: String(s.uitgaveDaling), per: j(lists.inl), pp: s.inlegD + (s.opbouw ? '|' + wk : ''),
+      nm: s.geslP + '|' + s.geslD, curve: String(s.uitgaveDaling) + j(lists.upr), per: j(lists.inl), pp: s.inlegD + (s.opbouw ? '|' + wk : ''),
       sp2: (flat ? s.aowPaul + '|' + s.aowDiana + '|' : '') + s.aowAanP + '|' + s.aowAanD,
       pot: j(lists.pots), debt: j(lists.debts) + j(lists.stud) + j(lists.oth), big: j(lists.big),
       mix: '' + s.portfolio, tax: s.box3 + '|' + s.taxRate + '|' + s.taxAllow, run: s.eindleeftijd + '|' + s.restkapitaal + '|' + s.eindDiana, aan: s.inflatie + '|' + s.kosten

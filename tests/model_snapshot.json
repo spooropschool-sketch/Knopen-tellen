@@ -39,7 +39,8 @@
    },
    "autoIdx": 1,
    "curSucc": 0.99025,
-   "max90": 3216
+   "max90": 3216,
+   "uprMax": null
   }
  },
  "2 stel 60/58 met pensioen": {
@@ -82,7 +83,8 @@
    },
    "autoIdx": 1,
    "curSucc": 0.99825,
-   "max90": 3945
+   "max90": 3945,
+   "uprMax": null
   }
  },
  "3 opbouw, 27, legt 600 opzij": {
@@ -125,7 +127,8 @@
    },
    "autoIdx": 3,
    "curSucc": 0.69825,
-   "max90": 2287
+   "max90": 2287,
+   "uprMax": null
   }
  },
  "4 opbouw, stel 42/40": {
@@ -168,7 +171,8 @@
    },
    "autoIdx": 3,
    "curSucc": 0.69025,
-   "max90": 3238
+   "max90": 3238,
+   "uprMax": null
   }
  },
  "5 ander land, belasting op rendement": {
@@ -211,7 +215,8 @@
    },
    "autoIdx": 2,
    "curSucc": 0.4745,
-   "max90": 2281
+   "max90": 2281,
+   "uprMax": null
   }
  },
  "6 potten: bedrag ineens en per maand": {
@@ -254,7 +259,8 @@
    },
    "autoIdx": 3,
    "curSucc": 0.08475,
-   "max90": 2357
+   "max90": 2357,
+   "uprMax": null
   }
  },
  "7 schuld buiten het budget": {
@@ -297,7 +303,8 @@
    },
    "autoIdx": 3,
    "curSucc": 0.243,
-   "max90": 2215
+   "max90": 2215,
+   "uprMax": null
   }
  },
  "8 dalende uitgaven (typisch)": {
@@ -340,7 +347,8 @@
    },
    "autoIdx": 1,
    "curSucc": 0.99875,
-   "max90": 3342
+   "max90": 3342,
+   "uprMax": null
   }
  }
 }

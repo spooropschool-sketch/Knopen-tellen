@@ -30,7 +30,7 @@ function runModel(p) {
   /* uitgavenverloop: reële daling van de uitgaven per jaar (in %) vanaf 65 jaar, of vanaf nu als iemand al ouder is
      (het ingevulde budget is wat je nu uitgeeft); bij twee personen telt de oudste. 0 = vlak (zoals voor versie 11).
      'fac' is de factor op het maandbudget per jaar, 'spend' het maandbudget per jaar. */
-  var uRaw = parseFloat(p.uitgaveDaling), uDec = (isFinite(uRaw) ? Math.max(0, Math.min(5, uRaw)) : 0) / 100, uRef = two ? Math.max(ageP, ageD) : ageP, uStart = Math.max(p.uitgaveVan || 65, uRef);
+  var uOwn = p.uitgaveDaling === 3 && Array.isArray(p.uPer) && p.uPer.length > 0, uRaw = uOwn || p.uitgaveDaling === 3 ? 0 : parseFloat(p.uitgaveDaling), uDec = (isFinite(uRaw) ? Math.max(0, Math.min(5, uRaw)) : 0) / 100, uRef = two ? Math.max(ageP, ageD) : ageP, uStart = Math.max(p.uitgaveVan || 65, uRef);
   /* schulden: een vaste maandlast in euro's tot het einde van de looptijd, plus eventueel een aflossingsvrij bedrag dat aan het
      einde in één keer uit het vermogen gaat. In geld van vandaag wordt de maandlast elk jaar iets lichter.
      'debtM' = kosten per jaar; 'debtL' = eenmalig bedrag per jaar (aflossingsvrij); 'debtIn' = het deel van de maandlasten
@@ -53,8 +53,15 @@ function runModel(p) {
     if (tq >= 0 && tq < N) debtL[tq] += q.a;
   });
   function baseOf(bud) { return Math.max(0, bud - debtIn); }
+  /* eigen uitgavenverloop (testversie 10, Paul 1 dec): vaste perioden met een eigen maandbedrag, te tellen vanaf het stoppen met
+     werken (opbouw) of vanaf nu. Na de laatste vaste periode geldt het maandbudget; dat is het bedrag dat de app zoekt (haalbaar). */
+  var uT0 = p.opbouw ? Math.max(0, (p.stopLeeftijd > 0 ? p.stopLeeftijd : (p.pensioenLeeftijd || 67)) - ageP) : 0, uFix = [];
+  if (uOwn) { var uAcc = 0; p.uPer.slice(0, 3).forEach(function (r) { var j = Math.max(0, Math.round(+r.j || 0)), m = Math.max(0, +r.m || 0); if (j > 0) { uFix.push({ to: uAcc + j, m: m }); uAcc += j; } }); }
+  function fixAt(t) { var u = t - uT0; for (var q = 0; q < uFix.length; q++) if (u < uFix[q].to - 1e-9) return uFix[q].m; return null; }
   var fac = [], spend = [];
-  for (var uy = 0; uy < N; uy++) { fac.push(Math.pow(1 - uDec, Math.max(0, uRef + uy - uStart))); spend.push(baseOf(p.budget) * fac[uy] + debtM[uy] / 12); }
+  for (var uy = 0; uy < N; uy++) fac.push(Math.pow(1 - uDec, Math.max(0, uRef + uy - uStart)));
+  function budOf(t, bud) { var fx = uFix.length ? fixAt(t) : null; return fx === null ? bud : fx; }
+  for (uy = 0; uy < N; uy++) spend.push(baseOf(budOf(uy, p.budget)) * fac[uy] + debtM[uy] / 12);
 
   function clamp01(x) { return Math.max(0, Math.min(1, x)); }
   /* deel van het levensjaar [age, age+1) dat binnen [a, b) valt */
@@ -118,9 +125,9 @@ function runModel(p) {
   }
   /* tijdens het sparen (opbouw) betaal je de maandlast uit je inkomen; die telt pas mee vanaf de pensioenleeftijd */
   function drawAt(t, budget) {
-    if (!p.opbouw) return 12 * baseOf(budget) * fac[t] + debtM[t] + debtL[t] - inc[t];
+    if (!p.opbouw) return 12 * baseOf(budOf(t, budget)) * fac[t] + debtM[t] + debtL[t] - inc[t];
     var f = ovl(ageP + t, -1e9, stopAge);
-    return f * (-12 * saveAt(ageP + t)) + (1 - f) * (12 * baseOf(budget) * fac[t] + debtM[t] - inc[t]) + debtL[t];
+    return f * (-12 * saveAt(ageP + t)) + (1 - f) * (12 * baseOf(budOf(t, budget)) * fac[t] + debtM[t] - inc[t]) + debtL[t];
   }
 
   function feasible(K0, budget) {
@@ -267,11 +274,11 @@ function hvRun(X) {
     });
     return best;
   }
-  function maxBud(m0) {
+  function maxBud(m0, dec) {
     var best = 0;
     [1, 2, 3].forEach(function (i) {
       var pf = X.ports[i];
-      function q(b) { var p = prm({ budget: b, skipMax: true, bruto: pf.mu * 100, spaarDeel: pf.w[2] * 100 }); return simQuick(runModel(p), pf, p).succ; }
+      function q(b) { var o = { budget: b, skipMax: true, bruto: pf.mu * 100, spaarDeel: pf.w[2] * 100 }; if (typeof dec === 'number') o.uitgaveDaling = dec; var p = prm(o); return simQuick(runModel(p), pf, p).succ; }
       if (best > 0 && q(best + 1) < 0.9) return;
       var lo = best > 0 ? best + 1 : 0, hi = Math.max(m0.maxBudget, lo * 1.5, 100), g = 0;
       while (q(hi) >= 0.9 && g++ < 6) { lo = hi; hi *= 1.5; }
@@ -307,7 +314,9 @@ function hvRun(X) {
   if (!X.pfUser) { autoInfo = pick(); autoIdx = autoInfo.idx; }
   var m = runModel(prm());
   var succ = simQuick(m, X.ports[eff()], prm()).succ;
-  return { adv: adv, altC90: altC90, autoInfo: autoInfo, autoIdx: autoIdx, curSucc: succ, max90: X.st.budget > 0 ? maxBud(m) : 0 };
+  /* testversie 10: eigen uitgavenverloop. Het maandbudget na de vaste perioden dat met 90% kans haalbaar is */
+  var uprMax = X.st.budget > 0 && X.st.uitgaveDaling !== 3 && X.st.uPer && X.st.uPer.length ? maxBud(runModel(prm({ uitgaveDaling: 3 })), 3) : null;
+  return { adv: adv, altC90: altC90, autoInfo: autoInfo, autoIdx: autoIdx, curSucc: succ, max90: X.st.budget > 0 ? maxBud(m) : 0, uprMax: X.st.uitgaveDaling === 3 ? null : uprMax };
 }
 
 if (typeof module !== 'undefined') module.exports = runModel;

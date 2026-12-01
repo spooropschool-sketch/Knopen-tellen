@@ -293,6 +293,7 @@ h2.more { font-size: 13px; font-weight: 600; letter-spacing: 0.09em; text-transf
   .seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-self: stretch; }
   .seg.seg3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .seg.seg3 .seg-opt span { padding: 12px 4px; }
+  .seg.seg4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* testversie 10: vier keuzes in het uitgavenverloop, twee per rij */
   .seg-opt span { padding: 12px 10px; text-align: center; font-size: 14px; }
   input[type="range"] { height: 40px; }
   .fold > summary { padding: 12px 14px; }
@@ -2772,3 +2773,19 @@ html[data-tvc="pp"] #step-2 .pcard .wk { border-top: 0 !important; margin-top: 0
 /* lange Pro-knoptekst (bv. Spaans op 320 px) breekt af in plaats van het slotje buiten beeld te duwen (gevonden 29 nov 2026) */
 html.tv3 .inl-pro, html.tv3 .wk-tog:has(.pro-tag) { white-space: normal; }
 html.tv3 .inl-pro > .pro-tag, html.tv3 .wk-tog:has(.pro-tag) > .pro-tag { flex: none; }
+
+/* testversie 10: eigen uitgavenverloop */
+.upr { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.upr:empty { display: none; }
+.upr .btn.ghost { align-self: flex-start; }
+.upr-row { display: grid; grid-template-columns: auto 64px minmax(0, 1fr) 40px; align-items: center; gap: 6px 8px; }
+.upr-row > span:first-child { grid-column: 1; grid-row: 1; }
+.upr-row .inl-a { grid-column: 2; grid-row: 1; width: 64px; }
+.upr-row > span:nth-child(3) { grid-column: 3; grid-row: 1; }
+.upr-row .per-x { grid-column: 4; grid-row: 1; }
+.upr-row input[data-money] { grid-column: 1 / 4; grid-row: 2; width: 100%; }
+.upr-row .unit { grid-column: 1 / 5; grid-row: 3; margin-top: -2px; font-size: 13px; }
+.upr-row + .upr-row { padding-top: 10px; border-top: 1px solid var(--line); }
+html.is-calc .upr-max { opacity: .55; }
+.upr-rest { margin: 0; font-size: 14px; font-weight: 600; color: var(--ink); }
+.upr-max { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--accent-soft); font-size: 14px; font-weight: 600; color: var(--ink); }

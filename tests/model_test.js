@@ -144,6 +144,16 @@ const PROPS = [
   ['13 grote uitgave later: verlaagt het haalbare budget; een leeftijd in het verleden telt niet mee', c => {
     const p = P(c), basis = run(c), met = run(c, { big: [{ a: 50000, f: Math.ceil(p.leeftijdPaul) + 3 }] }), oud = run(c, { big: [{ a: 50000, f: Math.floor(p.leeftijdPaul) - 2 }] });
     check('13', c, met.maxBudget < basis.maxBudget && met.req0 >= basis.req0 && JSON.stringify(oud.draws) === JSON.stringify(basis.draws), Math.round(met.maxBudget) + ' vs ' + Math.round(basis.maxBudget));
+  }],
+  /* geen van de gevallen heeft een schuld die al in het budget zit, dus het maandbedrag van de periode is precies het ingevulde bedrag */
+  ['14 eigen uitgavenverloop: zonder perioden gelijk aan Vlak; eerst minder uitgeven maakt daarna meer haalbaar; de eerste periode begint bij het stoppen', c => {
+    const p = P(c), vlak = run(c, { uitgaveDaling: 0 }), leeg = run(c, { uitgaveDaling: 3, uPer: [] }), lager = Math.round(p.budget * 0.5);
+    const eigen = run(c, { uitgaveDaling: 3, uPer: [{ j: 5, m: lager }] });
+    const t0 = p.opbouw ? Math.max(0, (p.stopLeeftijd > 0 ? p.stopLeeftijd : (p.pensioenLeeftijd || 67)) - p.leeftijdPaul) : 0;
+    const per = Math.round(eigen.spend[Math.min(eigen.N - 1, t0)] - eigen.debtM[Math.min(eigen.N - 1, t0)] / 12), na = Math.min(eigen.N - 1, t0 + 5);
+    check('14', c, JSON.stringify(leeg.draws) === JSON.stringify(vlak.draws) && eigen.maxBudget >= vlak.maxBudget - 1e-6 &&
+      (eigen.N <= t0 || per === lager) && (na <= t0 + 4 || Math.abs(eigen.spend[na] - vlak.spend[na]) < 1e-6),
+      Math.round(eigen.maxBudget) + ' vs ' + Math.round(vlak.maxBudget));
   }]
 ];
 
