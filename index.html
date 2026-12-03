@@ -519,7 +519,7 @@
 </div>
 
 <script src="/model.js?v=b8be8ccd" data-model></script>
-<script src="/i18n/en.js?v=4a4a8fd7"></script>
+<script src="/i18n/en.js?v=421dff96"></script>
 <script>
 (function () {
   /* ================= landen, talen en gegevens ================= */
@@ -4186,19 +4186,23 @@ var TRK = {
   KOFI = '';   /* testversie 6: geen koffie-opties */
   /* testversie 6: Pro-functies tonen een slotje in plaats van het woord Pro */
   function tvLock(open) { return '<span class="tv-lock' + (open ? ' is-open' : '') + '" role="img" title="' + esc(t1('pro.tip')) + '" aria-label="' + esc(t1('pro.tip')) + '">' + (open ? PL_OPEN : PL_LOCK) + '</span>'; }
-  function tvFresh() { return { on: 0, step: 0, done: {}, led: {}, base: null, baseSp: 0, tot: null, jobs: {}, closed: 0, fin: 0, last: 0, ctx: '', stopAuto: 0, hint: 0, snap: null, vf: {} }; }
+  function tvFresh() { return { on: 0, step: 0, done: {}, led: {}, base: null, baseSp: 0, tot: null, jobs: {}, closed: 0, fin: 0, last: 0, ctx: '', stopAuto: 0, hint: 0, snap: null, vf: {}, pf: 1 }; }
   var tv = tvFresh();
   (function () {
     try {
       var o = JSON.parse(localStorage.getItem(TVKEY) || 'null'); if (!o || typeof o !== 'object') return;
-      ['on', 'step', 'closed', 'fin', 'last', 'seen', 'baseSp', 'base', 'tot', 'stopAuto', 'hint'].forEach(function (k) { if (typeof o[k] === 'number' && isFinite(o[k])) tv[k] = o[k]; });
+      ['on', 'step', 'closed', 'fin', 'last', 'seen', 'baseSp', 'base', 'tot', 'stopAuto', 'hint', 'pf'].forEach(function (k) { if (typeof o[k] === 'number' && isFinite(o[k])) tv[k] = o[k]; });
       ['done', 'led', 'jobs', 'snap', 'vf'].forEach(function (k) { if (o[k] && typeof o[k] === 'object') tv[k] = o[k]; });
       if (typeof o.ctx === 'string') tv.ctx = o.ctx;
+      if (typeof o.pf !== 'number') tv.pf = 0;   /* telling van voor 3 dec 2026: nog niet omgezet (zie hieronder) */
       /* testversie 6, ronde 3: het scherm Beleggen, belasting en looptijd is gesplitst; wat er al stond verhuist mee */
       if (tv.snap && typeof tv.snap.basis === 'string' && tv.snap.nm === undefined) { var ob2 = tv.snap.basis.split('|'); if (ob2.length >= 4) { tv.snap.nm = ob2.slice(0, 2).join('|'); tv.snap.basis = ob2.slice(2).join('|'); } }
       if (tv.vf.basis) { tv.vf.curve = tv.vf.per = 1; delete tv.vf.basis; }   /* testversie 8: basis is gesplitst */
       if (tv.led.basis !== undefined) { tv.led.curve = (tv.led.curve || 0) + tv.led.basis; delete tv.led.basis; }
       if (tv.led.bel !== undefined) { tv.led.mix = (tv.led.mix || 0) + tv.led.bel; delete tv.led.bel; }
+      /* 3 dec 2026 (Paul): telde bij de start alleen het staatspensioen, dan hoort het verschil van alleen of met partner bij dat staatspensioen.
+         Eenmalig voor wie al een telling had: de regel AOW liet € 1.580 zien terwijl je met z'n tweeën was (en de partner "goed voor € 580"). */
+      if (!tv.pf) { if (tv.baseSp && tv.led.pers && tv.base !== null) { tv.base = Math.max(0, tv.base + tv.led.pers); delete tv.led.pers; } tv.pf = 1; }
       if (tv.snap && typeof tv.snap.bel === 'string') { var ob = tv.snap.bel.split('|'); tv.snap.mix = ob[0]; tv.snap.tax = ob.slice(1, 4).join('|'); tv.snap.run = ob.slice(4).join('|'); delete tv.snap.bel; }
     } catch (e) {}
   })();
@@ -4291,6 +4295,8 @@ var TRK = {
         if (d !== 0) {
           var id = ch.length ? (ch.indexOf(tvChg) >= 0 ? tvChg : ch[0]) : '';
           if (!id && Math.abs(d) <= 10) tv.base = Math.max(0, tv.base + d);   /* afronding van de zoektocht naar het bedrag, geen wijziging van jou */
+          /* alleen of met partner, zolang verder alleen het staatspensioen meetelt: dat verschil ís het staatspensioen (3 dec 2026) */
+          else if (id === 'pers' && tv.baseSp && Object.keys(tv.led).every(function (k) { return k === 'pers' || !tv.led[k]; })) { tv.base = Math.max(0, tv.base + d + (tv.led.pers || 0)); delete tv.led.pers; }
           else tv.led[id || 'oth'] = (tv.led[id || 'oth'] || 0) + d;
           tv.tot = T;
         }
@@ -5038,7 +5044,7 @@ var TRK = {
     /* ronde 4: waar een vast staatspensioen bestaat, staat de knoop er altijd, ook als er nog niets van meetelt; anders is het scherm met ingangsleeftijd en aan/uit niet te bereiken */
     /* versie 26.1: de bovenste knoop opent het scherm van het staatspensioen en heet daar dus ook naar, in elke leeftijdsgroep.
        Telde er bij de start al meer mee (eerder ingevuld, of na een andere leeftijdsgroep), dan zegt de regel eronder dat. */
-    if (spFlat()) h += kRow({ act: 'c:sp2', cls: 'done', ic: tvKnoop(7), t: cap1(spName()), s: join(tv.base > 0 ? join(t1('tv.v.pm', { v: eur(tv.base) }), t1(tv.baseSp ? 'tv.row.auto' : 'tv.row.had')) : t1('tv.cs.sp2'), adds(tv.led.sp2 || 0)), st: 'ok' });
+    if (spFlat()) h += kRow({ act: 'c:sp2', cls: 'done', ic: tvKnoop(7), t: cap1(spName()), s: join(tv.base > 0 ? join(t1(tv.baseSp && two() ? 'tv.v.pm2' : 'tv.v.pm', { v: eur(tv.base) }), t1(tv.baseSp ? 'tv.row.auto' : 'tv.row.had')) : t1('tv.cs.sp2'), adds(tv.led.sp2 || 0)), st: 'ok' });
     else if (tv.base > 0) h += '<div class="tvh-row fix">' + tvKnoop(7) + '<span class="tvh-tx"><b>' + esc(t1('tv.fin.had')) + '</b><span>' + esc(t1('tv.v.pm', { v: eur(tv.base) })) + '</span></span></div>';   /* zonder vast staatspensioen: alleen ter info, het staatspensioen is daar een eigen knoop */
     S.forEach(function (q, i) {
       var done = !!tv.done[q.id], parked = q.job && !done && tv.jobs[q.id], d = tv.led[q.id] || 0;
