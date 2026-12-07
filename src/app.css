@@ -2780,3 +2780,11 @@ html.tv3 .inl-pro > .pro-tag, html.tv3 .wk-tog:has(.pro-tag) > .pro-tag { flex: 
 .tvh-x { position: absolute; top: 4px; right: 4px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font: inherit; font-size: 16px; line-height: 1; cursor: pointer; }
 .tvh-x:hover { background: var(--surface2); color: var(--ink); }
 .tvh-x:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* testversie 9, rondgang 18-jarige: ingevulde knopen bovenin de route zijn aantikbaar; het tikvlak is ruimer dan de knoop (46 px) */
+.tvr-dots .tvr-go { flex: 0 1 20px; min-width: 11px; aspect-ratio: 1; position: relative; display: block; padding: 0; margin: 0; border: 0; background: none; color: inherit; font: inherit; border-radius: 50%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tvr-dots .tvr-go .tvr-dot { width: 100%; height: 100%; }
+.tvr-dots button.tvr-go::after { content: ""; position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; transform: translate(-50%, -50%); border-radius: 50%; }
+.tvr-dots button.tvr-go:hover .tvr-dot, .tvr-dots button.tvr-go:focus-visible .tvr-dot { outline: 2px solid var(--accent); outline-offset: 1px; }
+.tvr-dots button.tvr-go:focus-visible { outline: none; }
+.tvr-dots span.tvr-go { cursor: default; }

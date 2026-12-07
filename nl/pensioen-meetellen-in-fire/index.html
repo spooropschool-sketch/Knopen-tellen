@@ -36,7 +36,7 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-600.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="/fonts/inter-400.woff" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="/fonts/inter-600.woff" crossorigin>
-<link rel="stylesheet" href="/app.css?v=42dfa5e3">
+<link rel="stylesheet" href="/app.css?v=01360d1f">
 <link rel="preload" as="image" href="/img/hero-overzicht.webp" fetchpriority="high">
 <script data-goatcounter="https://countingbuttons.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -514,7 +514,7 @@
 </div>
 
 <script src="/model.js?v=b8be8ccd" data-model></script>
-<script src="/i18n/nl.js?v=1a64877a"></script>
+<script src="/i18n/nl.js?v=93325882"></script>
 <script>
 (function () {
   /* ================= landen, talen en gegevens ================= */
@@ -4203,6 +4203,7 @@ var TRK = {
       ['on', 'step', 'closed', 'fin', 'last', 'seen', 'baseSp', 'base', 'tot', 'stopAuto', 'hint'].forEach(function (k) { if (typeof o[k] === 'number' && isFinite(o[k])) tv[k] = o[k]; });
       ['done', 'led', 'jobs', 'snap', 'vf'].forEach(function (k) { if (o[k] && typeof o[k] === 'object') tv[k] = o[k]; });
       if (typeof o.ctx === 'string') tv.ctx = o.ctx;
+      if (typeof o.penY === 'string') tv.penY = o.penY;
       /* testversie 6, ronde 3: het scherm Beleggen, belasting en looptijd is gesplitst; wat er al stond verhuist mee */
       if (tv.snap && typeof tv.snap.basis === 'string' && tv.snap.nm === undefined) { var ob2 = tv.snap.basis.split('|'); if (ob2.length >= 4) { tv.snap.nm = ob2.slice(0, 2).join('|'); tv.snap.basis = ob2.slice(2).join('|'); } }
       if (tv.vf.basis) { tv.vf.curve = tv.vf.per = 1; delete tv.vf.basis; }   /* testversie 8: basis is gesplitst */
@@ -4219,6 +4220,9 @@ var TRK = {
   var TV_LOGIN = { pen: { NL: 'DigiD', BE: 'itsme / eID', DE: 'Personalausweis + Steuer-ID' }, sp: { BE: 'itsme / eID', FR: 'FranceConnect', ES: 'Cl@ve', IT: 'SPID / CIE', PT: 'Chave Móvel Digital', US: 'Login.gov / ID.me' } };
 
   /* ---- de stappen ---- */
+  /* testversie 9, rondgang 18-jarige: voor 18–34 eigen teksten in de toekomstvorm, waar die bestaan (sleutel + 'Y') */
+  function tY(k) { return band() === 0 && has(k + 'Y') ? k + 'Y' : k; }
+  function tvSmall(d) { return Math.abs(d) < 50 ? 0 : d; }   /* kleine verschillen (een paar tientjes) nergens tonen */
   function tvSteps() {
     var L = [{ id: 'pers' }, { id: 'bud', k: 'budget' }, { id: 'cap', k: 'startkapitaal' }];
     if (state.opbouw) L.push({ id: 'inl', k: 'inleg' }, { id: 'stop' }); else L.push({ id: 'work' });
@@ -4239,13 +4243,14 @@ var TRK = {
   }
   function tvAnswer(q) {
     var id = q.id;
-    if (id === 'pers') return t1(two() ? 'tv.v.two' : 'tv.v.one');
+    if (id === 'pers') return band() === 0 ? t1(two() ? 'tv.v.twoS' : 'tv.v.oneY') : t1(two() ? 'tv.v.two' : 'tv.v.one');
     if (id === 'bud') return state.budget > 0 ? t1('tv.v.pm', { v: eur(state.budget) }) : '';
     if (id === 'cap') return eur(state.startkapitaal);
     if (id === 'inl') return t1('tv.v.pm', { v: eur(state.inleg) });
     if (id === 'stop') return t1('tv.v.at', { a: tvAgeTxt(stopAge()) }) + (two() ? ' (' + nm1() + ')' : '');
     if (id === 'work') { var w = state.werkP + (two() ? state.werkD : 0); return w > 0 ? t1('tv.v.pm', { v: eur(w) }) : t1('tv.v.no'); }
     if (id === 'age') return two() ? Math.round(state.leeftijdPaul) + ' · ' + Math.round(state.leeftijdDiana) : t1('tv.v.age', { v: Math.round(state.leeftijdPaul) });
+    if (id === 'pen' && band() === 0 && tvJobSum('pen') <= 0 && tv.penY) return t1({ yes: 'tv.v.penLater', no: 'tv.v.no', unk: 'tv.v.unk' }[tv.penY] || 'tv.v.none');
     if (tv.done[id]) { var s = tvJobSum(id); return s > 0 ? t1('tv.v.pm', { v: eur(s) }) : t1('tv.v.none'); }
     return tv.jobs[id] ? t1('tv.v.parked', { d: tvWhen(tv.jobs[id].t) }) : t1('tv.fin.open');
   }
@@ -4332,7 +4337,7 @@ var TRK = {
       /* testversie 8: op het Overzicht staat je telling in een ring, als een grote knoop (ontwerp Ring, variant C; Paul, 28 nov) */
       ? '<div class="tvo-ring"><svg class="tvo-svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><circle class="tvo-disc" cx="120" cy="120" r="116"/><circle class="tvo-tr" cx="120" cy="120" r="98"/><circle class="tvo-fg" cx="120" cy="120" r="98" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 120 120)"/><circle class="tvo-in" cx="120" cy="120" r="80"/><circle class="tvo-hole" cx="107" cy="184" r="3.6"/><circle class="tvo-hole" cx="133" cy="184" r="3.6"/></svg><div class="tvo-tx"><p class="tv-k"></p><p class="tv-big"><b class="tv-num">…</b><span class="tv-pm"></span><em class="tv-delta" hidden></em></p></div></div><div class="tv-bar" hidden><i class="tv-fill"></i></div><p class="tv-line"></p>'
       : '<p class="tv-k"></p><p class="tv-big"><b class="tv-num">…</b><span class="tv-pm"></span><em class="tv-delta" hidden></em></p><div class="tv-bar" hidden><i class="tv-fill"></i></div><p class="tv-line"></p>';
-    var g = function (c) { return host.querySelector(c); }, dl = g('.tv-delta'), bar = g('.tv-bar'), ln = g('.tv-line'), w = state.budget, T = tv.tot || 0, d = id ? (tv.led[id] || 0) : 0;
+    var g = function (c) { return host.querySelector(c); }, dl = g('.tv-delta'), bar = g('.tv-bar'), ln = g('.tv-line'), w = state.budget, T = tv.tot || 0, d = id && id !== 'bud' ? tvSmall(tv.led[id] || 0) : 0;   /* testversie 9: bij de bestedingsvraag geen plus of min */
     g('.tv-k').textContent = state.opbouw ? t1('tv.pic.opb', { a: tvAgeTxt(stopAge()), y: fmtAge(stopAge()) }) + (two() ? ' (' + nm1() + ')' : '') : t1('tv.pic.now');
     g('.tv-pm').textContent = w > 0 ? t1('tv.pic.of', { w: eur(w) }) : t1('tv.pic.pm');   /* testversie 8: het doel staat klein naast het bedrag (Paul, 28 nov) */
     host.classList.toggle('calc', tvWaiting);
@@ -4492,8 +4497,17 @@ var TRK = {
     return '<div class="tvr-nav">' + (prev ? '<button type="button" class="btn ghost" data-tvr="prev">' + esc(t1('tv.prev')) + '</button>' : '') +
       (opts.next === false && !(tvEdit && !tvMode) ? '' : '<button type="button" class="btn primary" data-tvr="next">' + esc(t1(tvEdit ? 'tv.ready' : 'tv.next')) + '</button>') + '</div>';
   }
+  /* testversie 9, rondgang 18-jarige: voor 18–34 eerst alleen of je via je werk pensioen opbouwt; het bedrag opzoeken kan later, tot dan rekent de uitkomst zonder */
+  function tvPenY(q) {
+    var on = function (v) { return tv.penY === v || (!tv.penY && v === 'yes' && tvJobSum('pen') > 0); };
+    return '<h2 class="tvr-q" id="tvr-q" tabindex="-1">' + esc(t('tv.q.penY')) + '</h2><p class="tvr-h">' + esc(t1('tv.h.penY')) + '</p><div class="tvr-stack">' +
+      [['yes', 'tv.v.yes'], ['no', 'tv.v.no'], ['unk', 'tv.v.unk']].map(function (o) { return '<button type="button" class="tvr-choice' + (on(o[0]) ? ' on' : '') + '" data-tvr-peny="' + o[0] + '">' + esc(t1(o[1])) + '</button>'; }).join('') + '</div>' +
+      (on('yes') ? '<p class="tvr-links"><button type="button" class="btn link" data-tvr-job="now">' + esc(t1(tvJobSum('pen') > 0 ? 'tv.penY.edit' : 'tv.penY.now')) + '</button></p>' : '') +
+      tvNav(q, { next: !!tv.done.pen });
+  }
   function tvJobHtml(q) {
     var id = q.id, S = tvSite(id), parked = tv.jobs[id], h = '';
+    if (id === 'pen' && band() === 0 && !tvMode) return tvPenY(q);
     function lnk(o) { return '<a href="' + o.url + '" target="_blank" rel="noopener">' + esc(o.site) + '</a>'; }
     var head = '<h2 class="tvr-q" id="tvr-q" tabindex="-1">' + esc(t1('tv.q.job', { x: cap1(tvRaw(q)) })) + '</h2>';
     if (tvMode === 'now') {
@@ -4528,16 +4542,16 @@ var TRK = {
   function tvStepHtml(q) {
     var id = q.id, qq = function (k) { return '<h2 class="tvr-q" id="tvr-q" tabindex="-1">' + esc(t(k)) + '</h2>'; }, hh = function (k) { return '<p class="tvr-h">' + esc(t1(k)) + '</p>'; };
     if (q.job) return tvJobHtml(q);
-    if (id === 'pers') return qq('tv.q.pers') + hh('tv.h.pers') + '<div class="tvr-stack two">' + [1, 2].map(function (n) { return '<button type="button" class="tvr-choice" data-tvr-pers="' + n + '">' + esc(t1(n === 1 ? 'tv.v.one' : 'tv.v.two')) + '</button>'; }).join('') + '</div>' + tvNav(q);
+    if (id === 'pers') return qq(tY('tv.q.pers')) + hh('tv.h.pers') + '<div class="tvr-stack' + (band() === 0 ? '' : ' two') + '">' + [1, 2].map(function (n) { return '<button type="button" class="tvr-choice" data-tvr-pers="' + n + '">' + esc(t1(tY(n === 1 ? 'tv.v.one' : 'tv.v.two'))) + '</button>'; }).join('') + '</div>' + tvNav(q);
     if (id === 'bud') {
       var chips = lvlOk() ? '<div class="tvr-chips">' + [1, 2, 3].map(function (n) { return '<button type="button" class="tvr-chip lvl" data-tvr-lvl="' + n + '"><b>' + esc(t1('lvl.' + n + '.n')) + '</b><span>' + esc(eur(lvlAmt(n))) + '</span></button>'; }).join('') + '</div>' : tvChipRow([1500, 2500, 3500, 5000]);
       /* testversie 8: "in geld van nu" staat achter het i'tje (Paul, 28 nov) */
       /* ⓘ direct achter de zin en de uitleg in hetzelfde kadertje als overal in de app (Paul, 29 nov: uitlijning) */
-      var ibud = '<p class="tvr-h tvr-ibp"><span>' + esc(t1('tv.h.bud')) + '</span> <button type="button" class="ib" data-ib="bud" aria-controls="tvr-ibud" aria-expanded="false" aria-label="' + esc(t1('ib.more')) + '">' + IB_SVG + '</button></p>' +
-        '<div class="ipop" id="tvr-ibud" hidden><button type="button" class="ipop-x" aria-label="' + esc(t1('b.close')) + '"><span aria-hidden="true">✕</span></button><p class="hint">' + esc(t1('tv.i.bud')) + '</p></div>';
+      var ibud = '<p class="tvr-h tvr-ibp"><span>' + esc(t1(tY('tv.h.bud'))) + '</span> <button type="button" class="ib" data-ib="bud" aria-controls="tvr-ibud" aria-expanded="false" aria-label="' + esc(t1('ib.more')) + '">' + IB_SVG + '</button></p>' +
+        '<div class="ipop" id="tvr-ibud" hidden><button type="button" class="ipop-x" aria-label="' + esc(t1('b.close')) + '"><span aria-hidden="true">✕</span></button><p class="hint">' + esc(t1(tY('tv.i.bud'))) + '</p></div>';
       return qq(state.opbouw ? 'tv.q.bud' : 'tv.q.budNow') + ibud + chips + tvField('budget', t1('tv.own'), t1('tv.pic.pm')) + tvNav(q);
     }
-    if (id === 'cap') return qq('tv.q.cap') + hh('tv.h.cap') + tvChipRow(state.opbouw ? [0, 5000, 20000, 50000, 100000] : [50000, 150000, 300000, 500000, 750000]) + tvField('startkapitaal', t1('tv.own')) + tvNav(q);
+    if (id === 'cap') return qq('tv.q.cap') + hh('tv.h.cap') + tvChipRow(state.opbouw ? (band() === 0 ? [0, 500, 1000, 2500, 5000, 10000, 20000] : [0, 5000, 20000, 50000, 100000]) : [50000, 150000, 300000, 500000, 750000]) + tvField('startkapitaal', t1('tv.own')) + tvNav(q);
     if (id === 'inl') return qq('tv.q.inl') + hh('tv.h.inl') + tvChipRow([0, 100, 250, 500, 1000]) + tvField('inleg', t1('tv.own'), t1('tv.pic.pm')) + tvNav(q);
     if (id === 'stop') return qq('tv.q.stop') + '<p class="tvr-h">' + esc(t1('tv.h.stop') + (two() ? ' ' + t1('q.stopTwo') : '')) + '</p>' + tvStepper('stopLeeftijd', two() ? nm1() : '') + tvNav(q);   /* met z'n tweeën: voor wie de stopleeftijd geldt (de eerste persoon) staat erbij */
     if (id === 'age') return qq('tv.q.age') + hh('tv.h.age') + tvStepper('leeftijdPaul', two() ? nm1() : '') + (two() ? tvStepper('leeftijdDiana', nm2()) : '') + tvNav(q);
@@ -4551,7 +4565,12 @@ var TRK = {
     var el = $('tvr'), body = $('tvr-body'); if (!tvIsOpen || !body) return;
     var S = tvSteps(), m = S.length, q = tvCur(), i = tv.step + 1;
     $('tvr-tag').textContent = ''; $('tvr-x').setAttribute('aria-label', t1('tv.close'));
-    $('tvr-dots').innerHTML = S.map(function (x, k) { return tv.done[x.id] ? tvKnoop(k, k === tv.step ? 'cur' : '') : '<span class="tvr-dot' + (k === tv.step ? ' cur' : (x.job && tv.jobs[x.id] ? ' wait' : '')) + '"></span>'; }).join('');
+    $('tvr-dots').removeAttribute('aria-hidden');
+    $('tvr-dots').innerHTML = S.map(function (x, k) {
+      if (!tv.done[x.id]) return '<span class="tvr-dot' + (k === tv.step ? ' cur' : (x.job && tv.jobs[x.id] ? ' wait' : '')) + '" aria-hidden="true"></span>';
+      if (k === tv.step) return '<span class="tvr-go" aria-current="step">' + tvKnoop(k, 'cur') + '</span>';
+      return '<button type="button" class="tvr-go" data-tvr-goto="' + k + '" aria-label="' + esc(t1('tv.dot.go', { x: tvName(x) })) + '">' + tvKnoop(k) + '</button>';
+    }).join('');
     if (tvView === 'offer') {
       var RL = tvRefs().filter(function (c) { return !tv.vf[c.id]; }).slice(0, 3);
       body.innerHTML = '<p class="tvr-n">' + esc(t1('tv.n', { i: m, m: m })) + '</p><h2 class="tvr-q" id="tvr-q" tabindex="-1">' + esc(t1('tv.ref.offerH')) + '</h2><p class="tvr-h">' + esc(t1('tv.ref.offerP')) + '</p>' +
@@ -4570,6 +4589,7 @@ var TRK = {
   /* de ⓘ bij het maandbedrag in de route werkt nu via de gewone ⓘ-afhandeling (meetpunt extra-info-bud) */
   TRK['extra-info-bud'] = ['extra', 'Uitleg (ⓘ) geopend: maandbedrag in de route (versie 29)'];
   TRK['extra-info-start'] = ['extra', 'Uitleg (ⓘ) geopend: startscherm (versie 29)'];
+  TRK['extra-route-dot'] = ['extra', 'Route: via een ingevulde knoop bovenin terug naar een vraag (testversie 9)'];
   var tvBasisOpen = false;
   document.addEventListener('toggle', function (ev) { if (ev.target && ev.target.id === 'tvh-fold') tvBasisOpen = ev.target.open; }, true);
   function tvOpenUi() {
@@ -4913,7 +4933,7 @@ var TRK = {
   function tvRow(o) {
     return '<button type="button" class="tvh-row' + (o.cls ? ' ' + o.cls : '') + '" data-tvh="' + o.act + '">' + (o.ic || '') + '<span class="tvh-tx"><b>' + esc(o.t) + '</b>' + (o.s ? '<span>' + esc(o.s) + '</span>' : '') + '</span>' + (o.r || '') + '<span class="tvh-ch" aria-hidden="true">›</span></button>';
   }
-  function tvDelta(d) { return d ? '<span class="tvh-d ' + (d > 0 ? 'up' : 'down') + '">' + esc(tvSigned(d)) + '</span>' : ''; }
+  function tvDelta(d) { d = tvSmall(d); return d ? '<span class="tvh-d ' + (d > 0 ? 'up' : 'down') + '">' + esc(tvSigned(d)) + '</span>' : ''; }
   /* ---- testversie 4: de cockpit ---- */
   var TVK_IMG = { mix: 'portefeuilles', lad: 'stijl-gemiddeld', koop: 'koopkracht', plan: 'plannen-vergelijken' };
   var TVK_KN = { mix: 'sage', lad: 'butter', koop: 'lilac', plan: 'rose' };   /* testversie 8: elk vervolg een eigen knoopkleur */
@@ -4982,7 +5002,8 @@ var TRK = {
     [0, 1, 2].forEach(function (bnd) {
       var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'iq-pick'; bt.setAttribute('data-band', bnd);
       bt.className += ' k-' + ['sage', 'terra', 'slate'][bnd];
-      bt.innerHTML = '<img class="iq-knoop" src="/img/knoop-' + ['sage', 'terra', 'slate'][bnd] + '.webp" alt="" width="40" height="40"><b data-t="iq.q' + bnd + '"></b><span data-t="iq.a' + bnd + '"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+      /* testversie 9, rondgang 18-jarige (Paul, 7 dec): eerst de leeftijd, de vraag klein eronder */
+      bt.innerHTML = '<img class="iq-knoop" src="/img/knoop-' + ['sage', 'terra', 'slate'][bnd] + '.webp" alt="" width="40" height="40"><b data-t="iq.a' + bnd + '"></b><span data-t="iq.q' + bnd + '"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
       bt.addEventListener('click', function () {
         if (iqBusy) return; iqBusy = true;
         ageTouched = true; bandSet(bnd); bt.classList.add('on');
@@ -5044,7 +5065,7 @@ var TRK = {
     if (bAll) h += '<details class="tvh-fold" id="tvh-fold"' + (tvBasisOpen ? ' open' : '') + '><summary class="tvh-fold-s"><svg class="tvh-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><span class="tvh-tx"><b>' + esc(t1('tv.g.basis2')) + '</b><span>' + esc(t1('tv.g.basisDone', { n: n + (spFlat() ? 1 : 0) })) + '</span></span><svg class="tvh-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="tvh-rows">';
     else h += '<h2 class="tvh-g">' + bHead + '</h2><div class="tvh-rows">';
     function kRow(o) { return '<button type="button" class="tvh-row ' + o.cls + '" data-tvh="' + o.act + '">' + o.ic + '<span class="tvh-tx"><b>' + esc(o.t) + (o.lock ? tvLock() : '') + '</b>' + (o.s ? '<span>' + esc(o.s) + '</span>' : '') + '</span><span class="tvh-st ' + o.st + '">' + esc(t1('tv.st.' + o.st)) + '</span><span class="tvh-ch" aria-hidden="true">›</span></button>'; }
-    function adds(d) { return d ? t1(d > 0 ? 'tv.row.up' : 'tv.row.down', { v: eur(Math.abs(d)) }) : ''; }
+    function adds(d) { d = tvSmall(d); return d ? t1(d > 0 ? 'tv.row.up' : 'tv.row.down', { v: eur(Math.abs(d)) }) : ''; }
     function join(a, b) { return a && b ? a + ' · ' + b : (a || b); }
     /* ronde 4: waar een vast staatspensioen bestaat, staat de knoop er altijd, ook als er nog niets van meetelt; anders is het scherm met ingangsleeftijd en aan/uit niet te bereiken */
     /* versie 26.1: de bovenste knoop opent het scherm van het staatspensioen en heet daar dus ook naar, in elke leeftijdsgroep.
@@ -5142,6 +5163,19 @@ var TRK = {
       if (!tvWorkYes) { var c1 = tvPut('work', 'werkP', 0), c2 = tvPut('work', 'werkD', 0); if (c1 || c2) update(); }
       tvBody(); tvTop();
       if (tvWorkYes) { var wf = $('tvr-in-werkP'); if (wf) wf.focus(); }
+      return;
+    }
+    if ((b = T0.closest('[data-tvr-peny]')) && q) {
+      var py = b.getAttribute('data-tvr-peny'); tv.penY = py;
+      if (py === 'no') { var p1 = tvPut('pen', 'pensioenPaul', 0), p2 = tvPut('pen', 'pensioenDiana', 0); if (p1 || p2) update(); }
+      if (!tv.done.pen) track('core-job-done');
+      tv.done.pen = 1; delete tv.jobs.pen; tvSave();
+      if (py === 'yes') { tvBody(); tvTop(); } else tvAdvance();   /* bij Ja blijft het scherm staan, met de keuze om het bedrag nu in te vullen */
+      return;
+    }
+    if ((b = T0.closest('[data-tvr-goto]'))) {   /* testversie 9: een ingevulde knoop bovenin springt terug naar die vraag */
+      var gk = +b.getAttribute('data-tvr-goto'), SS = tvSteps();
+      if (gk >= 0 && gk < SS.length && tv.done[SS[gk].id] && gk !== tv.step) { tvFlush(); tvMode = ''; tvEdit = false; tv.step = gk; tvSave(); track('extra-route-dot'); tvBody(); tvTop(); }
       return;
     }
     if ((b = T0.closest('[data-tvr-job]'))) {
