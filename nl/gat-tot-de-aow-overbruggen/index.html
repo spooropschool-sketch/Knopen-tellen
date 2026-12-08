@@ -36,7 +36,7 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-600.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="/fonts/inter-400.woff" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="/fonts/inter-600.woff" crossorigin>
-<link rel="stylesheet" href="/app.css?v=47032b28">
+<link rel="stylesheet" href="/app.css?v=56c07ad7">
 <link rel="preload" as="image" href="/img/hero-overzicht.webp" fetchpriority="high">
 <script data-goatcounter="https://countingbuttons.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -515,7 +515,7 @@
 </div>
 
 <script src="/model.js?v=b8be8ccd" data-model></script>
-<script src="/i18n/nl.js?v=ae63cf4d"></script>
+<script src="/i18n/nl.js?v=e343a515"></script>
 <script>
 (function () {
   /* ================= landen, talen en gegevens ================= */
@@ -3087,7 +3087,7 @@ var TRK = {
     else openInst(isIOS ? 'ios' : 'other');
   });
   /* versies met hun punten; nieuwe versie = regel bovenaan toevoegen plus teksten rel.<v>.* */
-  var RELEASES = [{ v: 30, n: 6, f: 3, t: 1 }, { v: 29, n: 6, f: 2 }, { v: 28, n: 1, f: 0 }, { v: 27, n: 4, f: 5 }, { v: 26, n: 7, f: 0 }, { v: 25, n: 8, f: 0 }, { v: 24, n: 2, f: 0 }, { v: 23, n: 7, f: 0 }, { v: 22, n: 3, f: 0 }, { v: 21, n: 6, f: 0 }, { v: 20, n: 7, f: 0 }, { v: 19, n: 1, f: 0 }, { v: 18, n: 2, f: 0 }, { v: 17, n: 2, f: 0 }, { v: 16, n: 3, f: 0 }, { v: 15, n: 1, f: 0 }, { v: 14, n: 2, f: 0 },{ v: 12, n: 1, f: 0 }, { v: 11, n: 1, f: 0 }, { v: 9, n: 2, f: 0 }, { v: 8, n: 2, f: 0 }, { v: 7, n: 6, f: 5 }], REL_LAST = RELEASES[0].v;
+  var RELEASES = [{ v: 30, n: 5, f: 3, t: 1 }, { v: 29, n: 6, f: 2 }, { v: 28, n: 1, f: 0 }, { v: 27, n: 4, f: 5 }, { v: 26, n: 7, f: 0 }, { v: 25, n: 8, f: 0 }, { v: 24, n: 2, f: 0 }, { v: 23, n: 7, f: 0 }, { v: 22, n: 3, f: 0 }, { v: 21, n: 6, f: 0 }, { v: 20, n: 7, f: 0 }, { v: 19, n: 1, f: 0 }, { v: 18, n: 2, f: 0 }, { v: 17, n: 2, f: 0 }, { v: 16, n: 3, f: 0 }, { v: 15, n: 1, f: 0 }, { v: 14, n: 2, f: 0 },{ v: 12, n: 1, f: 0 }, { v: 11, n: 1, f: 0 }, { v: 9, n: 2, f: 0 }, { v: 8, n: 2, f: 0 }, { v: 7, n: 6, f: 5 }], REL_LAST = RELEASES[0].v;
   function relMissed() { var seen = typeof ui.relSeen === 'number' ? ui.relSeen : 6; return RELEASES.filter(function (r) { return r.v > seen; }); }
   function relList(r, kind, cnt) { var h = ''; for (var i = 1; i <= cnt; i++) h += '<li>' + t1('rel.' + r.v + '.' + kind + i) + '</li>'; return h; }
   function openRel() {
@@ -5070,16 +5070,6 @@ var TRK = {
     $('tvh-k').textContent = t1('tv.home.k'); $('tvh-tag').textContent = '';
     var qt = t1('home.h1');   /* testversie 8: de startvraag is alleen een activatievraag en staat niet boven het Overzicht (Paul, 28 nov) */ if ($('tvh-q').textContent !== qt) $('tvh-q').textContent = qt;
     /* onder de telling: waar je was, of wat er klaarligt */
-    /* versie 30, B4 (Paul, 8 dec): eerlijk zeggen wat nog niet meetelt, zonder slot; een tik opent het scherm */
-    if (tv.fin && state.budget > 0) {
-      var NOG = ['debt', 'pot'].filter(function (id) { return tvIsRef(id) && !tv.vf[id]; });
-      if (state.opbouw && tv.done.inl && tv.done.stop) {   /* versie 30, C2 (overdracht): na de eerste uitkomst twee knoppen die meteen doorwerken; nog een tik zet het terug */
-        var TB = function (k, txt) { var on = tvTry[k] !== undefined; return '<button type="button" class="tvh-chip' + (on ? ' on' : '') + '" data-tvh="t:' + k + '" aria-pressed="' + on + '">' + (on ? '<span aria-hidden="true">✓ </span>' : '') + esc(txt) + '</button>'; };
-        st += '<div class="tvh-try"><span class="tvh-try-k">' + esc(t1('tv.try')) + '</span>' + TB('inl', t1('opb.wiSave', { v: eur(100) })) + TB('stop', t1('tv.try.stop')) + '</div>' +
-          (tvTry.inl !== undefined || tvTry.stop !== undefined ? '<p class="tvh-try-h">' + esc(t1('tv.try.back')) + '</p>' : '');
-      }
-      if (NOG.length) st += '<p class="tvh-nog">' + esc(t1('tv.nog')) + ' ' + NOG.map(function (id, i) { return (i ? ' ' + esc(t1('tv.nog.and')) + ' ' : '') + '<button type="button" class="btn link" data-tvh="c:' + id + '">' + esc(t1('tv.nog.' + id)) + '</button>'; }).join('') + '.</p>';
-    }
     if (ui.introSeen && tv.on && !tv.fin) st += '<div class="tvh-box"><p>' + esc(t1('tv.home.goS', { i: tv.step + 1, m: m })) + '</p><button type="button" class="btn primary" data-tvh="route">' + esc(t1('tv.home.go')) + '</button></div>';
     else if (ui.introSeen && !tv.on && n === 0) st += '<div class="tvh-box"><p>' + esc(t1('tv.home.startS')) + '</p><button type="button" class="btn primary" data-tvh="start">' + esc(t1('tv.home.start', { m: m })) + '</button></div>';
     wait.forEach(function (q) {
@@ -5091,6 +5081,12 @@ var TRK = {
     var rf = tv.fin && !wait.length ? tvRefFirst() : null;   /* testversie 7: na de route één tip voor een scherpere uitkomst */
     /* testversie 8: dezelfde knop als op het keuzescherm na de route, zodat je de keuze herkent die je liet liggen */
     if (rf) st += '<div class="tvh-box ref"><button type="button" class="btn primary" data-tvh="c:' + rf.id + '">' + esc(t1('tv.ref.sharp')) + '</button></div>';   /* testversie 8: één element in plaats van zin + knop */
+    /* versie 30.1: onder de knop Maak je uitkomst scherper, als bijschrift (Paul, 8 dec). Versie 30, B4: eerlijk zeggen wat nog niet meetelt, zonder slot; een tik opent het scherm */
+    if (tv.fin && state.budget > 0) {
+      var NOG = ['debt', 'pot'].filter(function (id) { return tvIsRef(id) && !tv.vf[id]; });
+      /* versie 30.1 (Paul, 8 dec): de speelknoppen onder de uitkomst zijn er weer uit */
+      if (NOG.length) st += '<p class="tvh-nog">' + esc(t1('tv.nog')) + ' ' + NOG.map(function (id, i) { return (i ? ' ' + esc(t1('tv.nog.and')) + ' ' : '') + '<button type="button" class="btn link" data-tvh="c:' + id + '">' + esc(t1('tv.nog.' + id)) + '</button>'; }).join('') + '.</p>';
+    }
     /* testversie 9: doorstuurkaartje onder je telling, met de vraag die je zelf koos (Paul, 30 nov) */
     if (tv.fin && !ui.tipV9 && !wait.length) st += '<div class="tvh-box tipk"><p><b>' + esc(t1('tc.h')) + '</b><span>' + esc(t1('tc.s')) + '</span></p><button type="button" class="btn primary" data-tvh="a:tip9">' + esc(t1('tc.btn')) + '</button><button type="button" class="tvh-x" data-tvh="a:tip9x" aria-label="' + esc(t1('tc.x')) + '"><span aria-hidden="true">✕</span></button></div>';
     if (tv.fin && !tv.hint && !wait.length) st += '<p class="tvh-hint">' + esc(t1('tv.home.hint', { t: t1('tab.input') })) + '</p>';
