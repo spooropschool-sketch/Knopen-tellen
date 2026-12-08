@@ -2796,3 +2796,6 @@ html.tv3 .inl-pro > .pro-tag, html.tv3 .wk-tog:has(.pro-tag) > .pro-tag { flex: 
 .ab-maker b { font-family: var(--f-display); font-size: 20px; color: var(--ink); }
 .ab-maker span { color: var(--muted); font-size: 15px; line-height: 1.4; }
 .ab-story .ab-trust { color: var(--muted); }
+
+/* versie 30 (Paul, 8 dec 2026): alleen de leeftijd op de startknoppen */
+.iq-pick b { grid-row: 1 / span 2; font-size: 18px; }
