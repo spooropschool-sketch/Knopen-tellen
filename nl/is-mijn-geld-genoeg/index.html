@@ -41,7 +41,7 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-600.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="/fonts/inter-400.woff" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="/fonts/inter-600.woff" crossorigin>
-<link rel="stylesheet" href="/app.css?v=d07584de">
+<link rel="stylesheet" href="/app.css?v=cdf06ba4">
 <link rel="preload" as="image" href="/img/hero-overzicht.webp" fetchpriority="high">
 <script data-goatcounter="https://countingbuttons.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -520,7 +520,7 @@
 </div>
 
 <script src="/model.js?v=b8be8ccd" data-model></script>
-<script src="/i18n/nl.js?v=14368271"></script>
+<script src="/i18n/nl.js?v=aacfa1a0"></script>
 <script>
 (function () {
   /* ================= landen, talen en gegevens ================= */
@@ -2734,7 +2734,7 @@ var TRK = {
 
   /* ================= stappen ================= */
   var ui = { introSeen: false, step: 1, goal: '', mode: '', stepsDone: false };
-  try { var su = JSON.parse(localStorage.getItem(KEY + '-ui') || 'null'); if (su) { ui.introSeen = !!su.introSeen; ui.step = parseInt(su.step, 10) || 1; ui.goal = su.goal || ''; ui.mode = su.mode === 'all' || su.mode === 'steps' ? su.mode : ''; ui.stepsDone = !!su.stepsDone; if (typeof su.relSeen === 'number') ui.relSeen = su.relSeen; ui.tipCard = !!su.tipCard; ui.tipV9 = !!su.tipV9; if (typeof su.iq === 'number') ui.iq = su.iq; } } catch (e) {}
+  try { var su = JSON.parse(localStorage.getItem(KEY + '-ui') || 'null'); if (su) { ui.introSeen = !!su.introSeen; ui.step = parseInt(su.step, 10) || 1; ui.goal = su.goal || ''; ui.mode = su.mode === 'all' || su.mode === 'steps' ? su.mode : ''; ui.stepsDone = !!su.stepsDone; if (typeof su.relSeen === 'number') ui.relSeen = su.relSeen; ui.tipCard = !!su.tipCard; ui.tipV9 = !!su.tipV9; ui.proRet = !!su.proRet; if (typeof su.iq === 'number') ui.iq = su.iq; } } catch (e) {}
   try { if (su && (su.band === 0 || su.band === 1 || su.band === 2)) ui.band = su.band; } catch (e) {}
   /* De stappen zijn de rondleiding voor de eerste keer. Wie ze één keer doorlopen heeft, krijgt daarna standaard
      alles in één overzicht; de keuze blijft altijd te wisselen. */
@@ -4225,6 +4225,7 @@ var TRK = {
   var tvRet = false, tvChg = '', tvWaiting = false, tvMode = '', tvView = 'step', tvEdit = false, tvSeq = 0, tvTyp = 0, tvIsOpen = false, tvHello = false, tvWant = false, tvTouched = {}, tvTyped = {}, tvWorkYes = null, tvNeed = false, tvFlash = '';
   var tvFocusCh, tvReady, tvHomeY;   /* zonder beginwaarde: de pagina-wissel (go) loopt al één keer voordat dit blok aan de beurt is */
   try { if (tv.last && !sessionStorage.getItem(TVKEY)) tvRet = true; sessionStorage.setItem(TVKEY, '1'); } catch (e) {}
+  var tvProRetNow = tvRet && !!tv.fin && !ui.proRet;   /* versie 30, B3: bij een tweede bezoek met een ingevuld plan één keer de Pro-kaart onderaan het Overzicht */
   function tvSave() { tv.seen = Date.now(); try { localStorage.setItem(TVKEY, JSON.stringify(tv)); } catch (e) {} }
   /* inlog per land, alleen waar de gekoppelde site een persoonlijk overzicht is; elders een algemene stap */
   var TV_LOGIN = { pen: { NL: 'DigiD', BE: 'itsme / eID', DE: 'Personalausweis + Steuer-ID' }, sp: { BE: 'itsme / eID', FR: 'FranceConnect', ES: 'Cl@ve', IT: 'SPID / CIE', PT: 'Chave Móvel Digital', US: 'Login.gov / ID.me' } };
@@ -5053,6 +5054,11 @@ var TRK = {
     $('tvh-k').textContent = t1('tv.home.k'); $('tvh-tag').textContent = '';
     var qt = t1('home.h1');   /* testversie 8: de startvraag is alleen een activatievraag en staat niet boven het Overzicht (Paul, 28 nov) */ if ($('tvh-q').textContent !== qt) $('tvh-q').textContent = qt;
     /* onder de telling: waar je was, of wat er klaarligt */
+    /* versie 30, B4 (Paul, 8 dec): eerlijk zeggen wat nog niet meetelt, zonder slot; een tik opent het scherm */
+    if (tv.fin && state.budget > 0) {
+      var NOG = ['debt', 'pot'].filter(function (id) { return tvIsRef(id) && !tv.vf[id]; });
+      if (NOG.length) st += '<p class="tvh-nog">' + esc(t1('tv.nog')) + ' ' + NOG.map(function (id, i) { return (i ? ' ' + esc(t1('tv.nog.and')) + ' ' : '') + '<button type="button" class="btn link" data-tvh="c:' + id + '">' + esc(t1('tv.nog.' + id)) + '</button>'; }).join('') + '.</p>';
+    }
     if (ui.introSeen && tv.on && !tv.fin) st += '<div class="tvh-box"><p>' + esc(t1('tv.home.goS', { i: tv.step + 1, m: m })) + '</p><button type="button" class="btn primary" data-tvh="route">' + esc(t1('tv.home.go')) + '</button></div>';
     else if (ui.introSeen && !tv.on && n === 0) st += '<div class="tvh-box"><p>' + esc(t1('tv.home.startS')) + '</p><button type="button" class="btn primary" data-tvh="start">' + esc(t1('tv.home.start', { m: m })) + '</button></div>';
     wait.forEach(function (q) {
@@ -5096,9 +5102,19 @@ var TRK = {
     /* testversie 7: verfijnen met dezelfde knopen als de basis (Optioneel tot je er iets mee doet), daarna de aannames klein met hun waarde */
     var R = tvRefs(), rn = R.filter(function (c) { return tv.vf[c.id]; }).length;
     h += '<h2 class="tvh-g">' + esc(t1('tv.g.ref')) + '<span>' + esc(t1('tv.g.count', { n: rn, m: R.length })) + '</span></h2><p class="tvh-gs">' + esc(t1('tv.g.refS')) + '</p><div class="tvh-rows">';
+    /* versie 30, B (Paul, 8 dec): Pro zachter. De Pro-onderdelen staan samen onder één rustig kopje met één slotje, in plaats van een slotje per rij.
+       Het slot zelf blijft in de schermen (een tik opent daar de Pro-kaart), zodat het meten op 31 januari blijft werken. */
+    var RP = R.filter(function (c) { return c.pro; });
     R.forEach(function (c, i) {
+      if (c.pro) return;
       var ok = !!tv.vf[c.id];
-      h += kRow({ act: 'c:' + c.id, cls: ok ? 'done' : 'open', ic: ok ? tvKnoop(i + S.length + 1) : '<span class="tvr-dot"></span>', t: tvChTitle(c), lock: c.pro, s: join(tvChSub(c), adds(tv.led[c.id] || 0)), st: ok ? 'ok' : 'opt' });
+      h += kRow({ act: 'c:' + c.id, cls: ok ? 'done' : 'open', ic: ok ? tvKnoop(i + S.length + 1) : '<span class="tvr-dot"></span>', t: tvChTitle(c), s: join(tvChSub(c), adds(tv.led[c.id] || 0)), st: ok ? 'ok' : 'opt' });
+    });
+    if (RP.length) h += '</div><h3 class="tvh-gp">' + esc(t1('tv.g.pro')) + tvLock() + '</h3><div class="tvh-rows">';
+    R.forEach(function (c, i) {
+      if (!c.pro) return;
+      var ok = !!tv.vf[c.id];
+      h += kRow({ act: 'c:' + c.id, cls: ok ? 'done' : 'open', ic: ok ? tvKnoop(i + S.length + 1) : '<span class="tvr-dot"></span>', t: tvChTitle(c), s: join(tvChSub(c), adds(tv.led[c.id] || 0)), st: ok ? 'ok' : 'opt' });
     });
     h += '</div><h2 class="tvh-g sub">' + esc(t1('tv.g.asm')) + '</h2><div class="tvh-rows sub asm">';
     C.forEach(function (c) { if (TV_ASM.indexOf(c.id) >= 0) h += tvRow({ act: 'c:' + c.id, t: tvChTitle(c), s: tvChSub(c), r: tvDelta(tv.led[c.id] || 0) }); });
@@ -5121,8 +5137,13 @@ var TRK = {
     }).join('') + '<p class="tvk-facts">' + NU.filter(function (x) { return !x.a; }).map(function (x) { return '<span>' + esc(x.l) + ' <b>' + esc(x.v) + '</b></span>'; }).join('') + '</p></div>';
     }
     hk += '<h2 class="tvh-g">' + esc(t1('tv.ck.more')) + '</h2><div class="tvk-cards">';
-    C.forEach(function (c) { if (c.g === 'zien' && TVK_IMG[c.id]) hk += '<button type="button" class="tvk-card" data-tvh="c:' + c.id + '"><img src="/img/knoop-' + TVK_KN[c.id] + '.webp" alt="" loading="lazy" width="96" height="96"><b>' + esc(tvChTitle(c)) + '</b>' + (c.pro ? tvLock() : '') + '</button>'; });
-    hk += '</div><p class="tvh-note">' + esc(t1('disc.line')) + '</p>' + tvTrustLine();
+    C.forEach(function (c) { if (c.g === 'zien' && TVK_IMG[c.id]) hk += '<button type="button" class="tvk-card" data-tvh="c:' + c.id + '"><img src="/img/knoop-' + TVK_KN[c.id] + '.webp" alt="" loading="lazy" width="96" height="96"><b>' + esc(tvChTitle(c)) + '</b></button>'; });   /* versie 30, B: geen slotjes bij je eerste uitkomst; het slot staat pas in het scherm zelf */
+    hk += '</div>';
+    if (tvProRetNow && tv.fin && state.budget > 0) {
+      if (!ui.proRet) { ui.proRet = true; saveUi(); track('pro-1-zien-terug'); }
+      hk += '<div class="tvk-proret">' + tvProHtml('plans', '') + '<button type="button" class="tvh-x" data-tvh="a:proRetX" aria-label="' + esc(t1('tc.x')) + '"><span aria-hidden="true">✕</span></button></div>';
+    }
+    hk += '<p class="tvh-note">' + esc(t1('disc.line')) + '</p>' + tvTrustLine();
     var K = $('tvk'); if (K.getAttribute('data-s') !== hk) { K.innerHTML = hk; K.setAttribute('data-s', hk); }
     if (tvFlash) setTimeout(function () { tvFlash = ''; }, 50);
   }
@@ -5255,6 +5276,7 @@ var TRK = {
     else if (a === 'a:share') openShare();
     else if (a === 'a:tip') tipApp('tip');
     else if (a === 'a:tip9') { track('reach-tip-card9'); tip9Send(); ui.tipV9 = true; saveUi(); tvHome(); }
+    else if (a === 'a:proRetX') { track('pro-terug-x'); tvProRetNow = false; tvHome(); }
     else if (a === 'a:tip9x') { track('reach-tip-card9-x'); ui.tipV9 = true; saveUi(); tvHome(); }
     else if (a === 'a:wipe') openWipe();
     else if (a === 'a:install') { var ib = $('btn-install'); if (ib) ib.click(); }   /* versie 26: dezelfde knop als in de bovenbalk */
@@ -5280,6 +5302,8 @@ var TRK = {
   $('wipe-yes').addEventListener('click', wipeAll);
   $('wipe').addEventListener('click', function (ev) { if (ev.target === $('wipe')) closeWipe(); });
   TRK['extra-wipe'] = ['extra', 'Alles gewist (Opnieuw beginnen onder Over)'];
+  TRK['pro-1-zien-terug'] = ['pro', 'Versie 30: Pro-kaart onderaan het Overzicht bij een tweede bezoek'];
+  TRK['pro-terug-x'] = ['pro', 'Versie 30: Pro-kaart bij tweede bezoek weggeklikt'];
   TRK['extra-ref-offer'] = ['extra', 'Versie 27: aanbod om te verfijnen na de route getoond'];
   TRK['extra-ref-offer-go'] = ['extra', 'Versie 27: aanbod verfijnen aangenomen'];
   TRK['extra-ref-offer-skip'] = ['extra', 'Versie 27: aanbod verfijnen overgeslagen'];
