@@ -2788,3 +2788,11 @@ html.tv3 .inl-pro > .pro-tag, html.tv3 .wk-tog:has(.pro-tag) > .pro-tag { flex: 
 .tvr-dots button.tvr-go:hover .tvr-dot, .tvr-dots button.tvr-go:focus-visible .tvr-dot { outline: 2px solid var(--accent); outline-offset: 1px; }
 .tvr-dots button.tvr-go:focus-visible { outline: none; }
 .tvr-dots span.tvr-go { cursor: default; }
+
+/* Over-pagina: de maker met foto onder het verhaal (overdracht A, 8 dec 2026). De foto is uitgesneden (transparant) en neemt de kleur van de kaart over. */
+.ab-maker { display: flex; align-items: center; gap: 16px; padding-top: 18px; border-top: 1px solid var(--line); }
+.ab-maker img { width: 96px; height: 96px; flex: none; border-radius: 50%; object-fit: cover; background: var(--accent-soft, transparent); }
+.ab-maker p { margin: 0; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ab-maker b { font-family: var(--f-display); font-size: 20px; color: var(--ink); }
+.ab-maker span { color: var(--muted); font-size: 15px; line-height: 1.4; }
+.ab-story .ab-trust { color: var(--muted); }
