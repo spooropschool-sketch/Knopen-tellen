@@ -25,7 +25,7 @@ Button Counter is a free, single-page retirement calculator at https://countingb
 - [Combien puis-je dépenser par mois quand j’arrêterai de travailler ?](https://countingbuttons.com/fr/combien-depenser-a-la-retraite/): Voyez quel budget mensuel votre épargne et vos retraites peuvent supporter, et la probabilité que cela suffise. Sans compte.
 - [¿Cuánto puedo gastar al mes cuando deje de trabajar?](https://countingbuttons.com/es/cuanto-puedo-gastar-al-jubilarme/): Mira qué presupuesto mensual pueden sostener tus ahorros y pensiones, y la probabilidad de que sea suficiente. Sin cuenta.
 - [Kan ik eerder stoppen met werken?](https://countingbuttons.com/nl/eerder-stoppen-met-werken/): Reken uit wat eerder stoppen of minder werken doet met je spaargeld en pensioen. Met AOW, pensioen en box 3, zonder account.
-- [Can I stop working earlier?](https://countingbuttons.com/retire-early/): Calculate what stopping earlier or working less does to your savings and pensions, with the rules of your country. No account needed.
+- [Can I stop working earlier?](https://countingbuttons.com/retire-early/): Calculate what retiring earlier or working less does to your savings and pensions, with the rules of your country. No account needed.
 - [Kann ich früher aufhören zu arbeiten?](https://countingbuttons.com/de/frueher-in-rente-gehen/): Berechnen Sie, was früher aufhören oder weniger arbeiten für Ihr Erspartes und Ihre Renten bedeutet, mit den Regeln Ihres Landes. Ohne Konto.
 - [Puis-je arrêter de travailler plus tôt ?](https://countingbuttons.com/fr/partir-plus-tot-a-la-retraite/): Calculez ce qu’un départ anticipé ou moins de travail change pour votre épargne et vos retraites, avec les règles de votre pays. Sans compte.
 - [¿Puedo dejar de trabajar antes?](https://countingbuttons.com/es/jubilarse-antes/): Calcula qué supone dejar de trabajar antes o trabajar menos para tus ahorros y pensiones, con las normas de tu país. Sin cuenta.
@@ -34,18 +34,18 @@ Button Counter is a free, single-page retirement calculator at https://countingb
 - [Was ist mein Geld in einem anderen Land wert?](https://countingbuttons.com/de/rente-im-ausland/): Vergleichen Sie die Kaufkraft Ihres Monatsbudgets in 31 europäischen Ländern und prüfen Sie Ihren Plan mit den Regeln von zehn Ländern. Ohne Konto.
 - [Que vaut mon argent dans un autre pays ?](https://countingbuttons.com/fr/retraite-a-l-etranger/): Comparez le pouvoir d’achat de votre budget mensuel dans 31 pays européens et testez votre plan avec les règles de dix pays. Sans compte.
 - [¿Cuánto vale mi dinero en otro país?](https://countingbuttons.com/es/jubilarse-en-el-extranjero/): Compara el poder adquisitivo de tu presupuesto mensual en 31 países europeos y prueba tu plan con las normas de diez países. Sin cuenta.
-- [How much do I need to retire?](https://countingbuttons.com/how-much-do-i-need-to-retire/): It differs per person. It depends on your monthly budget, the age you stop working, your Social Security or State Pension and the tax on your investments. Button Counter combines them and shows the savings you need for your money to last in 9 out of 10 scenarios.
+- [How much do I need to retire?](https://countingbuttons.com/how-much-do-i-need-to-retire/): It differs per person. It depends on your monthly budget, the age you stop working, your Social Security or State Pension and the tax on your investments. Button Counter combines these and shows the savings you need for your money to last in 9 out of 10 scenarios.
 - [How long will my money last?](https://countingbuttons.com/how-long-will-my-money-last/): It depends on your monthly withdrawals, your pensions, your investments and inflation. Button Counter shows year by year how your savings develop and the chance that they last.
-- [Can I retire at 62?](https://countingbuttons.com/can-i-retire-at-62/): It depends on your savings, your monthly budget and the lower Social Security benefit you get at 62. Enter the benefit your statement shows for that age and set your stopping age to 62. Button Counter shows the chance that your money lasts.
+- [Can I retire at 62?](https://countingbuttons.com/can-i-retire-at-62/): It depends on your savings, your monthly budget and the lower Social Security benefit you get at 62. Enter the benefit your statement shows for that age and set your retirement age to 62. Button Counter shows the chance that your money lasts.
 - [Is the 4% rule still safe?](https://countingbuttons.com/is-the-4-percent-rule-safe/): As a rough guide, yes. It ignores Social Security or a State Pension, tax on your returns and how long your own retirement lasts. Button Counter adds those and shows a monthly amount with the chance that your money lasts.
 - [Does the 80% rule work?](https://countingbuttons.com/80-percent-rule-retirement/): A common guide is about 80% of what you earned before. Your real number depends on your housing costs, health care and plans. In Button Counter you enter the monthly budget you want and see whether it holds.
-- [How much do I need for $1,000 a month in retirement?](https://countingbuttons.com/1000-a-month-rule/): About $240,000 if you withdraw 5% a year, or $300,000 at 4%. What you really need depends on your other income, tax and how long the money has to last. Button Counter works it out for your situation.
-- [I started saving late. Can I still catch up?](https://countingbuttons.com/started-saving-late/): No. Even with fifteen years to go, a fixed monthly amount adds up, next to Social Security or a State Pension. In Button Counter you tap plus on what you set aside and see what it adds to your monthly income later.
+- [How much do I need for $1,000 a month in retirement?](https://countingbuttons.com/1000-a-month-rule/): About $240,000 if you withdraw 5% a year, or $300,000 at 4%. What you really need depends on any other income you receive, tax and how long the money has to last. Button Counter works it out for your situation.
+- [I started saving late. Can I still catch up?](https://countingbuttons.com/started-saving-late/): No. Even with fifteen years to go, a fixed monthly amount adds up, next to Social Security or a State Pension. In Button Counter you tap plus on what you set aside and see what it adds to your monthly income after retirement.
 - [Is the State Pension enough to live on?](https://countingbuttons.com/is-the-state-pension-enough/): The full new State Pension is about £12,550 a year in 2026/27. That is just under what the Retirement Living Standards call a minimum lifestyle for one person (£13,900). Button Counter shows how much your workplace pension and savings need to add for the budget you want.
 - [Can I live on Social Security alone?](https://countingbuttons.com/can-i-live-on-social-security-alone/): The average retirement benefit is about $2,070 a month in 2026. Compare your own benefit with the monthly budget you want. Button Counter shows how much your savings need to add and the chance that they last.
-- [Am I on track for retirement in my 40s?](https://countingbuttons.com/am-i-on-track-for-retirement/): Compare what you will be able to spend each month later with what you want to spend. Button Counter works that out from your savings, what you set aside each month and your expected pension, and shows what an extra amount or a different stopping age changes.
-- [How much should I save each month for retirement?](https://countingbuttons.com/how-much-should-i-save-for-retirement/): It depends on your goal and your timeline, not on one rule. In Button Counter you set what you put aside each month and see what it adds to what you can spend later, next to your pension and Social Security or State Pension.
-- [Should I save or invest for retirement?](https://countingbuttons.com/save-or-invest-for-retirement/): Over long periods, investments have usually grown more than savings accounts, with ups and downs along the way. Button Counter shows what different mixes could mean for your monthly income later, so you can see the difference for yourself. It is not financial advice.
+- [Am I on track for retirement in my 40s?](https://countingbuttons.com/am-i-on-track-for-retirement/): Compare what you will have available to spend each month in retirement with what you want to spend. Button Counter works that out from your savings, what you set aside each month and your expected pension, and shows what an extra amount or a different retirement age changes.
+- [How much should I save each month for retirement?](https://countingbuttons.com/how-much-should-i-save-for-retirement/): It depends on your goal and your timeline, not on one rule. In Button Counter you set how much you save each month and see how it increases your available budget in retirement, next to your pension and Social Security or State Pension.
+- [Should I save or invest for retirement?](https://countingbuttons.com/save-or-invest-for-retirement/): Over long periods, investments have usually grown more than savings accounts, with ups and downs along the way. Button Counter shows what different mixes could mean for your monthly income in retirement, so you can see the difference for yourself. It is not financial advice.
 - [Hoeveel geld heb ik nodig om te stoppen met werken?](https://countingbuttons.com/nl/hoeveel-geld-nodig-om-te-stoppen-met-werken/): Dat verschilt per persoon. Het hangt af van je maandbudget, je leeftijd bij het stoppen, je AOW en pensioen en de belasting over je vermogen. Knopenteller zet die vier bij elkaar en laat zien welk bedrag je nodig hebt om het in 9 van de 10 gevallen te halen.
 - [Hoe groot is mijn gat tot de AOW als ik eerder stop?](https://countingbuttons.com/nl/gat-tot-de-aow-overbruggen/): In die jaren betaal je alles uit eigen geld. Hoe groot dat gat is, hangt af van je stopleeftijd, je AOW-leeftijd en je maandbudget. Knopenteller rekent het per jaar uit en laat zien of je spaargeld het tot de AOW volhoudt.
 - [Hoe tel ik mijn pensioen mee in mijn FIRE-doel?](https://countingbuttons.com/nl/pensioen-meetellen-in-fire/): Vul in wat je pensioen per maand oplevert en vanaf welke leeftijd. Knopenteller telt het vanaf dat moment mee en laat zien hoeveel vermogen je daarvoor en daarna nodig hebt. Je bedrag vind je op mijnpensioenoverzicht.nl.
@@ -80,23 +80,23 @@ Button Counter is a free, single-page retirement calculator at https://countingb
 
 ### What is Button Counter?
 
-Button Counter gives you a view of your financial future: how long your savings will last and what changes when you adjust something. You enter your age, your savings and what you want to spend each month. Button Counter then shows the chance that your money lasts until your end age, based on 4,000 simulations of good and bad market years.
+Button Counter gives you a view of your financial future: how long your savings will last and what changes when you adjust something. You enter your age, your savings and what you want to spend each month. Button Counter then shows the likelihood that your money will last until your chosen ‘end age’, based on 4,000 simulations of good and bad market years.
 
-### Why Button Counter instead of a simple calculator?
+### Why use Button Counter instead of a simple calculator?
 
-A simple calculator answers one sum, such as how long an amount lasts or how much tax you pay on savings. Button Counter puts everything in one plan: your savings, your pension and state pension, work per period, one or two people and the rules of your country. Instead of one number you see the chance that your money is enough, based on 4,000 simulations. Every number shows whether it comes from a source, is an assumption or was entered by you.
+A simple calculator answers one sum, such as how long an amount lasts or how much tax you pay on savings. Button Counter puts everything in one plan: your savings, your workplace pension and state pension, work per period, one or two people and the rules of your country. Instead of seeing just one figure, you see the likelihood that your funds will be sufficient, based on 4,000 simulations. Every number shows whether it comes from a source, is an assumption or was entered by you.
 
-### How much savings do I need to stop working?
+### How much do I need in savings to retire?
 
-That depends on your monthly budget, your age and the pension you will receive. Button Counter calculates the amount you need for a 90% chance that your money is enough. As a rough rule of thumb, people often need 25 to 30 times the yearly spending that their pensions do not cover.
+That depends on your monthly budget, your age and the pension you will receive. Button Counter calculates the amount you need for a 90% chance that your money is enough. As a rough rule of thumb: take the part of your yearly spending that your pensions do not pay for, and multiply it by 25 to 30. Spend 30,000 a year and receive 18,000 from pensions? Then 12,000 a year is not covered, and you need roughly 300,000 to 360,000 in savings.
 
 ### How is the chance of success calculated?
 
-Button Counter runs 4,000 simulations in which returns go up and down each year. It does this for four mixes (defensive, balanced, aggressive, and savings without investing), after costs, tax and inflation, so every amount is in today’s money. The chance of success is the share of simulations in which your money lasts until your end age. Two crash scenarios, one like 2008 and one like 2022, are shown separately.
+Button Counter runs 4,000 simulations in which returns go up and down each year. It does this for four mixes (defensive, balanced, aggressive, and savings without investing), after costs, tax and inflation, so every amount is in today’s money. The chance of success applies to the mix you use: it is the share of those 4,000 simulated futures in which your money lasts until your end age. 90% means it lasts in 9 out of 10. It is not an average of the four mixes. Two crash scenarios, one like 2008 and one like 2022, are shown separately.
 
 ### Does my spending stay the same in the calculation, or does it fall?
 
-You choose this under “How does your spending develop later?”. With Flat, your spending stays the same every year, in today’s money. That is the most cautious choice, and it is free. Research in several countries shows that people spend differently in different stages of life. With Pro you can plan with such a pattern. Under each option you see how much you need, so you can see what the choice makes of a difference. These are averages: your own spending may develop differently.
+You choose this under “How does your spending change in retirement?”. With Flat, your spending stays the same every year, in today’s money. That is the most cautious choice, and it is free. Research in several countries shows that people spend differently in different stages of life. With Pro you can plan with such a pattern. Under each option you see how much you need, so you can see what the choice makes of a difference. These are averages: your own spending may develop differently.
 
 ### Which countries does Button Counter support?
 
@@ -112,7 +112,7 @@ No. Button Counter is a general calculation tool that gives estimates based on s
 
 ### How much money do I need to retire?
 
-It differs per person. It depends on your monthly budget, the age you stop working, your Social Security or State Pension and the tax on your investments. Button Counter combines them and shows the savings you need for your money to last in 9 out of 10 scenarios.
+It differs per person. It depends on your monthly budget, the age you stop working, your Social Security or State Pension and the tax on your investments. Button Counter combines these and shows the savings you need for your money to last in 9 out of 10 scenarios.
 
 ### How long will my savings last in retirement?
 
@@ -120,7 +120,7 @@ It depends on your monthly withdrawals, your pensions, your investments and infl
 
 ### Can I afford to retire at 62?
 
-It depends on your savings, your monthly budget and the lower Social Security benefit you get at 62. Enter the benefit your statement shows for that age and set your stopping age to 62. Button Counter shows the chance that your money lasts.
+It depends on your savings, your monthly budget and the lower Social Security benefit you get at 62. Enter the benefit your statement shows for that age and set your retirement age to 62. Button Counter shows the chance that your money lasts.
 
 ### Does the 4% rule still work?
 
@@ -132,11 +132,11 @@ A common guide is about 80% of what you earned before. Your real number depends 
 
 ### How much savings do I need for $1,000 a month?
 
-About $240,000 if you withdraw 5% a year, or $300,000 at 4%. What you really need depends on your other income, tax and how long the money has to last. Button Counter works it out for your situation.
+About $240,000 if you withdraw 5% a year, or $300,000 at 4%. What you really need depends on any other income you receive, tax and how long the money has to last. Button Counter works it out for your situation.
 
 ### Is it too late to start saving for retirement at 50?
 
-No. Even with fifteen years to go, a fixed monthly amount adds up, next to Social Security or a State Pension. In Button Counter you tap plus on what you set aside and see what it adds to your monthly income later.
+No. Even with fifteen years to go, a fixed monthly amount adds up, next to Social Security or a State Pension. In Button Counter you tap plus on what you set aside and see what it adds to your monthly income after retirement.
 
 ### Can you live on the State Pension alone?
 
@@ -148,15 +148,15 @@ The average retirement benefit is about $2,070 a month in 2026. Compare your own
 
 ### How do I know if I am on track for retirement?
 
-Compare what you will be able to spend each month later with what you want to spend. Button Counter works that out from your savings, what you set aside each month and your expected pension, and shows what an extra amount or a different stopping age changes.
+Compare what you will have available to spend each month in retirement with what you want to spend. Button Counter works that out from your savings, what you set aside each month and your expected pension, and shows what an extra amount or a different retirement age changes.
 
 ### How much should I save per month for retirement?
 
-It depends on your goal and your timeline, not on one rule. In Button Counter you set what you put aside each month and see what it adds to what you can spend later, next to your pension and Social Security or State Pension.
+It depends on your goal and your timeline, not on one rule. In Button Counter you set how much you save each month and see how it increases your available budget in retirement, next to your pension and Social Security or State Pension.
 
 ### Is it better to save or invest for retirement?
 
-Over long periods, investments have usually grown more than savings accounts, with ups and downs along the way. Button Counter shows what different mixes could mean for your monthly income later, so you can see the difference for yourself. It is not financial advice.
+Over long periods, investments have usually grown more than savings accounts, with ups and downs along the way. Button Counter shows what different mixes could mean for your monthly income in retirement, so you can see the difference for yourself. It is not financial advice.
 
 ## Facts
 
