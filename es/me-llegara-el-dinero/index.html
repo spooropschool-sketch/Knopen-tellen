@@ -41,7 +41,7 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-600.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="/fonts/inter-400.woff" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="/fonts/inter-600.woff" crossorigin>
-<link rel="stylesheet" href="/app.css?v=cdf06ba4">
+<link rel="stylesheet" href="/app.css?v=52694683">
 <link rel="preload" as="image" href="/img/hero-overzicht.webp" fetchpriority="high">
 <script data-goatcounter="https://countingbuttons.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -310,8 +310,8 @@
     <div class="kn-sep" aria-hidden="true"><img loading="lazy" decoding="async" src="/img/knoop-sage.webp" alt="" width="96" height="96"></div>
     <section class="card panel about-story" id="about-story" aria-labelledby="ab-story-h">
       <h2 id="ab-story-h" data-t="about.h">La idea detrás de Button Counter</h2>
-      <div class="ab-story" data-t="about.body"><p class="ab-lead">Button Counter empezó como un proyecto personal. No solo quería saber dónde estaba, sino también qué podía hacer para llegar adonde quería.</p><p>Así que me puse a calcular. Puse mi propia situación en orden y cambié una sola cosa cada vez.</p><p class="ab-ifs"><span>¿Y si aporto más?</span><span>¿Y si sigo trabajando más tiempo?</span><span>¿Y si invierto de otra forma?</span></p><p>Tras cada cambio veía qué efecto tenía. Así descubrí qué estrategia me encaja mejor, no solo para decidir adónde quería llegar, sino también para llegar.</p><p>Esa idea ya la conocía de la enseñanza: como docente, construí un módulo de cálculo que mostraba a los alumnos qué significaba su forma de estudiar para pasar de curso y aprobar.</p><p class="ab-turn">Esa misma visión quiero dártela también a ti.</p><p>Por eso mis propios cálculos se convirtieron en una app para cualquiera que se haga la misma pregunta. Si estás empezando, en plena construcción o con la jubilación ya a la vista: introduces tu situación y pruebas qué marca la diferencia.</p><p>Y como se trata de tu dinero, todo se queda en tu propio navegador.</p><p class="ab-trust">No soy asesor financiero, así que Button Counter ofrece una visión, no asesoramiento. Eso sí, reviso mis cálculos y trabajo con las fuentes que figuran en esta página. Si algo no cuadra, avísame en esta página y lo miraré.</p><p class="ab-close">Porque no se trata solo de lo que construyes, sino sobre todo de lo que puedes hacer con ello.</p></div>
-      <div class="ab-maker"><img loading="lazy" decoding="async" src="/img/paul-spoor.webp" width="96" height="96" alt="Retrato de Paul Spoor, creador de Button Counter" data-t-alt="about.photoAlt" loading="lazy" decoding="async"><p><b>Paul Spoor</b><span data-t="about.makerLine">Creó Button Counter. Primero docente, ahora asesor en educación.</span></p></div>
+      <div class="ab-story" data-t="about.body"><p class="ab-lead">Button Counter empezó como un proyecto personal. No solo quería saber dónde estaba, sino también qué podía hacer para llegar adonde quería.</p><p>Así que me puse a calcular. Puse mi propia situación en orden y cambié una sola cosa cada vez.</p><p class="ab-ifs"><span>¿Y si aporto más?</span><span>¿Y si sigo trabajando más tiempo?</span><span>¿Y si invierto de otra forma?</span></p><p>Tras cada cambio veía qué efecto tenía. Así descubrí qué estrategia me encaja mejor, no solo para decidir adónde quería llegar, sino también para llegar.</p><p>Esa idea ya la conocía de la enseñanza: como docente, construí un módulo de cálculo que mostraba a los alumnos qué significaba su forma de estudiar para pasar de curso y aprobar.</p><p class="ab-turn">Esa misma visión quiero dártela también a ti.</p><p>Por eso mis propios cálculos se convirtieron en una app para cualquiera que se haga la misma pregunta. Si estás empezando, en plena construcción o con la jubilación ya a la vista: introduces tu situación y pruebas qué marca la diferencia.</p><p>Y como se trata de tu dinero, todo se queda en tu propio navegador.</p><p class="ab-close">Porque no se trata solo de lo que construyes, sino sobre todo de lo que puedes hacer con ello.</p></div>
+      <div class="ab-maker"><img loading="lazy" decoding="async" src="/img/paul-spoor.webp" width="96" height="96" alt="Retrato de Paul Spoor, creador de Button Counter" data-t-alt="about.photoAlt" loading="lazy" decoding="async"><p><b>Paul Spoor</b><span data-t="about.makerLine">Creó Button Counter. Docente de corazón.</span></p></div>
       <p class="tv-thanks ab-thanks" data-t="intro.thanks">Gracias a todas las personas que han ayudado a pensar: cada comentario mejora esta app.</p>
     </section>
     <div class="about-grid">
@@ -520,7 +520,7 @@
 </div>
 
 <script src="/model.js?v=b8be8ccd" data-model></script>
-<script src="/i18n/es.js?v=735b5e1a"></script>
+<script src="/i18n/es.js?v=91f03cf2"></script>
 <script>
 (function () {
   /* ================= landen, talen en gegevens ================= */
@@ -3503,7 +3503,7 @@ var TRK = {
       var PB = TV_PROBOX[tvFocusCh.id], db = $(PB[0]), sl = db.querySelector('.tvp-slot');
       if (!sl) { sl = document.createElement('div'); sl.className = 'tvp-slot'; db.querySelector('summary').insertAdjacentElement('afterend', sl); }
       var op = !db.classList.contains('tvp-open'); db.classList.toggle('tvp-open', op); db.open = op;
-      sl.innerHTML = op ? tvProHtml(PB[1], tvFocusCh.id) : '';
+      sl.innerHTML = op ? tvProSoft(PB[1]) : '';
       if (op) { track('pro-1-zien-' + PB[1]); track('pro-2-slot-' + PB[1]); }
       return;
     }
@@ -4760,7 +4760,7 @@ var TRK = {
   function tvProToggle(box, w) {
     var sl = box.querySelector(':scope > .tvp-slot2');
     if (sl) { sl.remove(); return; }
-    sl = document.createElement('div'); sl.className = 'tvp-slot2'; sl.innerHTML = tvProHtml(w, ''); box.appendChild(sl);
+    sl = document.createElement('div'); sl.className = 'tvp-slot2'; sl.innerHTML = tvProSoft(w); box.appendChild(sl);
     track('pro-1-zien-' + w); track('pro-2-slot-' + w);
   }
   /* uitleg bij de knoppen zelf, zodat je leest wat het is voordat je een slotje ziet */
@@ -4771,6 +4771,12 @@ var TRK = {
     if (ip && !ip.querySelector('.tvp-ex')) { var b = document.createElement('p'); b.className = 'tvp-ex'; ip.insertBefore(b, ip.firstChild); }
     var e1 = cf && cf.querySelector('.tvp-ex'), e2 = ip && ip.querySelector('.tvp-ex');
     if (e1) e1.textContent = t1('tv.curve.ex'); if (e2) e2.textContent = t1('inl.proWhy');
+  }
+  /* versie 30, B (Paul, 8 dec): zacht aanbod. Geen slotjes; wie op een Pro-keuze tikt, krijgt één rustige regel met wat het is en een link.
+     De tik op de keuze (pro-2) en op Dit wil ik in het venster (pro-3) worden nog steeds gemeten. */
+  function tvProSoft(w) {
+    var T = plT(), f = T.f[w] || ['', ''];
+    return '<div class="tvp-soft"><p><b>' + esc(t1('tv.soft.h')) + '</b> ' + esc(f[1]) + '</p><button type="button" class="btn link" data-tvpro="' + w + '">' + esc(t1('tv.soft.cta', { p: proPrice() })) + '</button></div>';
   }
   function tvProHtml(w, cid) {
     var T = plT();
@@ -5110,7 +5116,7 @@ var TRK = {
       var ok = !!tv.vf[c.id];
       h += kRow({ act: 'c:' + c.id, cls: ok ? 'done' : 'open', ic: ok ? tvKnoop(i + S.length + 1) : '<span class="tvr-dot"></span>', t: tvChTitle(c), s: join(tvChSub(c), adds(tv.led[c.id] || 0)), st: ok ? 'ok' : 'opt' });
     });
-    if (RP.length) h += '</div><h3 class="tvh-gp">' + esc(t1('tv.g.pro')) + tvLock() + '</h3><div class="tvh-rows">';
+    if (RP.length) h += '</div><h3 class="tvh-gp">' + esc(t1('tv.g.pro')) + '</h3><div class="tvh-rows">';
     R.forEach(function (c, i) {
       if (!c.pro) return;
       var ok = !!tv.vf[c.id];
@@ -5122,7 +5128,11 @@ var TRK = {
     var L = $('tvh-list'); if (L.getAttribute('data-s') !== h) { L.innerHTML = h; L.setAttribute('data-s', h); }
     /* Over: uitleg, privacy en delen */
     var ha = '<div class="tvh-rows">';
-    C.forEach(function (c) { if (c.g === 'over') ha += chRow(c); });
+    /* versie 30 (Paul, 8 dec): Over begint met het verhaal, half opengeklapt: foto, naam en het begin van de tekst; nieuwsgierig, dan Lees verder */
+    var abLead = String(t1('about.body')).split('</p>')[0].replace(/<[^>]*>/g, '').trim();
+    ha = '<section class="ab-tz"><div class="ab-tz-top"><img src="/img/paul-spoor.webp" width="72" height="72" alt="' + esc(t1('about.photoAlt')) + '" decoding="async"><p><b>Paul Spoor</b><span>' + esc(t1('about.makerLine')) + '</span></p></div>' +
+      '<p class="ab-tz-lead">' + esc(abLead) + '</p><button type="button" class="btn ghost sm ab-tz-go" data-tvh="c:over">' + esc(t1('about.more')) + '</button></section>' + ha;
+    C.forEach(function (c) { if (c.g === 'over' && c.id !== 'over') ha += chRow(c); });
     ha += '</div><h2 class="tvh-g">' + esc(t1('tv.g.again')) + '</h2><div class="tvh-rows">' + tvRow({ act: 'a:intro', t: t1('tv.a.intro'), s: t1('tv.a.introS') }) + tvRow({ act: 'a:lang', t: t1('tv.a.lang'), s: t1('tv.a.langS') }) + '</div><h2 class="tvh-g">' + esc(t1('tv.g.share')) + '</h2><div class="tvh-rows">' + tvRow({ act: 'a:share', t: t1('sh.h') }) + tvRow({ act: 'a:tip', t: t1('tc.btn') }) + ($('btn-install') && !$('btn-install').hidden ? tvRow({ act: 'a:install', t: t1('inst.btn'), s: t1('inst.sub') }) : '') + tvRow({ act: 'a:fb', t: t1('duo.tip'), s: t1('duo.tipS') }) + '</div><h2 class="tvh-g">' + esc(t1('tv.g.wipe')) + '</h2><div class="tvh-rows">' + tvRow({ act: 'a:wipe', cls: 'danger', t: t1('wipe.row'), s: t1('wipe.rowS') }) + '</div>' + tvTrustLine();
     var LA = $('tva-list'); if (LA.getAttribute('data-s') !== ha) { LA.innerHTML = ha; LA.setAttribute('data-s', ha); }
     /* Overzicht: de cockpit. Alles klein; tik en het wordt groot (een hoofdstuk of een vraag) */

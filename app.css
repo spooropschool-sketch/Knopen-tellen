@@ -2808,3 +2808,23 @@ html.tv3 .inl-pro > .pro-tag, html.tv3 .wk-tog:has(.pro-tag) > .pro-tag { flex: 
 .tvk-proret { position: relative; margin-top: 22px; }
 .tvk-proret .tvh-x { position: absolute; top: 6px; right: 6px; }
 .tvk-proret .tvp-card { padding-right: 46px; }
+/* versie 30, B (Paul, 8 dec): geen slotjes meer in beeld; een tik op een Pro-keuze geeft één rustige regel */
+.pro-tag, .tv-lock, html.tv3 .tv-lock, html.tv3 .pro-tag { display: none !important; }
+html.pro-locked .curve-f .seg-opt:not(:first-child) > span::after { content: none; }
+.tvp-soft { margin: 12px 0 4px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.tvp-soft p { margin: 0 0 4px; font-size: 14.5px; line-height: 1.45; color: var(--ink2); }
+.tvp-soft p b { color: var(--ink); font-weight: 600; }
+.tvp-soft .btn.link { min-height: 40px; padding: 0; font-size: 14.5px; }
+/* versie 30 (Paul, 8 dec): Over begint met het verhaal */
+.ab-tz { margin: 4px 0 26px; padding: 18px 16px 14px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+.ab-tz-top { display: flex; align-items: center; gap: 14px; }
+.ab-tz-top img { width: 72px; height: 72px; flex: none; border-radius: 50%; object-fit: cover; background: var(--accent-soft); }
+.ab-tz-top p { margin: 0; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ab-tz-top b { font: 600 20px/1.2 var(--f-display); color: var(--ink); }
+.ab-tz-top span { font-size: 14.5px; line-height: 1.35; color: var(--muted); }
+.ab-tz-lead { position: relative; margin: 14px 0 6px; font-size: 16px; line-height: 1.5; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ab-tz-go { margin-top: 2px; }
+/* versie 30, B: de kaart bij een tweede bezoek rustig, zonder koperen vlak */
+.tvk-proret .tvp-card { border-color: var(--line); background: var(--surface); }
+.tvk-proret .tvp-go { width: auto; min-height: 40px; padding: 0; border: 0; background: none !important; color: var(--accent) !important; box-shadow: none; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; justify-self: start; }
+.tvk-proret .tvp-s { text-align: left; }
