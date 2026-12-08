@@ -869,3 +869,7 @@ Object.assign(I18N.es, {"tt.m.rich": "¿Qué me aporta ahorrar? Estoy contando m
 /* versie 30, B (Paul, 8 dec): Pro zachter, één kopje voor de Pro-onderdelen en een regel met wat nog niet meetelt */ Object.assign(I18N.es, {"tv.g.pro": "Para quien quiere más precisión", "tv.nog": "Aún no se tiene en cuenta:", "tv.nog.and": "y", "tv.nog.debt": "deudas", "tv.nog.pot": "otra pensión o fondo"});
 
 /* versie 30 (Paul, 8 dec): vertrouwenszin weg, regel bij de foto algemener, Over begint met het verhaal; Pro zachter zonder slotjes */ Object.assign(I18N.es, {"about.more": "Seguir leyendo", "tv.soft.h": "Esto forma parte de Pro.", "tv.soft.cta": "Ver Pro · {p}, pago único", "about.makerLine": "Creó Button Counter. Docente de corazón."});
+
+/* versie 30 (8 dec): grote schuld gratis (B5), speelknoppen (C2) */ Object.assign(I18N.es, {"debt.proMore": "Este segundo préstamo cuenta con Pro.", "tv.try": "Prueba:", "tv.try.stop": "Jubilarse un año más tarde", "tv.try.back": "Tu total se ha actualizado al momento. Toca otra vez para deshacerlo.", "sl.bigPro": "¿Es una hipoteca u otro préstamo? Para eso está la tarjeta {debt}.", "oth.cap": "Esta tarjeta llega hasta {max}. Para un préstamo mayor o una hipoteca, usa la tarjeta {debt}."});
+
+/* versie 30, C4 (overdracht): bij de vraag naar spaargeld een korte geruststelling */ Object.assign(I18N.es, {"tv.h.cap": "Más o menos basta. Lo que introduces se queda en tu propio dispositivo."});

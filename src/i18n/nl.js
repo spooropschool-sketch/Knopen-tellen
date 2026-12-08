@@ -869,3 +869,7 @@ Object.assign(I18N.nl, {"tt.m.rich": "Wat levert sparen me op? Ik tel mijn knope
 /* versie 30, B (Paul, 8 dec): Pro zachter, één kopje voor de Pro-onderdelen en een regel met wat nog niet meetelt */ Object.assign(I18N.nl, {"tv.g.pro": "Voor wie het nauwkeuriger wil", "tv.nog": "Telt nog niet mee:", "tv.nog.and": "en", "tv.nog.debt": "schulden", "tv.nog.pot": "extra pensioen of pot"});
 
 /* versie 30 (Paul, 8 dec): vertrouwenszin weg, regel bij de foto algemener, Over begint met het verhaal; Pro zachter zonder slotjes */ Object.assign(I18N.nl, {"about.more": "Lees verder", "tv.soft.h": "Dit zit in Pro.", "tv.soft.cta": "Bekijk Pro · {p} eenmalig", "about.makerLine": "Maakte Knopenteller. Onderwijzer in hart en nieren."});
+
+/* versie 30 (8 dec): grote schuld gratis (B5), speelknoppen (C2) */ Object.assign(I18N.nl, {"debt.proMore": "Deze tweede lening telt mee met Pro.", "tv.try": "Probeer:", "tv.try.stop": "Een jaar later stoppen", "tv.try.back": "Je telling is meteen bijgewerkt. Tik nog eens om het terug te zetten.", "sl.bigPro": "Gaat het om een hypotheek of andere lening? Daarvoor is de kaart {debt}.", "oth.cap": "Dit vak gaat tot {max}. Voor een grotere lening of hypotheek is de kaart {debt}."});
+
+/* versie 30, C4 (overdracht): bij de vraag naar spaargeld een korte geruststelling */ Object.assign(I18N.nl, {"tv.h.cap": "Ongeveer is goed. Wat je invult, blijft op je eigen toestel."});

@@ -36,7 +36,7 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-600.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="/fonts/inter-400.woff" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="/fonts/inter-600.woff" crossorigin>
-<link rel="stylesheet" href="/app.css?v=52694683">
+<link rel="stylesheet" href="/app.css?v=6480bcb4">
 <link rel="preload" as="image" href="/img/hero-overzicht.webp" fetchpriority="high">
 <script data-goatcounter="https://countingbuttons.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -515,7 +515,7 @@
 </div>
 
 <script src="/model.js?v=b8be8ccd" data-model></script>
-<script src="/i18n/es.js?v=91f03cf2"></script>
+<script src="/i18n/es.js?v=ac6ed557"></script>
 <script>
 (function () {
   /* ================= landen, talen en gegevens ================= */
@@ -1244,12 +1244,11 @@
   function renderDebts() {
     var host = $('debts-list'); if (!host) return;
     var D = lists.debts;
-    var lk = plLocked();
-    $('debts-n').hidden = !D.length || lk; $('debts-n').textContent = D.length;
+    var lk = plLocked();   /* versie 30, B5 (Paul, 8 dec): de eerste grote schuld is gratis; vanaf de tweede is het Pro */
+    $('debts-n').hidden = !D.length; $('debts-n').textContent = D.length;
     $('debt-add').hidden = D.length >= 6;
-    $('debts-opb').hidden = !(state.opbouw && D.length) || lk;
-    if (D.length && !lk) $('debts-box').open = true;
-    else if (lk) $('debts-box').open = false;
+    $('debts-opb').hidden = !(state.opbouw && D.length);
+    if (D.length) $('debts-box').open = true;
     function opt(i, f, v, lab, cur) { return '<label class="seg-opt"><input type="radio" name="debt-' + f + '-' + i + '" data-dk="' + f + '" data-i="' + i + '" value="' + v + '"' + (cur ? ' checked' : '') + '><span>' + lab + '</span></label>'; }
     host.innerHTML = D.map(function (q, i) {
       var L = 'data-l="debts" data-i="' + i + '"', id = 'debt-' + i + '-';
@@ -1262,14 +1261,14 @@
         fldL(id + 'v', t1('debt.bal'), numIn(id + 'v', L + ' data-f="v"', q.v, true), curSym()) +
         '</div>' + (i === 0 ? '<p class="hint pot-taxh">' + t1('debt.balHint') + '</p>' : '') +
         '<div class="pot-segs"><span class="debt-q">' + t1('debt.in') + '</span><div class="seg" role="radiogroup" aria-label="' + esc(t1('debt.in')) + '">' + opt(i, 'b', '1', t1('debt.inY'), q.b !== 0) + opt(i, 'b', '0', t1('debt.inN'), q.b === 0) + '</div></div>' +
-        (i === 0 ? '<p class="hint pot-taxh">' + t1('debt.inHint') + '</p>' : '') + '<p class="pot-sum" id="debt-sum-' + i + '"></p></div>';
+        (i === 0 ? '<p class="hint pot-taxh">' + t1('debt.inHint') + '</p>' : '') + '<p class="pot-sum" id="debt-sum-' + i + '"></p>' + (lk && i > 0 ? '<p class="hint debt-pro">' + esc(t1('debt.proMore')) + '</p>' : '') + '</div>';
     }).join('');
     D.forEach(function (q, i) { debtSum(i); });
   }
   function renderLists() { renderPer('P'); renderPer('D'); renderPots(); renderDebts(); }
   function potsOn() { return lists.pots.filter(function (q) { return q.a > 0 && (q.w !== 1 || two()); }); }
-  /* zolang Pro op slot zit, telt een schuld nooit mee (ook niet als die ooit is opgeslagen): de kaart is dicht en de uitkomst blijft zoals zonder schuld */
-  function debtsList() { return plLocked() ? [] : lists.debts; }
+  /* versie 30, B5: zolang Pro op slot zit, telt alleen de eerste grote schuld mee (één hypotheek of lening is gratis) */
+  function debtsList() { return plLocked() ? lists.debts.slice(0, 1) : lists.debts; }
   function debtsOn() { return debtsList().filter(function (q) { return debtCalc(q).ok; }); }
   document.addEventListener('input', function (ev) {
     var e = ev.target, l = e.getAttribute && e.getAttribute('data-l'); if (!l || !lists[l]) return;
@@ -2405,6 +2404,7 @@ var TRK = {
  'extra-view-ladder': ['extra', 'Maandbudget-ladder bekeken'],
  'pro-debts-open': ['pro', 'Schuld geopend'],
  'pro-debt-add': ['pro', 'Schuld toegevoegd'],
+ 'extra-debt-add': ['extra', 'Versie 30: grote schuld toegevoegd (de eerste is gratis)'],
  'pro-view-plans': ['pro', 'Twee plannen vergelijken bekeken'],
  'pro-spend-curve': ['pro', 'Uitgavenverloop gekozen'],
  'pro-plan-save': ['pro', 'Plan A of B bewaard'],
@@ -2426,18 +2426,31 @@ var TRK = {
 /*TRK-END*/
   /* Anoniem tellen welke functies gebruikt worden: alleen de naam van de functie, hooguit 1x per bezoek, nooit wat je invult. Niet bij Do Not Track. */
   var trkSeen = {}, TRK_ON = /^(www\.)?countingbuttons\.com$/.test(location.hostname), TRK_DNT = navigator.doNotTrack === '1' || window.doNotTrack === '1';
+  /* versie 30, E3 (overdracht): meettest voor Paul. Open de site met #meettest; dan toont de app onderin elk meetpunt en of het echt is verstuurd.
+     Zo is op je eigen telefoon te zien waarom een tik (zoals Dit wil ik · 14,99) niet in GoatCounter aankomt. Alleen voor dit tabblad. */
+  var TRK_TEST = false;
+  try { if (location.hash === '#meettest') sessionStorage.setItem('kt-meettest', '1'); TRK_TEST = sessionStorage.getItem('kt-meettest') === '1'; } catch (e) {}
+  function trkShow(n, why) {
+    if (!TRK_TEST) return;
+    var b = document.getElementById('trk-test');
+    if (!b) { b = document.createElement('div'); b.id = 'trk-test'; b.setAttribute('aria-live', 'polite'); b.style.cssText = 'position:fixed;left:8px;right:8px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:9999;max-height:30vh;overflow:auto;padding:8px 10px;border-radius:12px;background:rgba(20,24,22,.92);color:#fff;font:12px/1.4 system-ui,sans-serif;'; document.body.appendChild(b); }
+    var l = document.createElement('div'); l.textContent = new Date().toLocaleTimeString() + '  ev/' + n + '  ' + why; b.insertBefore(l, b.firstChild);
+  }
   function track(n) {
     if (trkSeen[n] || !TRK[n]) return; trkSeen[n] = 1;
     if (window.__trkTest) { window.__trkTest.push(n); return; }
-    if (!TRK_ON || TRK_DNT) return;
+    if (!TRK_ON) { trkShow(n, 'niet verstuurd: niet op countingbuttons.com'); return; }
+    if (TRK_DNT) { trkShow(n, 'niet verstuurd: Do Not Track staat aan in deze browser'); return; }
+    var skip = false; try { skip = localStorage.getItem('skipgc') === 't'; } catch (e) {}
+    if (skip) { trkShow(n, 'niet verstuurd: eigen bezoeken worden overgeslagen (skipgc)'); return; }
     var tries = 0;
     (function send() {
-      try { if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count({ path: 'ev/' + n, title: n, event: true }); return; } } catch (e) { return; }
-      if (++tries < 8) setTimeout(send, 800);
+      try { if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count({ path: 'ev/' + n, title: n, event: true }); trkShow(n, 'verstuurd'); return; } } catch (e) { trkShow(n, 'fout: ' + e.message); return; }
+      if (++tries < 8) setTimeout(send, 800); else trkShow(n, 'niet verstuurd: GoatCounter is niet geladen (geblokkeerd?)');
     })();
   }
   var TRK_CLICK = [['.share-open', 'reach-share-open'], ['#sh-link', 'reach-share-link'], ['#sh-print', 'pro-share-print'], ['#sh-copy', 'pro-share-summary'], ['.fb-open', 'reach-tip-open'], ['.duo-r', 'reach-coffee-click'],
-    ['#btn-install', 'reach-install-click'], ['#btn-theme', 'extra-theme'], ['#btn-tour', 'extra-tour'], ['[data-addper]', 'pro-period-add'], ['#pot-add', 'pro-pot-add'], ['#pots-box > summary', 'pro-pots-open'], ['#debts-box > summary', 'pro-debts-open'], ['#debt-add', 'pro-debt-add'],
+    ['#btn-install', 'reach-install-click'], ['#btn-theme', 'extra-theme'], ['#btn-tour', 'extra-tour'], ['[data-addper]', 'pro-period-add'], ['#pot-add', 'pro-pot-add'], ['#pots-box > summary', 'pro-pots-open'], ['#debts-box > summary', 'extra-debts-open'], ['#debt-add', 'extra-debt-add'],
     ['[data-pl="save"]', 'pro-plan-save'], ['#nt-fab', 'extra-notes-open']];
   var TRK_CHANGE = { 'q-budget': 'core-budget', 'q-startkapitaal': 'core-capital', 'q-inleg': 'extra-inleg', 'q-country': 'core-country', 'country-intro': 'core-country', 'lang-top': 'reach-language', 'lang-intro': 'reach-language',
     'n-werkP': 'extra-income-work', 'n-werkD': 'extra-income-work', 'n-werkTotP': 'extra-income-work', 'n-werkTotD': 'extra-income-work', 'n-pensioenPaul': 'extra-pension', 'n-pensioenDiana': 'extra-pension', 'n-pensioenLeeftijd': 'extra-pension', 'n-pensioenLeeftijdDiana': 'extra-pension', 'n-spP': 'extra-statepension', 'n-spD': 'extra-statepension', 'n-aowPaul': 'extra-statepension', 'n-aowDiana': 'extra-statepension',
@@ -2586,7 +2599,7 @@ var TRK = {
     var key = planKey(pl);
     if (planCache[key] || planBusy[key]) return planCache[key] || null;
     var st = loadNums({}, pl.state), L = cleanLists(pl.lists), ports = {};
-    st.perP = L.perP; st.perD = L.perD; st.pots = L.pots; st.debts = plLocked() ? [] : L.debts;
+    st.perP = L.perP; st.perD = L.perD; st.pots = L.pots; st.debts = plLocked() ? L.debts.slice(0, 1) : L.debts;
     [1, 2, 3, 4].forEach(function (i) { var ps = portStat(i); ports[i] = { w: ps.w, mu: ps.mu, sd: ps.sd }; });
     planBusy[key] = 1;
     calcX({ st: st, cap: st.startkapitaal, nl: pl.country === 'NL', pfUser: st.portfolio, autoIdx: 2, ports: ports }, function (r) {
@@ -3317,7 +3330,7 @@ var TRK = {
         'purchasing-power': ['Purchasing power by country', 'See where your monthly budget is worth the most.'],
         'period': ['Refine by period', 'Enter a different income per age: for example fewer hours from 60.'],
         'pots': ['Extra pension or pot', 'Count an extra pension, inheritance or the sale of your home.'],
-        'debts': ['Count a debt', 'Count a mortgage or loan: the monthly payment, the remaining term and any interest-only part.'],
+        'debts': ['Count several loans', 'Count a second or third mortgage or loan, each with its own monthly payment and term.'],
         'print': ['Print or PDF', 'Keep your result as a neat PDF, for yourself or your adviser.'],
         'summary': ['Copy summary', 'Copy a short summary to share with your partner.']
       }
@@ -3335,7 +3348,7 @@ var TRK = {
         'purchasing-power': ['Koopkracht per land', 'Zie in welk land je maandbudget het meest waard is.'],
         'period': ['Per periode verfijnen', 'Geef per leeftijd een ander inkomen op, bijvoorbeeld minder uren vanaf 60.'],
         'pots': ['Extra pensioen of pot', 'Tel een extra pensioen, erfenis of de verkoop van je huis mee.'],
-        'debts': ['Schuld meetellen', 'Tel een hypotheek of lening mee: de maandlast, de looptijd en een eventueel aflossingsvrij deel.'],
+        'debts': ['Meerdere leningen meetellen', 'Tel een tweede of derde hypotheek of lening mee, elk met een eigen maandlast en looptijd.'],
         'print': ['Print of pdf', 'Bewaar je uitkomst als nette pdf, voor jezelf of je adviseur.'],
         'summary': ['Samenvatting kopiëren', 'Kopieer een korte samenvatting om met je partner te delen.']
       }
@@ -3353,7 +3366,7 @@ var TRK = {
         'purchasing-power': ['Kaufkraft nach Land', 'Sehen Sie, in welchem Land Ihr Monatsbudget am meisten wert ist.'],
         'period': ['Nach Zeiträumen verfeinern', 'Geben Sie je Alter ein anderes Einkommen an, zum Beispiel weniger Stunden ab 60.'],
         'pots': ['Zusätzliche Rente oder Topf', 'Rechnen Sie eine zusätzliche Rente, ein Erbe oder den Verkauf Ihres Hauses mit ein.'],
-        'debts': ['Schulden mitrechnen', 'Rechnen Sie eine Hypothek oder einen Kredit mit ein: die monatliche Rate, die Restlaufzeit und einen etwaigen tilgungsfreien Teil.'],
+        'debts': ['Mehrere Kredite mitrechnen', 'Rechnen Sie eine zweite oder dritte Hypothek oder einen weiteren Kredit mit ein, jeweils mit eigener Rate und Laufzeit.'],
         'print': ['Drucken oder PDF', 'Bewahren Sie Ihr Ergebnis als ordentliches PDF auf, für sich oder Ihre Beratung.'],
         'summary': ['Zusammenfassung kopieren', 'Kopieren Sie eine kurze Zusammenfassung für Ihren Partner.']
       }
@@ -3371,7 +3384,7 @@ var TRK = {
         'purchasing-power': ['Pouvoir d’achat par pays', 'Voyez dans quel pays votre budget mensuel vaut le plus.'],
         'period': ['Affiner par période', 'Indiquez un revenu différent selon l’âge, par exemple moins d’heures à partir de 60 ans.'],
         'pots': ['Pension ou capital en plus', 'Comptez une pension en plus, un héritage ou la vente de votre maison.'],
-        'debts': ['Compter une dette', 'Comptez un prêt immobilier ou un crédit : la mensualité, la durée restante et une éventuelle partie in fine.'],
+        'debts': ['Compter plusieurs prêts', 'Comptez un deuxième ou troisième prêt immobilier ou crédit, chacun avec sa mensualité et sa durée.'],
         'print': ['Imprimer ou PDF', 'Gardez votre résultat en PDF soigné, pour vous ou votre conseiller.'],
         'summary': ['Copier le résumé', 'Copiez un court résumé à partager avec votre partenaire.']
       }
@@ -3389,7 +3402,7 @@ var TRK = {
         'purchasing-power': ['Poder adquisitivo por país', 'Mira en qué país tu presupuesto mensual vale más.'],
         'period': ['Afinar por periodos', 'Indica un ingreso distinto según la edad, por ejemplo menos horas a partir de los 60.'],
         'pots': ['Pensión o fondo extra', 'Cuenta una pensión extra, una herencia o la venta de tu casa.'],
-        'debts': ['Contar una deuda', 'Cuenta una hipoteca o un préstamo: la cuota mensual, el plazo restante y una posible parte sin amortizar.'],
+        'debts': ['Contar varios préstamos', 'Cuenta una segunda o tercera hipoteca o préstamo, cada uno con su cuota y su plazo.'],
         'print': ['Imprimir o PDF', 'Guarda tu resultado como un PDF ordenado, para ti o tu asesor.'],
         'summary': ['Copiar resumen', 'Copia un resumen corto para compartir con tu pareja.']
       }
@@ -3481,6 +3494,7 @@ var TRK = {
   document.addEventListener('click', function (ev) {
     if (!ev.target.closest || ev.target.closest('.pl-modal')) return;
     var t = ev.target, w = null, g = t.closest('.pl-gate'), pt = t.closest('.pro-tag');
+    if (t.closest('#debt-add') && plLocked() && lists.debts.length >= 1) { ev.preventDefault(); ev.stopPropagation(); tvProToggle($('debts-box'), 'debts'); return; }   /* versie 30, B5: een tweede lening is Pro */
     /* testversie 8 (Paul, 28 nov): overal hetzelfde patroon. Je ziet wat er is; een tik op iets met een slotje klapt daar de Pro-kaart open */
     if (tvFocusCh && ['curve', 'per', 'pp'].indexOf(tvFocusCh.id) >= 0) {
       var an = null, ww = null, so = t.closest('.curve-f .seg-opt');
@@ -3503,7 +3517,6 @@ var TRK = {
       return;
     }
     else if (t.closest('#pots-box > summary')) w = 'pots';
-    else if (t.closest('#debts-box > summary')) w = 'debts';
     else if (t.closest('#sh-print')) w = 'print';
     else if (t.closest('#sh-copy')) w = 'summary';
     else { var wk = t.closest('.wk-tog'); if (wk && wk.querySelector('.pro-tag')) w = 'period'; }
@@ -4220,7 +4233,8 @@ var TRK = {
   var tvRet = false, tvChg = '', tvWaiting = false, tvMode = '', tvView = 'step', tvEdit = false, tvSeq = 0, tvTyp = 0, tvIsOpen = false, tvHello = false, tvWant = false, tvTouched = {}, tvTyped = {}, tvWorkYes = null, tvNeed = false, tvFlash = '';
   var tvFocusCh, tvReady, tvHomeY;   /* zonder beginwaarde: de pagina-wissel (go) loopt al één keer voordat dit blok aan de beurt is */
   try { if (tv.last && !sessionStorage.getItem(TVKEY)) tvRet = true; sessionStorage.setItem(TVKEY, '1'); } catch (e) {}
-  var tvProRetNow = tvRet && !!tv.fin && !ui.proRet;   /* versie 30, B3: bij een tweede bezoek met een ingevuld plan één keer de Pro-kaart onderaan het Overzicht */
+  var tvProRetNow = tvRet && !!tv.fin && !ui.proRet;
+  var tvTry = {};   /* versie 30, C2: welke speelknop staat aan, met de waarde van daarvoor */   /* versie 30, B3: bij een tweede bezoek met een ingevuld plan één keer de Pro-kaart onderaan het Overzicht */
   function tvSave() { tv.seen = Date.now(); try { localStorage.setItem(TVKEY, JSON.stringify(tv)); } catch (e) {} }
   /* inlog per land, alleen waar de gekoppelde site een persoonlijk overzicht is; elders een algemene stap */
   var TV_LOGIN = { pen: { NL: 'DigiD', BE: 'itsme / eID', DE: 'Personalausweis + Steuer-ID' }, sp: { BE: 'itsme / eID', FR: 'FranceConnect', ES: 'Cl@ve', IT: 'SPID / CIE', PT: 'Chave Móvel Digital', US: 'Login.gov / ID.me' } };
@@ -4742,7 +4756,7 @@ var TRK = {
   /* onder een verfijnscherm: Klaar, en Volgende naar de eerstvolgende knoop die nog open staat */
   /* testversie 8: in de verfijnschermen kom je een paar keer langs Pro, met een echte knop (Paul, 28 nov) */
   var TV_PRO = {};   /* testversie 8: geen losse Pro-kaarten meer onder een scherm; de kaart opent waar je op een slotje tikt (Paul, 28 nov) */
-  var TV_PROBOX = { debt: ['debts-box', 'debts'], pot: ['pots-box', 'pots'] };   /* hier opent de kaart pas als je het onderdeel met het slotje openklapt (Paul, 28 nov) */   /* schulden: de kaart opent onder Grote schulden (Paul, 28 nov) */
+  var TV_PROBOX = { pot: ['pots-box', 'pots'] };   /* versie 30, B5: Grote schulden is niet meer op slot; alleen een tweede lening is Pro */   /* hier opent de kaart pas als je het onderdeel met het slotje openklapt (Paul, 28 nov) */   /* schulden: de kaart opent onder Grote schulden (Paul, 28 nov) */
   var TV_PROTX = { curve: ['', 'tv.pro.curveS'], per: ['inl.h', 'inl.proWhy'] };   /* schermen die alleen uit de Pro-kaart bestaan: één zin uitleg erbij */   /* eigen tekst waar het Pro-scherm het hele hoofdstuk is */
   function proPrice() { return prefs.lang === 'nl' ? '€ 14,99' : (prefs.lang === 'en' ? '€14.99' : '14,99 €'); }   /* testversie 8: van 29 naar 14,99 (Paul, 28 nov) */
   function tvProCard(ch) {
@@ -5058,6 +5072,11 @@ var TRK = {
     /* versie 30, B4 (Paul, 8 dec): eerlijk zeggen wat nog niet meetelt, zonder slot; een tik opent het scherm */
     if (tv.fin && state.budget > 0) {
       var NOG = ['debt', 'pot'].filter(function (id) { return tvIsRef(id) && !tv.vf[id]; });
+      if (state.opbouw && tv.done.inl && tv.done.stop) {   /* versie 30, C2 (overdracht): na de eerste uitkomst twee knoppen die meteen doorwerken; nog een tik zet het terug */
+        var TB = function (k, txt) { var on = tvTry[k] !== undefined; return '<button type="button" class="tvh-chip' + (on ? ' on' : '') + '" data-tvh="t:' + k + '" aria-pressed="' + on + '">' + (on ? '<span aria-hidden="true">✓ </span>' : '') + esc(txt) + '</button>'; };
+        st += '<div class="tvh-try"><span class="tvh-try-k">' + esc(t1('tv.try')) + '</span>' + TB('inl', t1('opb.wiSave', { v: eur(100) })) + TB('stop', t1('tv.try.stop')) + '</div>' +
+          (tvTry.inl !== undefined || tvTry.stop !== undefined ? '<p class="tvh-try-h">' + esc(t1('tv.try.back')) + '</p>' : '');
+      }
       if (NOG.length) st += '<p class="tvh-nog">' + esc(t1('tv.nog')) + ' ' + NOG.map(function (id, i) { return (i ? ' ' + esc(t1('tv.nog.and')) + ' ' : '') + '<button type="button" class="btn link" data-tvh="c:' + id + '">' + esc(t1('tv.nog.' + id)) + '</button>'; }).join('') + '.</p>';
     }
     if (ui.introSeen && tv.on && !tv.fin) st += '<div class="tvh-box"><p>' + esc(t1('tv.home.goS', { i: tv.step + 1, m: m })) + '</p><button type="button" class="btn primary" data-tvh="route">' + esc(t1('tv.home.go')) + '</button></div>';
@@ -5154,8 +5173,15 @@ var TRK = {
   }
 
   /* ---- start en terugkomst ---- */
+  /* versie 30, E2 (overdracht): de start van de route uitsplitsen naar ingang (welke vraagpagina, doorgestuurd, extern, direct) en toestel */
+  function trackVia() {
+    var via = LPP ? 'vraag-' + LPP : (/[?&]utm_campaign=/.test(location.search) ? 'deel' : (document.referrer && document.referrer.indexOf(location.host) < 0 ? 'extern' : 'direct'));
+    var dev = window.matchMedia && matchMedia('(pointer: coarse)').matches ? 'tel' : 'pc';
+    TRK['core-start-via-' + via] = ['core', 'Route gestart via ' + via]; TRK['core-start-' + dev] = ['core', 'Route gestart op ' + (dev === 'tel' ? 'telefoon of tablet' : 'computer')];
+    track('core-start-via-' + via); track('core-start-' + dev);
+  }
   function tvStart() {
-    if (exEmpty()) { tv = tvFresh(); tv.on = 1; tv.last = Date.now(); tvChg = ''; tvView = 'step'; tvMode = ''; tvEdit = false; tvTouched = {}; tvWorkYes = null; tv.stopAuto = 1; tvStopSync(); tvSave(); track('core-route-start'); tvWant = true; }
+    if (exEmpty()) { tv = tvFresh(); tv.on = 1; tv.last = Date.now(); tvChg = ''; tvView = 'step'; tvMode = ''; tvEdit = false; tvTouched = {}; tvWorkYes = null; tv.stopAuto = 1; tvStopSync(); tvSave(); track('core-route-start'); trackVia(); tvWant = true; }
     else { tv.step = 0; tvView = 'step'; tvMode = ''; tvEdit = false; tvSave(); track('core-route-again'); tvWant = true; }   /* testversie 6: de introductie opnieuw doen wist niet meer wat elk antwoord bijdraagt.
        testversie 8: wie (opnieuw) een vraag kiest, begint altijd bij de eerste vraag van de route, met zijn antwoorden er nog in, en niet op het Overzicht (Paul, 28 nov) */
   }
@@ -5270,7 +5296,7 @@ var TRK = {
     var a = b.getAttribute('data-tvh'), S = tvSteps(), i;
     if (tv.fin && !tv.hint) { tv.hint = 1; tvSave(); }
     if (a === 'route' || a === 'start') {
-      if (a === 'start') { tv.on = 1; tv.step = 0; track('core-route-start'); }
+      if (a === 'start') { tv.on = 1; tv.step = 0; track('core-route-start'); trackVia(); }
       else { for (i = 0; i < S.length; i++) if (!tv.done[S[i].id] && !(S[i].job && tv.jobs[S[i].id])) break; tv.step = Math.min(i, S.length - 1); }
       tvView = 'step'; tvMode = ''; tvEdit = false; tvOpenUi();
     }
@@ -5281,6 +5307,13 @@ var TRK = {
     else if (a === 'a:share') openShare();
     else if (a === 'a:tip') tipApp('tip');
     else if (a === 'a:tip9') { track('reach-tip-card9'); tip9Send(); ui.tipV9 = true; saveUi(); tvHome(); }
+    else if (a === 't:inl' || a === 't:stop') {
+      var tk2 = a.slice(2), sk = tk2 === 'inl' ? 'inleg' : 'stopLeeftijd', cur = tk2 === 'inl' ? state.inleg : tvStVal('stopLeeftijd'), nv2;
+      if (tvTry[tk2] !== undefined) { nv2 = tvTry[tk2]; delete tvTry[tk2]; track('extra-try-back'); }
+      else { var bd2 = tvStBounds(sk); nv2 = tk2 === 'inl' ? cur + 100 : Math.min(bd2[1], cur + 1); if (nv2 === cur) return; tvTry[tk2] = cur; track('extra-try-' + tk2); }
+      if (tvPut(tk2, sk, nv2)) { if (tk2 === 'inl') syncInputs(); tvTop(); update(); }
+      tvHome();
+    }
     else if (a === 'a:proRetX') { track('pro-terug-x'); tvProRetNow = false; tvHome(); }
     else if (a === 'a:tip9x') { track('reach-tip-card9-x'); ui.tipV9 = true; saveUi(); tvHome(); }
     else if (a === 'a:wipe') openWipe();
@@ -5307,6 +5340,10 @@ var TRK = {
   $('wipe-yes').addEventListener('click', wipeAll);
   $('wipe').addEventListener('click', function (ev) { if (ev.target === $('wipe')) closeWipe(); });
   TRK['extra-wipe'] = ['extra', 'Alles gewist (Opnieuw beginnen onder Over)'];
+  TRK['extra-try-inl'] = ['extra', 'Versie 30: speelknop + 100 per maand opzij op het Overzicht'];
+  TRK['extra-try-stop'] = ['extra', 'Versie 30: speelknop een jaar later stoppen op het Overzicht'];
+  TRK['extra-try-back'] = ['extra', 'Versie 30: speelknop teruggezet'];
+  TRK['extra-debts-open'] = ['extra', 'Versie 30: Grote schulden opengeklapt (gratis)'];
   TRK['pro-1-zien-terug'] = ['pro', 'Versie 30: Pro-kaart onderaan het Overzicht bij een tweede bezoek'];
   TRK['pro-terug-x'] = ['pro', 'Versie 30: Pro-kaart bij tweede bezoek weggeklikt'];
   TRK['extra-ref-offer'] = ['extra', 'Versie 27: aanbod om te verfijnen na de route getoond'];

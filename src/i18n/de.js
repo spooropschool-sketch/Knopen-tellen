@@ -847,3 +847,7 @@ Object.assign(I18N.de, {"tt.m.rich": "Was bringt mir Sparen? Ich zähle meine Kn
 /* versie 30, B (Paul, 8 dec): Pro zachter, één kopje voor de Pro-onderdelen en een regel met wat nog niet meetelt */ Object.assign(I18N.de, {"tv.g.pro": "Für alle, die es genauer wollen", "tv.nog": "Noch nicht berücksichtigt:", "tv.nog.and": "und", "tv.nog.debt": "Schulden", "tv.nog.pot": "weitere Rente oder Topf"});
 
 /* versie 30 (Paul, 8 dec): vertrouwenszin weg, regel bij de foto algemener, Over begint met het verhaal; Pro zachter zonder slotjes */ Object.assign(I18N.de, {"about.more": "Weiterlesen", "tv.soft.h": "Das gehört zu Pro.", "tv.soft.cta": "Pro ansehen · {p} einmalig", "about.makerLine": "Hat Button Counter entwickelt. Lehrer mit Leib und Seele."});
+
+/* versie 30 (8 dec): grote schuld gratis (B5), speelknoppen (C2) */ Object.assign(I18N.de, {"debt.proMore": "Dieser zweite Kredit zählt mit Pro.", "tv.try": "Probieren Sie:", "tv.try.stop": "Ein Jahr später in Rente", "tv.try.back": "Ihre Summe ist sofort aktualisiert. Noch einmal tippen, um es zurückzusetzen.", "sl.bigPro": "Geht es um eine Hypothek oder einen anderen Kredit? Dafür gibt es die Karte {debt}.", "oth.cap": "Diese Karte reicht bis {max}. Für einen größeren Kredit oder eine Hypothek gibt es die Karte {debt}."});
+
+/* versie 30, C4 (overdracht): bij de vraag naar spaargeld een korte geruststelling */ Object.assign(I18N.de, {"tv.h.cap": "Ungefähr reicht. Ihre Eingaben bleiben auf Ihrem eigenen Gerät."});

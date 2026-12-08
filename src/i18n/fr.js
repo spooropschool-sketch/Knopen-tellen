@@ -860,3 +860,7 @@ Object.assign(I18N.fr, {"tt.m.rich": "Qu’est-ce que l’épargne me rapporte ?
 /* versie 30, B (Paul, 8 dec): Pro zachter, één kopje voor de Pro-onderdelen en een regel met wat nog niet meetelt */ Object.assign(I18N.fr, {"tv.g.pro": "Pour un résultat plus précis", "tv.nog": "Pas encore pris en compte :", "tv.nog.and": "et", "tv.nog.debt": "dettes", "tv.nog.pot": "autre pension ou capital"});
 
 /* versie 30 (Paul, 8 dec): vertrouwenszin weg, regel bij de foto algemener, Over begint met het verhaal; Pro zachter zonder slotjes */ Object.assign(I18N.fr, {"about.more": "Lire la suite", "tv.soft.h": "Cela fait partie de Pro.", "tv.soft.cta": "Voir Pro · {p}, une seule fois", "about.makerLine": "A créé Button Counter. Enseignant dans l’âme."});
+
+/* versie 30 (8 dec): grote schuld gratis (B5), speelknoppen (C2) */ Object.assign(I18N.fr, {"debt.proMore": "Ce deuxième prêt compte avec Pro.", "tv.try": "Essayez :", "tv.try.stop": "Partir un an plus tard", "tv.try.back": "Votre total est mis à jour aussitôt. Touchez à nouveau pour annuler.", "sl.bigPro": "S’agit-il d’un prêt immobilier ou d’un autre crédit ? Utilisez alors la carte {debt}.", "oth.cap": "Cette carte va jusqu’à {max}. Pour un prêt plus important ou un prêt immobilier, utilisez la carte {debt}."});
+
+/* versie 30, C4 (overdracht): bij de vraag naar spaargeld een korte geruststelling */ Object.assign(I18N.fr, {"tv.h.cap": "Un ordre de grandeur suffit. Ce que vous saisissez reste sur votre appareil."});
