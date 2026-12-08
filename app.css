@@ -2837,3 +2837,8 @@ html.pro-locked .curve-f .seg-opt:not(:first-child) > span::after { content: non
 .tvh-chip.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
 .tvh-try-h { margin: 8px 2px 0; font-size: 13.5px; color: var(--muted); text-align: center; }
 .debt-pro { color: var(--copper); }
+
+/* versie 30: dankwoord onder Wat is er nieuw */
+.rel-thanks { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.45; color: var(--ink2); }
+.rel-thanks a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 480px) { .rel-thanks { font-size: 14.5px; margin-top: 10px; padding-top: 10px; } }
