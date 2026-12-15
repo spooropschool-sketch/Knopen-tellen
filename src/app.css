@@ -2857,3 +2857,183 @@ html.tv3 .tvh-box.tipk .tvh-x { top: 8px; right: 8px; }
 .tvk-proret .tvp-card { border: 0; border-radius: 22px; padding: 16px 52px 16px 16px; }
 .tvk-proret .tvh-x { top: 8px; right: 8px; }
 .tvk-proret { margin-top: 14px; }
+
+/* =====================================================================
+   Testversie 11 (Paul, 15 dec 2026): de muntknoop-huisstijl.
+   Biljetgroen, papier, messing en muntgroen; Instrument Serif voor koppen en bedragen, Inter voor de rest;
+   gravure, guilloché en de kartelrand. Alleen onder html.tv11, zodat de laag in één keer weg kan.
+   ===================================================================== */
+@font-face { font-family: "Instrument Serif"; font-style: normal; font-weight: 300 800; font-display: swap; src: url("fonts/instrument-serif-400.ttf") format("truetype"); }
+@font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 300 800; font-display: swap; src: url("fonts/instrument-serif-400-italic.ttf") format("truetype"); }
+:root.tv11 {
+  color-scheme: light;
+  --bg: #F3EEE4; --surface: #FBF8F2; --surface2: #ECE5D8; --ink: #0B1411; --ink2: #2E3D36; --muted: #56625C;
+  --line: #DCD2C0; --grid: #E6DECF;
+  --accent: #0F2C24; --accent-soft: #DCE6DF; --on-accent: #F3EEE4; --copper: #9A4F27;
+  --brass: #7F6128; --stitch: #0F2C24; --kartel: #8A6A2E;
+  --good: #1D6B45; --good-bg: #E0EEE4; --warn: #85570A; --warn-bg: #F4E8CC; --bad: #A33424; --bad-bg: #F6E0D9;
+  --glass: rgba(243, 238, 228, 0.86); --scrim: rgba(11, 20, 17, 0.5);
+  --shadow: 0 1px 0 rgba(11, 20, 17, 0.03), 0 14px 30px -24px rgba(11, 20, 17, 0.35);
+  --shadow-up: 0 2px 0 rgba(11, 20, 17, 0.03), 0 24px 44px -26px rgba(11, 20, 17, 0.45);
+  --ring: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent);
+  --f-display: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --r-card: 14px; --r-ctl: 10px;
+  font-synthesis: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root.tv11:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0F2C24; --surface: #133429; --surface2: #183B30; --ink: #F3EEE4; --ink2: #D2D8D3; --muted: #AEB4B3;
+    --line: #2D4C40; --grid: #22433A;
+    --accent: #8FD3B6; --accent-soft: #1C4033; --on-accent: #0B1411; --copper: #E09A70;
+    --brass: #C4A46B; --stitch: #F3EEE4; --kartel: #C4A46B;
+    --good: #8FD3A4; --good-bg: #17382A; --warn: #E8C06B; --warn-bg: #3A3015; --bad: #F0927F; --bad-bg: #3C221C;
+    --glass: rgba(15, 44, 36, 0.84); --scrim: rgba(0, 0, 0, 0.6);
+    --shadow: 0 1px 0 rgba(0, 0, 0, 0.2), 0 16px 32px -22px rgba(0, 0, 0, 0.75);
+    --shadow-up: 0 2px 0 rgba(0, 0, 0, 0.2), 0 24px 44px -22px rgba(0, 0, 0, 0.85);
+  }
+}
+:root.tv11[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0F2C24; --surface: #133429; --surface2: #183B30; --ink: #F3EEE4; --ink2: #D2D8D3; --muted: #AEB4B3;
+  --line: #2D4C40; --grid: #22433A;
+  --accent: #8FD3B6; --accent-soft: #1C4033; --on-accent: #0B1411; --copper: #E09A70;
+  --brass: #C4A46B; --stitch: #F3EEE4; --kartel: #C4A46B;
+  --good: #8FD3A4; --good-bg: #17382A; --warn: #E8C06B; --warn-bg: #3A3015; --bad: #F0927F; --bad-bg: #3C221C;
+  --glass: rgba(15, 44, 36, 0.84); --scrim: rgba(0, 0, 0, 0.6);
+  --shadow: 0 1px 0 rgba(0, 0, 0, 0.2), 0 16px 32px -22px rgba(0, 0, 0, 0.75);
+  --shadow-up: 0 2px 0 rgba(0, 0, 0, 0.2), 0 24px 44px -22px rgba(0, 0, 0, 0.85);
+}
+html.tv11 body { background: var(--bg); }
+/* koppen: de serif van een bankbiljet, nooit vetgedrukt nagebootst */
+html.tv11 h1, html.tv11 h2, html.tv11 .wordmark, html.tv11 .tvh-q, html.tv11 #tvi-h, html.tv11 #tva-h { font-weight: 400; letter-spacing: -0.005em; }
+html.tv11 h1 { font-size: 34px; line-height: 1.05; }
+html.tv11 h2 { font-size: 22px; }
+html.tv11 .tvh-q { font-size: 34px; line-height: 1.05; }
+/* labels als randschrift */
+html.tv11 .tv-k, html.tv11 .tvh-k, html.tv11 h2.tvh-g, html.tv11 .tvh-g { letter-spacing: 0.2em; text-transform: uppercase; font-size: 11px; font-weight: 500; color: var(--brass); font-family: var(--f-body); }
+html.tv11 h2.tvh-g span, html.tv11 .tvh-g span { letter-spacing: 0.05em; text-transform: none; color: var(--muted); }
+/* het logo: een munt met kartelrand, binnenin een knoop; geen garen */
+html.tv11 .bm-o { fill: none; stroke: var(--brass); stroke-width: 3.4; stroke-dasharray: 0.55 0.75; }
+html.tv11 .bm-r { fill: var(--brass); stroke: none; opacity: 1; }
+html.tv11 .bm-h { fill: var(--bg); }
+html.tv11 .bm-t { display: none; }
+html.tv11 .wordmark { font-family: var(--f-display); letter-spacing: 0; }
+/* knoppen */
+html.tv11 .btn.primary { box-shadow: none; border-radius: 999px; }
+html.tv11 .btn.primary:hover { filter: brightness(1.06); }
+/* de telling op het Overzicht: een geslagen munt */
+html.tv11 .tvh-hero { position: relative; isolation: isolate; }
+html.tv11 .tvh-hero::before { content: ""; position: absolute; left: 50%; top: 40px; width: 560px; height: 560px; transform: translateX(-50%); background: url("img/guilloche.svg") center / contain no-repeat; opacity: 0.16; z-index: -1; pointer-events: none; }
+html.tv11 .tvo-disc { fill: var(--surface); stroke: var(--kartel); stroke-width: 6; stroke-dasharray: 1.1 1.6; }
+html.tv11 .tvo-tr { stroke: color-mix(in srgb, var(--brass) 22%, var(--surface)); stroke-width: 11; }
+html.tv11 .tvo-fg { stroke: var(--brass); stroke-width: 11; stroke-linecap: butt; }
+html.tv11 .tvo-fg.ok { stroke: var(--accent); }
+html.tv11 .tvo-in { fill: var(--surface); stroke: var(--brass); stroke-width: 0.8; }
+html.tv11 .tvo-hole { fill: var(--brass); }
+html.tv11 #tvh-pic.ring .tv-big b, html.tv11 .tv-big b { font-family: var(--f-display); font-weight: 400; letter-spacing: -0.01em; }
+html.tv11 #tvh-pic.ring .tv-big b { font-size: 46px; line-height: 1; }
+html.tv11 .tv-big b { font-size: 44px; }
+html.tv11 .tvc .tv-big b { font-size: 32px; }
+html.tv11 .tv-line.gap { color: var(--copper); }
+html.tv11 .tv-fill { background: var(--brass); }
+/* rekenspoor-link onder de telling */
+html.tv11 .sp-go { display: flex; align-items: center; gap: 8px; margin: 12px auto 0; padding: 8px 14px; min-height: 44px; border: 1px solid color-mix(in srgb, var(--brass) 55%, transparent); border-radius: 999px; background: transparent; color: var(--ink); font: 500 14px/1.2 var(--f-body); cursor: pointer; }
+html.tv11 .sp-go::before { content: ""; width: 14px; height: 14px; flex: none; background: radial-gradient(circle at 27% 27%, var(--brass) 0 2.2px, transparent 2.6px), radial-gradient(circle at 73% 27%, var(--brass) 0 2.2px, transparent 2.6px), radial-gradient(circle at 27% 73%, var(--brass) 0 2.2px, transparent 2.6px), radial-gradient(circle at 73% 73%, var(--brass) 0 2.2px, transparent 2.6px); }
+html.tv11 .sp-go:hover { border-color: var(--brass); }
+html.tv11 .sp-go:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* kaarten en rijen: strakker, met een haarlijn */
+html.tv11 .tvk-num, html.tv11 .tvk-card, html.tv11 .tvk-fan, html.tv11 .tvh-box, html.tv11 .tvh-rows { border-radius: var(--r-card); }
+html.tv11 .tvk-num b { font-family: var(--f-display); font-weight: 400; font-size: 30px; letter-spacing: 0; }
+html.tv11 .tvk-capv { font-family: var(--f-display); font-weight: 400; }
+/* foto's die nog uit de oude reeks komen: in één toon, tot de nieuwe beelden er zijn */
+html.tv11 .nb img, html.tv11 .pt-art img, html.tv11 .hero-art img, html.tv11 .ec-img img, html.tv11 .nt-spot, html.tv11 .sup-spot, html.tv11 .curve-img, html.tv11 .st-pouch, html.tv11 .ab-tz img { filter: grayscale(0.9) sepia(0.35) contrast(1.02); }
+/* de welkomst: de gegraveerde buidel op guilloché in plaats van de foto */
+html.tv11 .modal-hero { background: #0F2C24; height: auto; padding: 0; }
+html.tv11 .mh-grav { position: relative; display: flex; justify-content: center; align-items: flex-end; height: 200px; overflow: hidden; background: #0F2C24 url("img/guilloche.svg") center 30% / 520px no-repeat; }
+html.tv11 .mh-grav::before { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, #0F2C24 80%, transparent); }
+html.tv11 .mh-grav .bdl { position: relative; height: 188px; width: auto; margin-bottom: -4px; }
+html.tv11 .modal-brand .wordmark { color: #F3EEE4; }
+html.tv11 .modal-brand .bm-o { stroke: #C4A46B; } html.tv11 .modal-brand .bm-r { fill: #C4A46B; } html.tv11 .modal-brand .bm-h { fill: #0F2C24; }
+@media (max-height: 760px) { html.tv11 .mh-grav { height: 150px; } html.tv11 .mh-grav .bdl { height: 142px; } }
+/* gravure-kleuren: lijnen in messing, vlakken in de grondkleur, stiksel in papier (op licht in inkt) */
+.bdl [stroke="#C4A46B"] { stroke: #C4A46B; } .bdl [fill="#C4A46B"] { fill: #C4A46B; } .bdl [fill="#0F2C24"] { fill: #0F2C24; } .bdl [stroke="#F3EEE4"] { stroke: #F3EEE4; }
+.bdl text { font-family: "Instrument Serif", Georgia, serif; }
+/* startscherm: twee doelgroepen, bij 35+ één vraag erachter */
+html.tv11 .iq-pick { border-radius: var(--r-card); border: 1px solid color-mix(in srgb, var(--brass) 45%, var(--line)); background: var(--surface); box-shadow: none; }
+html.tv11 .iq-pick b { font-family: var(--f-display); font-weight: 400; font-size: 24px; letter-spacing: 0; }
+html.tv11 .iq-pick svg { stroke: var(--brass); transition: transform 0.2s; }
+html.tv11 .iq-pick.open { border-color: var(--brass); }
+html.tv11 .iq-pick.open svg { transform: rotate(180deg); }
+.iq-sub { display: grid; gap: 10px; margin: -2px 0 2px; padding: 14px; border-radius: var(--r-card); background: var(--surface2); border: 1px solid color-mix(in srgb, var(--brass) 30%, var(--line)); }
+.iq-sub[hidden] { display: none; }
+.iq-subq { margin: 0; font: 500 11px/1.3 var(--f-body); letter-spacing: 0.2em; text-transform: uppercase; color: var(--brass); }
+.iq-subb { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.iq-w { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-height: 64px; padding: 12px 14px; border: 1px solid color-mix(in srgb, var(--brass) 45%, var(--line)); border-radius: var(--r-ctl); background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; font: inherit; }
+.iq-w b { font-size: 15px; font-weight: 600; line-height: 1.25; }
+.iq-w span { font-size: 13px; color: var(--muted); line-height: 1.3; }
+.iq-w:hover, .iq-w:focus-visible { border-color: var(--accent); }
+.iq-w:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.iq-w.on { background: color-mix(in srgb, var(--accent) 10%, var(--surface)); border-color: var(--accent); }
+@media (max-width: 360px) { .iq-subb { grid-template-columns: minmax(0, 1fr); } }
+
+/* rekenspoor */
+.sp-modal { position: fixed; inset: 0; z-index: 300; display: flex; align-items: flex-end; justify-content: center; background: var(--scrim); padding-top: max(24px, env(safe-area-inset-top, 0px)); }
+.sp-modal[hidden] { display: none; }
+.sp-sheet { position: relative; width: 100%; max-width: 680px; max-height: 100%; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); border-radius: 18px 18px 0 0; box-shadow: var(--shadow-up); overflow: hidden; }
+.sp-sheet::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: repeating-linear-gradient(90deg, var(--kartel, #C4A46B) 0 1px, transparent 1px 4px); opacity: 0.7; }
+.sp-top { position: relative; padding: 22px 64px 12px max(20px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid var(--line); }
+.sp-k { margin: 0 0 4px; font: 500 11px/1.3 var(--f-body); letter-spacing: 0.22em; text-transform: uppercase; color: var(--brass, var(--accent)); }
+.sp-top h2 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: 28px; line-height: 1.1; }
+.sp-x { position: absolute; top: 14px; right: max(12px, env(safe-area-inset-right, 0px)); width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--surface2); color: var(--ink); font-size: 16px; cursor: pointer; }
+.sp-x:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sp-body { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 18px max(20px, env(safe-area-inset-right, 0px)) calc(28px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px)); }
+.sp-res { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 14px 16px; border: 1px solid color-mix(in srgb, var(--brass, var(--accent)) 50%, var(--line)); border-radius: var(--r-card, 14px); background: var(--surface); }
+.sp-res span { font-size: 14px; color: var(--muted); }
+.sp-res b { font-family: var(--f-display); font-weight: 400; font-size: 34px; line-height: 1; font-variant-numeric: tabular-nums; }
+.sp-lead { margin: 12px 0 4px; font-size: 14px; line-height: 1.5; color: var(--ink2); }
+.sp-h3 { display: flex; align-items: center; gap: 10px; margin: 26px 0 10px; font-family: var(--f-display); font-weight: 400; font-size: 22px; line-height: 1.15; }
+.sp-n { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1px dashed var(--brass, var(--accent)); font: 500 13px/1 var(--f-body); color: var(--brass, var(--accent)); }
+.sp-rows { border-top: 1px solid var(--line); }
+.sp-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 72px; align-items: center; gap: 10px; min-height: 48px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.sp-l { font-size: 14px; color: var(--ink2); min-width: 0; }
+.sp-v { font-size: 15px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.sp-ed { justify-self: end; min-height: 44px; padding: 0 2px; font-size: 14px; }
+.sp-mix { margin: 0; padding: 0 0 8px; font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--line); }
+.sp-none { margin: 10px 0; font-size: 14px; color: var(--muted); }
+.sp-f { display: grid; gap: 6px; margin: 12px 0 0; padding: 12px 14px; border-radius: var(--r-ctl, 10px); background: var(--surface2); font-size: 13px; color: var(--ink2); }
+.sp-f code { font: 500 14px/1.5 var(--f-num, var(--f-body)); color: var(--ink); white-space: normal; font-variant-numeric: tabular-nums; }
+.sp-f b { color: var(--ink); }
+.sp-p { margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: var(--ink2); }
+.sp-ex { margin: 14px 0 6px; font-size: 13px; font-weight: 600; color: var(--ink); }
+.sp-calc { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.sp-calc li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.sp-calc li span { color: var(--ink2); min-width: 0; }
+.sp-calc li b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sp-calc li.sum { border-bottom: 0; border-top: 2px solid var(--ink); }
+.sp-calc li.sum b { font-family: var(--f-display); font-weight: 400; font-size: 22px; }
+.sp-tw { margin-top: 16px; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-ctl, 10px); }
+.sp-tw:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sp-t { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.sp-t th, .sp-t td { padding: 8px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line); }
+.sp-t thead th { font-size: 11px; font-weight: 500; letter-spacing: 0.06em; color: var(--muted); background: var(--surface2); white-space: normal; vertical-align: bottom; }
+.sp-t th[scope="row"] { text-align: left; font-weight: 600; }
+.sp-t th small { display: block; font-size: 10px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brass, var(--accent)); }
+.sp-t tr.stop td, .sp-t tr.stop th { background: color-mix(in srgb, var(--brass, var(--accent)) 12%, transparent); }
+.sp-t td.neg { color: var(--bad); }
+.sp-t tbody tr:last-child th, .sp-t tbody tr:last-child td { border-bottom: 0; }
+.sp-src { margin: 16px 0 0; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+@media (min-width: 720px) { .sp-modal { align-items: center; padding: 32px; } .sp-sheet { border-radius: 18px; max-height: calc(100vh - 64px); } }
+.sp-row { grid-template-columns: minmax(96px, 1fr) minmax(0, 1.5fr) auto; }
+.sp-v { min-width: 0; overflow-wrap: anywhere; }
+.sp-t { font-size: 12.5px; }
+.sp-t th, .sp-t td { padding: 7px 8px; }
+.sp-t thead th { letter-spacing: 0.02em; }
+.sp-t { table-layout: fixed; }
+.sp-t col.c1 { width: 17%; } .sp-t col.c2 { width: 29%; } .sp-t col.c3 { width: 24%; } .sp-t col.c4 { width: 30%; }
+.sp-t th, .sp-t td { overflow: hidden; text-overflow: ellipsis; }
+.sp-t { min-width: 0; }
+html.tv11 .modal-brand { background: color-mix(in srgb, #0F2C24 72%, transparent); -webkit-backdrop-filter: none; backdrop-filter: none; border-color: color-mix(in srgb, #C4A46B 40%, transparent); }
+html.tv11 #tvh-pic.ring .tv-k { max-width: 118px; font-size: 11px; line-height: 1.25; }
+html.tv11 #tvh-pic.ring .tvo-tx { padding-top: 8px; }
+html.tv11 #tvh-pic.ring .tv-big b { font-size: 44px; }
