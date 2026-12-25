@@ -41,7 +41,7 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-600.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="/fonts/inter-400.woff" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="/fonts/inter-600.woff" crossorigin>
-<link rel="stylesheet" href="/app.css?v=b4800537">
+<link rel="stylesheet" href="/app.css?v=78bbd5ea">
 <link rel="preload" as="image" href="/img/hero-overzicht.webp" fetchpriority="high">
 <script data-goatcounter="https://countingbuttons.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -5213,11 +5213,10 @@ var TRK = {
       /* versie 30.1 (Paul, 8 dec): de speelknoppen onder de uitkomst zijn er weer uit */
       if (NOG.length) st += '<p class="tvh-nog">' + esc(t1('tv.nog')) + ' ' + NOG.map(function (id, i) { return (i ? ' ' + esc(t1('tv.nog.and')) + ' ' : '') + '<button type="button" class="btn link" data-tvh="c:' + id + '">' + esc(t1('tv.nog.' + id)) + '</button>'; }).join('') + '.</p>';
     }
-    /* testversie 12: het financieel eindrapport (Pro); zonder Pro opent het voorbeeldrapport */
-    if (tv.fin && !wait.length) st += '<button type="button" class="tvh-rap" data-rp="1"><img src="/img/pro-slot.webp" alt="" width="44" height="44"><span class="tvh-tx"><b>' + esc(t1('rp.title')) + '<i class="rp-tag">Pro</i></b><span>' + esc(t1('rp.card')) + '</span></span><span class="tvh-ch" aria-hidden="true">›</span></button>';
-    /* testversie 9: doorstuurkaartje onder je telling, met de vraag die je zelf koos (Paul, 30 nov) */
-    if (tv.fin && !ui.tipV9 && !wait.length) st += '<div class="tvh-box tipk"><p><b>' + esc(t1('tc.h')) + '</b><span>' + esc(t1('tc.s')) + '</span></p><button type="button" class="btn primary" data-tvh="a:tip9">' + esc(t1('tc.btn')) + '</button><button type="button" class="tvh-x" data-tvh="a:tip9x" aria-label="' + esc(t1('tc.x')) + '"><span aria-hidden="true">✕</span></button></div>';
-    if (tv.fin && !tv.hint && !wait.length) st += '<p class="tvh-hint">' + esc(t1('tv.home.hint', { t: t1('tab.input') })) + '</p>';
+    /* testversie 12, opruimen (Paul, 25 dec): onder je telling alleen nog de ene knop; rekenspoor en rapport staan onder Verder kijken, doorsturen onderaan */
+    var st2 = '';
+    if (tv.fin && !tv.hint && !wait.length) st2 += '<p class="tvh-hint">' + esc(t1('tv.home.hint', { t: t1('tab.input') })) + '</p>';
+    if (tv.fin && !ui.tipV9 && !wait.length) st2 += '<div class="tvh-box tipk"><p><b>' + esc(t1('tc.h')) + '</b><span>' + esc(t1('tc.s')) + '</span></p><button type="button" class="btn ghost sm" data-tvh="a:tip9">' + esc(t1('tc.btn')) + '</button><button type="button" class="tvh-x" data-tvh="a:tip9x" aria-label="' + esc(t1('tc.x')) + '"><span aria-hidden="true">✕</span></button></div>';
     var sb = $('tvh-status'); if (sb.getAttribute('data-s') !== st) { sb.innerHTML = st; sb.setAttribute('data-s', st); }
     sb.classList.toggle('low', wait.length > 0 && !(tv.on && !tv.fin) && wait.every(function (q) { return tv.jobs[q.id].t > Date.now(); }));   /* testversie 4: nog niet aan de beurt, dan onder de cijfers */
     /* je knopen: de vragen van de route, met wat elk antwoord bijdraagt */
@@ -5276,23 +5275,26 @@ var TRK = {
     var LA = $('tva-list'); if (LA.getAttribute('data-s') !== ha) { LA.innerHTML = ha; LA.setAttribute('data-s', ha); }
     /* Overzicht: de cockpit. Alles klein; tik en het wordt groot (een hoofdstuk of een vraag) */
     var NU = state.budget > 0 ? tvNums() : [], loop = NU.filter(function (x) { return x.a === 'c:loop'; })[0];
-    var hk = (!fanSrc || !(state.budget > 0)) ? '' : '<button type="button" class="tvk-fan" data-tvh="c:loop"><span class="tvk-h"><img class="tvk-kn" src="/img/knoop-sage.webp" alt="" width="96" height="96"><b>' + esc(t1('fan.h')) + '</b></span>' + tvMiniFan() + '</button>';
+    var hk = (!fanSrc || !(state.budget > 0)) ? '' : '<button type="button" class="tvk-fan" data-tvh="c:loop"><span class="tvk-h"><img class="tvk-kn" src="/img/knoop-sage.webp" alt="" width="96" height="96"><b>' + esc(t1('fan.h')) + '</b><svg class="tvk-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></span>' + tvMiniFan() + '</button>';
     if (loop && hk) hk = hk.replace('</span></span></button>', '</span><b class="tvk-capv">' + esc(loop.v) + (loop.v !== '–' ? ' ' + esc(t1('tv.v.at', { a: Math.round(state.opbouw ? stopAge() : state.eindleeftijd) })) : '') + '</b></span></button>');   /* testversie 8: zonder doel geen lege grafiek (Paul, 28 nov) */   /* ronde 3: alleen om te kijken; het vak eronder opent het grote beeld */
     if (state.budget > 0) {   /* testversie 8: zonder doel geen rij met streepjes (Paul, 28 nov) */
     /* testversie 8: twee rustige tegels met een knoop; het vermogen als je stopt staat in de grafiek */
     var tk = ['slate', 'terra'], ti = 0;
     hk += '<div class="tvk-nums">' + NU.map(function (x) {
-      return x.a && x.a !== 'c:loop' ? '<button type="button" class="tvk-num" data-tvh="' + x.a + '"><img class="tvk-kn" src="/img/mk-' + tk[ti++ % 2] + '.svg" alt="" width="96" height="96"><b' + (x.c ? ' class="' + x.c + '"' : '') + '>' + esc(x.v) + '</b><span>' + esc(x.l) + '</span></button>' : '';
+      return x.a && x.a !== 'c:loop' ? '<button type="button" class="tvk-num" data-tvh="' + x.a + '"><img class="tvk-kn" src="/img/knoop-' + tk[ti++ % 2] + '.webp" alt="" width="96" height="96"><b' + (x.c ? ' class="' + x.c + '"' : '') + '>' + esc(x.v) + '</b><span>' + esc(x.l) + '</span><svg class="tvk-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></button>' : '';
     }).join('') + '<p class="tvk-facts">' + NU.filter(function (x) { return !x.a; }).map(function (x) { return '<span>' + esc(x.l) + ' <b>' + esc(x.v) + '</b></span>'; }).join('') + '</p></div>';
     }
     hk += '<h2 class="tvh-g">' + esc(t1('tv.ck.more')) + '</h2><div class="tvk-cards">';
-    C.forEach(function (c) { if (c.g === 'zien' && TVK_IMG[c.id]) hk += '<button type="button" class="tvk-card" data-tvh="c:' + c.id + '"><img src="/img/knoop-' + TVK_KN[c.id] + '.webp" alt="" loading="lazy" width="96" height="96"><b>' + esc(tvChTitle(c)) + '</b></button>'; });   /* versie 30, B: geen slotjes bij je eerste uitkomst; het slot staat pas in het scherm zelf */
+    if (tv.fin && tv.tot > 0) hk += '<button type="button" class="tvk-card" data-sp="1"><img src="/img/knoop-cream.webp" alt="" width="96" height="96"><b>' + esc(t1('sp.go')) + '</b><svg class="tvk-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></button>' +
+      '<button type="button" class="tvk-card" data-rp="1"><img src="/img/pro-slot.webp" alt="" width="96" height="96"><b>' + esc(t1('rp.title')) + '</b><i class="rp-tag">Pro</i><svg class="tvk-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></button>';
+    C.forEach(function (c) { if (c.g === 'zien' && TVK_IMG[c.id]) hk += '<button type="button" class="tvk-card" data-tvh="c:' + c.id + '"><img src="/img/knoop-' + TVK_KN[c.id] + '.webp" alt="" loading="lazy" width="96" height="96"><b>' + esc(tvChTitle(c)) + '</b><svg class="tvk-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></button>'; });   /* versie 30, B: geen slotjes bij je eerste uitkomst; het slot staat pas in het scherm zelf */
     hk += '</div>';
     if (tvProRetNow && tv.fin && state.budget > 0) {
       if (!ui.proRet) { ui.proRet = true; saveUi(); track('pro-1-zien-terug'); }
       hk += '<div class="tvk-proret">' + tvProHtml('plans', '') + '<button type="button" class="tvh-x" data-tvh="a:proRetX" aria-label="' + esc(t1('tc.x')) + '"><span aria-hidden="true">✕</span></button></div>';
     }
     hk += '<p class="tvh-note">' + esc(t1('disc.line')) + '</p>' + tvTrustLine();
+    hk += st2;
     var K = $('tvk'); if (K.getAttribute('data-s') !== hk) { K.innerHTML = hk; K.setAttribute('data-s', hk); }
     if (tvFlash) setTimeout(function () { tvFlash = ''; }, 50);
   }
