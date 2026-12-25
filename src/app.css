@@ -3197,3 +3197,11 @@ html.tv12 .tvk .tvh-box.tipk p span { font-size: 13px; }
 html.tv12 .tvk .tvh-hint { margin-top: 14px; font-size: 14px; color: var(--muted); text-align: center; }
 html.tv12 .tvk-card::after { content: none; }
 html.tv12 .tvk-card .tvk-go { flex: none; margin-left: auto; width: 16px; height: 16px; fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+/* testversie 12: het effect van je antwoord staat als zin onder het bedrag, niet als los plusgetal ernaast */
+html.tv12 .tv-big { flex-wrap: wrap; }
+html.tv12 .tv-pic .tv-delta, html.tv12 #tvr-pic .tv-delta, html.tv12 #tvc-pic .tv-delta { flex: 0 0 auto; margin: 6px auto 0 0; order: 5; font-size: 13.5px; font-weight: 600; white-space: normal; }
+html.tv12 .tv-big::after { content: ""; flex-basis: 100%; height: 0; order: 4; }
+html.tv12 .tv-pvh { margin-top: -6px; }
+html.tv12 #tvr-pic .tv-big, html.tv12 #tvc-pic .tv-big { flex-wrap: wrap; }
+html.tv12 #tvr-pic .tv-delta, html.tv12 #tvc-pic .tv-delta { margin: 4px auto 0 0; }
+html.tv12 #tvh-pic.ring .tv-big::after { content: none; }

@@ -41,7 +41,7 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-600.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="/fonts/inter-400.woff" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="/fonts/inter-600.woff" crossorigin>
-<link rel="stylesheet" href="/app.css?v=78bbd5ea">
+<link rel="stylesheet" href="/app.css?v=ee3ae599">
 <link rel="preload" as="image" href="/img/hero-overzicht.webp" fetchpriority="high">
 <script data-goatcounter="https://countingbuttons.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -520,7 +520,7 @@
 </div>
 
 <script src="/model.js?v=48efeeaa" data-model></script>
-<script src="/i18n/es.js?v=78eba323"></script>
+<script src="/i18n/es.js?v=407673d1"></script>
 <script>
 (function () {
   /* ================= landen, talen en gegevens ================= */
@@ -4376,8 +4376,9 @@ var TRK = {
     if (tv.tot === null) g('.tv-num').textContent = '…'; else tvAnim(g('.tv-num'), tv.tot);
     var zero = !d && id && id !== 'bud' && id !== 'pers' && !!tvPvSeen[id];   /* testversie 12: iets veranderd dat je bedrag niet raakt, dan staat dat er ook */
     dl.hidden = (!d && !zero) || tvWaiting;
-    if (d) { dl.textContent = tvSigned(d); dl.className = 'tv-delta ' + (d > 0 ? 'up' : 'down'); }
-    else if (zero) { dl.textContent = '± ' + eur(0); dl.className = 'tv-delta flat'; }
+    /* testversie 12 (Paul, 25 dec): '+ € 450' las als iets dat er nog bij komt. Nu in woorden, en het zegt dat het al meetelt */
+    if (d) { dl.textContent = t1(d > 0 ? 'tv12.inUp' : 'tv12.inDown', { v: eur(Math.abs(d)) }); dl.className = 'tv-delta ' + (d > 0 ? 'up' : 'down'); }
+    else if (zero) { dl.textContent = t1('tv12.inZero'); dl.className = 'tv-delta flat'; }
     bar.hidden = !(w > 0) && host.id !== 'tvr-pic';
     g('.tv-fill').style.width = w > 0 ? Math.max(2, Math.min(100, T / w * 100)).toFixed(1) + '%' : '0';
     bar.classList.toggle('ok', w > 0 && T >= w);
@@ -4496,7 +4497,7 @@ var TRK = {
         if (tok !== tvPvTok || tvWaiting) return;
         if (T !== null) {
           var rel = T - tv.tot;
-          if (j.kind === 'st') { j.el.classList.remove('wait'); j.el.classList.add(tvPvCls(rel)); j.el.textContent = j.el.getAttribute('data-age') + ': ' + tvPvTxt(rel); }
+          if (j.kind === 'st') { j.el.classList.remove('wait'); j.el.classList.add(tvPvCls(rel)); j.el.textContent = j.el.getAttribute('data-age') + ': ' + (Math.abs(rel) < 20 ? t1('tv12.same') : t1(rel > 0 ? 'tv12.more' : 'tv12.less', { v: eur(Math.abs(rel)) })); }
           else { var c = rel + (tv.led[j.id] || 0); j.slot.className = 'tv-pv ' + j.kind + ' ' + tvPvCls(c); j.slot.textContent = tvPvTxt(c); }
           any = true; hint();
         }
