@@ -539,14 +539,14 @@
   /* Landinstellingen. sp: staatspensioen (flat = vast bedrag per persoon, netto per maand). tax: belasting op beleggingen.
      e0: levensverwachting bij geboorte man/vrouw (Eurostat 2023; GB ONS 2021-23; US CDC 2023), om de NL-levenstafel te schalen. */
   var CTRY = {
-    NL: { cur: 'EUR', sp: { flat: true, one: 1582, two: 1084 }, tax: { mode: 'nlbox3' }, e0: [80.4, 83.4], le: 'NL', site: 'svb.nl', url: 'https://www.svb.nl/nl/aow', pen: 'https://www.mijnpensioenoverzicht.nl' },
+    NL: { cur: 'EUR', sp: { flat: true, one: 1582, two: 1084 }, tax: { mode: 'nlbox3' }, e0: [80.4, 83.4], le: 'NL', site: 'svb.nl', url: 'https://www.svb.nl/nl/aow/bedragen-aow/aow-bedragen', pen: 'https://www.mijnpensioenoverzicht.nl' },
     BE: { cur: 'EUR', sp: { flat: false }, tax: { rate: 10, allow: 10000 }, e0: [80.4, 84.5], le: 'eu', site: 'mypension.be', url: 'https://www.mypension.be' },
     DE: { cur: 'EUR', sp: { flat: false }, tax: { rate: 26.375, allow: 1000 }, e0: [78.7, 83.5], le: 'eu', site: 'deutsche-rentenversicherung.de', url: 'https://www.deutsche-rentenversicherung.de' },
     FR: { cur: 'EUR', sp: { flat: false }, tax: { rate: 31.4, allow: 0 }, e0: [80.1, 85.7], le: 'eu', site: 'info-retraite.fr', url: 'https://www.info-retraite.fr' },
     ES: { cur: 'EUR', sp: { flat: false }, tax: { rate: 21, allow: 0 }, e0: [81.3, 86.7], le: 'eu', site: 'seg-social.es', url: 'https://www.seg-social.es' },
     IT: { cur: 'EUR', sp: { flat: false }, tax: { rate: 26, allow: 0 }, e0: [81.4, 85.4], le: 'eu', site: 'inps.it', url: 'https://www.inps.it' },
     PT: { cur: 'EUR', sp: { flat: false }, tax: { rate: 28, allow: 0 }, e0: [79.5, 85.3], le: 'eu', site: 'seg-social.pt', url: 'https://www.seg-social.pt' },
-    IE: { cur: 'EUR', sp: { flat: true, one: 1297, two: 1297 }, tax: { rate: 33, allow: 1270 }, e0: [81.1, 84.6], le: 'eu', site: 'gov.ie', url: 'https://www.gov.ie/en/service/state-pension-contributory/' },
+    IE: { cur: 'EUR', sp: { flat: true, one: 1297, two: 1297 }, tax: { rate: 33, allow: 1270 }, e0: [81.1, 84.6], le: 'eu', site: 'gov.ie', url: 'https://www.gov.ie/SPC' },
     GB: { cur: 'GBP', sp: { flat: true, wk: 241.30, yr: '2026/27' }, tax: { rate: 0, allow: 0 }, e0: [78.8, 82.8], le: 'gb', site: 'gov.uk', url: 'https://www.gov.uk/check-state-pension' },
     US: { cur: 'USD', sp: { flat: false }, tax: { rate: 15, allow: 0 }, e0: [75.8, 81.1], le: 'us', site: 'ssa.gov', url: 'https://www.ssa.gov/myaccount/' },
     XX: { cur: 'EUR', sp: { flat: false }, tax: { rate: 0, allow: 0 }, e0: [80.4, 83.4], le: 'xx', site: '', url: '' }
@@ -568,7 +568,7 @@
     US: { sp: {}, pen: { en: 'employer pension' }, penUrl: 'https://www.irs.gov/retirement-plans', penSite: 'irs.gov', taxUrl: 'https://www.irs.gov/taxtopics/tc409', taxSite: 'irs.gov' },
     XX: { sp: {}, pen: {} }
   };
-  var CHECKED = '2026-11-12';
+  var CHECKED = '2026-12-25';
   /* ================= getallen op de vraagpagina's die verouderen =================
      Elk getal op een vraagpagina dat elk jaar of bij een wetswijziging verandert, staat hier (of in de landentabel CTRY).
      Nagekeken op 25 november 2026. Loop ze na bij de jaarlijkse controle van de bronnen. In de teksten (src/i18n, qp.<pagina>.*)
@@ -595,7 +595,7 @@
     us: [['CBS 2024', 'https://www.lifetable.de'], ['CDC', 'https://www.cdc.gov/nchs/fastats/life-expectancy.htm']],
     xx: [['CBS 2024', 'https://www.lifetable.de']]
   };
-  var MKT_SRC = [['Invesco', 'https://www.invesco.com/apac/en/institutional/insights/multi-asset/long-term-capital-market-assumptions.html'], ['Vanguard', 'https://www.vanguardmexico.com/en/home/insights/economic-market-outlook/vanguard-capital-markets-model-forecasts-2026'], ['Amundi', 'https://research-center.amundi.com/article/capital-market-assumptions-2026']];
+  var MKT_SRC = [['Invesco', 'https://www.invesco.com/apac/en/institutional/insights/multi-asset/long-term-capital-market-assumptions.html'], ['Vanguard', 'https://corporate.vanguard.com/vcmm'], ['Amundi', 'https://research-center.amundi.com/article/capital-market-assumptions-2026']];
   var CORDER = ['NL', 'BE', 'DE', 'FR', 'ES', 'IT', 'PT', 'IE', 'GB', 'US', 'XX'];
   var NL_E0 = [80.4, 83.4];
   /* resterende levensverwachting, CBS-levenstafel 2024 (via lifetable.de) */
@@ -2227,7 +2227,7 @@
       L('https://en.wikipedia.org/wiki/List_of_European_countries_by_life_expectancy', 'src.le'),
       L('https://www.lifetable.de', 'src.cbs'),
       L('https://www.invesco.com/apac/en/institutional/insights/multi-asset/long-term-capital-market-assumptions.html', 'src.invesco'),
-      L('https://www.vanguardmexico.com/en/home/insights/economic-market-outlook/vanguard-capital-markets-model-forecasts-2026', 'src.vanguard'),
+      L('https://corporate.vanguard.com/vcmm', 'src.vanguard'),
       L('https://research-center.amundi.com/article/capital-market-assumptions-2026', 'src.amundi'),
       L('https://www.portfoliolab.app/blog/capital-market-assumptions-consensus', 'src.consensus'),
       L('https://www.sra.nl/nieuws/259001/2026/01/box-3-percentages-vrijstellingen-en-bedragen-2026', 'src.box3'),
