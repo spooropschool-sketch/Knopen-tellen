@@ -301,6 +301,13 @@ function hvRun(X) {
     var pk = near.reduce(function (a, c) { return (a.b90 !== undefined ? c.b90 > a.b90 : c.med > a.med) ? c : a; });
     return { idx: pk.i, succ: pk.succ };
   }
+  /* testversie 12: de voorproef bij een keuze wil alleen weten welke mix de app zou kiezen (X.pickOnly); dat slaat het overige rekenwerk over.
+     Zonder pickOnly verandert er niets. */
+  if (X.pickOnly) {
+    if (X.st.budget > 0 && !(X.cap > 0)) adv = advice(0);
+    if (!X.pfUser) { autoInfo = pick(); autoIdx = autoInfo.idx; }
+    return { autoIdx: autoIdx };
+  }
   if (X.st.budget > 0) { adv = advice(0); adv.long = advice(5, adv.pf); }
   var altC90 = null;
   if (X.st.budget > 0 && X.alts && X.alts.length) { altC90 = {}; X.alts.forEach(function (k) { altC90[k] = advice(0, null, k).c90; }); }
