@@ -3448,3 +3448,5 @@ html.tv-swap body > *:not(.app-bg) { visibility: hidden !important; }
 
 /* versie 35: rij 'Deel je plan' in de lijst op het Overzicht */
 .tvk-card .tvk-inst.shp svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.rel-bug { margin: 2px 0 0; font-size: 14.5px; color: var(--muted); }
