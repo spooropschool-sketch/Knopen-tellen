@@ -3369,3 +3369,12 @@ html.tv12 .tvk-inst svg { width: 15px; height: 15px; fill: none; stroke: current
 @media (min-width: 820px) { .rp-doc .rp-fan text { font-size: 14px; } }
 @media print { .rp-doc .rp-fan text { font-size: 14px; } }
 @media (max-width: 520px) { .rp-modal:not(.is-sample) .rp-bar b { visibility: hidden; flex: 1 1 0; width: 0; } }
+/* ronde 5b: afdruk altijd op wit papier, ook vanuit het donkere thema (de paginamarge nam de donkere achtergrond over) */
+@page { size: A4; margin: 14mm; }
+@media print {
+  html, body, html.tv12, html.tv12 body { background: #fff !important; background-image: none !important; color-scheme: light; }
+  .rp-modal, .rp-scroll, #rp-scroll, .rp-paper.rp-doc { background: #fff !important; }
+}
+.rp-doc .rp-say { max-width: none; }
+.rp-doc .rp-cells > div { justify-content: space-between; }
+@media print { :root, html, html[data-theme], body { color-scheme: only light !important; } }
