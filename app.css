@@ -3442,3 +3442,6 @@ html.tv3 .tvh-box.tipk.tipk1 .btn.primary { margin-top: 10px; min-height: 40px; 
 .rel-shout .rel-sn { font: 600 24px/1.2 var(--f-display); letter-spacing: -0.01em; color: var(--ink); }
 .rel-shout p { margin: 4px 0 0; font-size: 15px; line-height: 1.45; color: var(--ink2); }
 @media (max-width: 480px) { .rel-shout { padding: 14px 16px; } .rel-shout .rel-sn { font-size: 22px; } .rel-shout p { font-size: 14.5px; } }
+
+/* versie 34.1: geen flits van het Overzicht tussen de route en het eerste verfijnscherm */
+html.tv-swap body > *:not(.app-bg) { visibility: hidden !important; }

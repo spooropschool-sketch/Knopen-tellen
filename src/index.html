@@ -5421,7 +5421,15 @@ var TRK = {
       else if (a === 'close' && tvView === 'offer') { tvView = 'step'; track('extra-ref-offer-skip'); tvCloseUi(); tvToHome(true); }
       else if (a === 'close') { if (!tv.fin) { tv.closed = 1; tvSave(); track('core-route-close'); } tvCloseUi(); }
       else if (a === 'refskip') { tvView = 'step'; track('extra-ref-offer-skip'); tvCloseUi(); tvToHome(true); }
-      else if (a === 'refgo') { var f1 = tvRefFirst(); tvView = 'step'; track('extra-ref-offer-go'); tvCloseUi(); if (f1) { tvRefLeft = 2; tvHomeY = 0; navTo('#k-' + f1.id, 1); } else tvToHome(true); }
+      else if (a === 'refgo') {
+        /* versie 34.1 (Paul, 26 dec): het Overzicht flitste even in beeld tussen de route en het eerste verfijnscherm. Nu blijft het scherm leeg tot het verfijnscherm er staat. */
+        var f1 = tvRefFirst(); tvView = 'step'; track('extra-ref-offer-go');
+        if (f1) {
+          var R0 = document.documentElement, done0 = false, rel0 = function () { if (done0) return; done0 = true; window.removeEventListener('hashchange', hc0); requestAnimationFrame(function () { requestAnimationFrame(function () { R0.classList.remove('tv-swap'); }); }); }, hc0 = function () { rel0(); };
+          R0.classList.add('tv-swap'); window.addEventListener('hashchange', hc0); setTimeout(rel0, 600);
+          tvCloseUi(); tvRefLeft = 2; tvHomeY = 0; navTo('#k-' + f1.id, 1);
+        } else { tvCloseUi(); tvToHome(true); }
+      }
       return;
     }
     if ((b = T0.closest('[data-tvr-chip]')) && q) {
