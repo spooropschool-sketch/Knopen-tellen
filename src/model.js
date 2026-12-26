@@ -40,7 +40,7 @@ function runModel(p) {
   for (dtI = 0; dtI < N; dtI++) { debtM.push(0); debtL.push(0); }
   (p.debts || []).forEach(function (dd) {
     var dc = debtCalc(dd); if (!dc.ok) return;
-    /* 26 dec (Paul): spaar je nog en is de schuld afbetaald voordat je stopt met werken, dan zit de maandlast niet in het bedrag
+    /* versie 31 (Paul, 26 dec): spaar je nog en is de schuld afbetaald voordat je stopt met werken, dan zit de maandlast niet in het bedrag
        dat je later wilt besteden. De vraag 'zit dit al in je maandbudget' telt dan niet; anders viel je uitkomst te hoog uit. */
     var stop0 = p.opbouw ? (p.stopLeeftijd > 0 ? p.stopLeeftijd : (p.pensioenLeeftijd || 67)) : 0;
     if (dd.b !== 0 && !(p.opbouw && ageP + dc.n / 12 <= stop0 + 1e-9)) debtIn += dc.pm;
