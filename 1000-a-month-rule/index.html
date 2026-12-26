@@ -515,7 +515,7 @@
 </div>
 
 <script src="/model.js?v=ea3a5a30" data-model></script>
-<script src="/i18n/en.js?v=7023f6d2"></script>
+<script src="/i18n/en.js?v=6454774b"></script>
 <script>
 (function () {
   /* ================= landen, talen en gegevens ================= */
@@ -3118,7 +3118,7 @@ var TRK = {
     else openInst(isIOS ? 'ios' : 'other');
   });
   /* versies met hun punten; nieuwe versie = regel bovenaan toevoegen plus teksten rel.<v>.* */
-  var RELEASES = [{ v: 34, n: 7, f: 0, s: 1, h: 1 },   /* versie 34 (Paul, 26 dec): dankwoord bovenaan; neemt de regels van 32 en 33 over, zodat niemand ze dubbel ziet */
+  var RELEASES = [{ v: 34, n: 8, f: 0, s: 1, h: 1 },   /* versie 34 (Paul, 26 dec): dankwoord bovenaan; neemt de regels van 32 en 33 over, zodat niemand ze dubbel ziet */
      { v: 31, n: 0, f: 2 }, { v: 30, n: 5, f: 3, t: 1 }, { v: 29, n: 6, f: 2 }, { v: 28, n: 1, f: 0 }, { v: 27, n: 4, f: 5 }, { v: 26, n: 7, f: 0 }, { v: 25, n: 8, f: 0 }, { v: 24, n: 2, f: 0 }, { v: 23, n: 7, f: 0 }, { v: 22, n: 3, f: 0 }, { v: 21, n: 6, f: 0 }, { v: 20, n: 7, f: 0 }, { v: 19, n: 1, f: 0 }, { v: 18, n: 2, f: 0 }, { v: 17, n: 2, f: 0 }, { v: 16, n: 3, f: 0 }, { v: 15, n: 1, f: 0 }, { v: 14, n: 2, f: 0 },{ v: 12, n: 1, f: 0 }, { v: 11, n: 1, f: 0 }, { v: 9, n: 2, f: 0 }, { v: 8, n: 2, f: 0 }, { v: 7, n: 6, f: 5 }], REL_LAST = RELEASES[0].v;
   function relMissed() { var seen = typeof ui.relSeen === 'number' ? ui.relSeen : 6; return RELEASES.filter(function (r) { return r.v > seen; }); }
   function relList(r, kind, cnt) { var h = ''; for (var i = 1; i <= cnt; i++) h += '<li>' + t1('rel.' + r.v + '.' + kind + i) + '</li>'; return h; }
