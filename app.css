@@ -3378,3 +3378,17 @@ html.tv12 .tvk-inst svg { width: 15px; height: 15px; fill: none; stroke: current
 .rp-doc .rp-say { max-width: none; }
 .rp-doc .rp-cells > div { justify-content: space-between; }
 @media print { :root, html, html[data-theme], body { color-scheme: only light !important; } }
+/* ronde 5c (Paul): één linkerkantlijn. Geen kaders met eigen inspringing meer; nadruk komt van lijnen boven een blok. */
+.rp-doc .rp-hero { padding: 6px 0 0; border: 0; border-radius: 0; }
+.rp-doc .rp-cells { gap: 0 20px; margin-top: 18px; }
+.rp-doc .rp-cells > div { padding: 8px 0 0; border: 0; border-top: 2px solid var(--p-green); border-radius: 0; background: none; }
+.rp-doc .rp-say { padding: 0; border-radius: 0; background: none; font-weight: 500; margin-top: 16px; }
+.rp-doc .rp-note { margin: 14px 0 0; padding: 8px 0; border: 0; border-top: 1px solid #C96F4A; border-bottom: 1px solid #C96F4A; background: none; }
+.rp-doc .rp-disc { padding: 10px 0 0; border: 0; border-top: 2px solid var(--p-green); border-radius: 0; background: none; }
+.rp-doc .rp-stack b, .rp-doc .rp-mix b { padding: 0 8px; }
+@page { size: A4; margin: 14mm 6mm; }
+@media print {
+  .rp-doc .rp-sheet { padding: 0 10mm; }
+  .rp-doc .rp-cover { margin: 0 -10mm 8px; padding: 12mm 10mm 10mm; }
+}
+.rp-doc .rp-cells { gap: 14px 20px; }
