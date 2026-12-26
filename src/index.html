@@ -1235,6 +1235,9 @@
   function debtSum(i) {
     var q = lists.debts[i], el = $('debt-sum-' + i); if (!q || !el) return;
     var c = debtCalc(q);
+    /* testversie 12 (Paul, 26 dec): is de schuld afbetaald voordat je stopt met werken, dan is de vraag 'zit dit al in je maandbudget' zinloos; dan staat er één regel uitleg */
+    var pot = el.closest('.pot'), sg = pot ? pot.querySelector('.pot-segs') : null, early = !!state.opbouw && c.ok && state.leeftijdPaul + c.n / 12 <= stopAge() + 1e-9;
+    if (sg) { sg.hidden = early; var hn = pot.querySelector('.pot-taxh'); if (hn) hn.hidden = early; var dn = pot.querySelector('.debt-done'); if (!dn) { dn = document.createElement('p'); dn.className = 'hint debt-done'; sg.parentNode.insertBefore(dn, sg); } dn.hidden = !early; dn.textContent = early ? t1('debt.done', { a: Math.round(stopAge()) }) : ''; }
     el.classList.toggle('muted', !c.ok);
     if (!c.ok) { el.textContent = t1('debt.sumEmpty'); return; }
     var dt = new Date(); dt.setMonth(dt.getMonth() + c.n);

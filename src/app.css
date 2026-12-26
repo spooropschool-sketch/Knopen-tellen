@@ -3254,3 +3254,4 @@ html.tv12.tv3 .tvr #tvr-pic { top: 0; background: var(--bg) !important; padding:
 .xl { margin: 4px 0 6px; }
 .xl-bar { height: 12px; }
 .sex-seg ~ .xp, .field + .xp { margin-top: 16px; margin-bottom: 0; }
+.pot-segs[hidden], .debt-done[hidden], .pot-taxh[hidden] { display: none !important; }
