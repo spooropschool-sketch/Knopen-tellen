@@ -2857,3 +2857,7 @@ html.tv3 .tvh-box.tipk .tvh-x { top: 8px; right: 8px; }
 .tvk-proret .tvp-card { border: 0; border-radius: 22px; padding: 16px 52px 16px 16px; }
 .tvk-proret .tvh-x { top: 8px; right: 8px; }
 .tvk-proret { margin-top: 14px; }
+/* 26 dec: het label 'bron' is een echte link naar de bron */
+.tag.lnk { padding: 0; }
+.tag.lnk a { display: inline-block; padding: 5px 10px; color: inherit; text-decoration: none; border-radius: 99px; }
+.tag.lnk a:hover, .tag.lnk a:focus-visible { text-decoration: underline; }

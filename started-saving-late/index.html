@@ -36,7 +36,7 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-600.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="/fonts/inter-400.woff" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="/fonts/inter-600.woff" crossorigin>
-<link rel="stylesheet" href="/app.css?v=56c07ad7">
+<link rel="stylesheet" href="/app.css?v=b13c468a">
 <link rel="preload" as="image" href="/img/hero-overzicht.webp" fetchpriority="high">
 <script data-goatcounter="https://countingbuttons.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -889,7 +889,15 @@
   };
   function lab(k) { return F[k].lab || ('f.' + k); }
   function hintKey(k) { return F[k].hint || ('h.' + k); }
-  function tagHtml(tg) { return '<span class="tag ' + (tg === 'sp' ? 'bron' : tg) + '" data-tag="' + tg + '"></span>'; }
+  function tagHtml(tg, k) { return '<span class="tag ' + (tg === 'sp' ? 'bron' : tg) + '" data-tag="' + tg + '"' + (k ? ' data-fk="' + k + '"' : '') + '></span>'; }
+  /* 26 dec (Paul): het label 'bron' leek een knop en deed niets. Nu opent het de bron van dat getal. */
+  function tagUrl(tg, k) {
+    var C = CTRY[prefs.country] || {}, L = LOCAL[prefs.country] || {};
+    if (tg === 'sp' || /^aow|^sp[PD]$/.test(k || '')) return C.url || '';
+    if (k === 'eindleeftijd') { var le = LE_SRC[C.le]; return le && le[0] ? le[0][1] : ''; }
+    if (k === 'taxRate' || k === 'taxAllow') return L.taxUrl || '';
+    return '';
+  }
   function numAttr(k) {
     var f = F[k];
     if (/cur|Month|perPersonYear/.test(f.u)) return 'type="text" inputmode="numeric" autocomplete="off" data-money="1"';
@@ -897,14 +905,14 @@
   }
   function knobHtml(k) {
     var f = F[k], r = f.r || [f.min, f.max];
-    return '<div class="knob"><div class="knob-top"><label class="t" for="n-' + k + '" data-t="' + lab(k) + '"></label>' + tagHtml(f.tag) + '</div>' +
+    return '<div class="knob"><div class="knob-top"><label class="t" for="n-' + k + '" data-t="' + lab(k) + '"></label>' + tagHtml(f.tag, k) + '</div>' +
       '<div class="knob-top"><span class="unit" data-t="' + f.u + '"></span><input id="n-' + k + '" ' + numAttr(k) + '></div>' +
       '<input id="r-' + k + '" type="range" min="' + r[0] + '" max="' + r[1] + '" step="' + f.step + '" data-t-aria="' + lab(k) + '">' +
       '<p class="hint" data-t="' + hintKey(k) + '"></p></div>';
   }
   function fieldHtml(k) {
     var f = F[k];
-    return '<div class="field"><div class="ftop"><label for="n-' + k + '" data-t="' + lab(k) + '"></label>' + tagHtml(f.tag) + '</div>' +
+    return '<div class="field"><div class="ftop"><label for="n-' + k + '" data-t="' + lab(k) + '"></label>' + tagHtml(f.tag, k) + '</div>' +
       '<div class="inrow"><input id="n-' + k + '" ' + numAttr(k) + '><span class="unit" data-t="' + f.u + '"></span></div>' +
       (k === 'pensioenPaul' || k === 'pensioenDiana' ? '<p class="hint pen-short" data-t="h.penShort"></p>' : '') +
       '<p class="hint" data-t="' + hintKey(k) + '"' + (k === 'aowPaul' || k === 'aowDiana' || k === 'pensioenPaul' || k === 'pensioenDiana' ? ' data-hfor="' + k + '"' : '') + '></p></div>';
@@ -1007,7 +1015,7 @@
     each('[data-t-aria]', function (e) { e.setAttribute('aria-label', t(e.getAttribute('data-t-aria')).replace(/<[^>]+>/g, '')); });
     each('[data-t-ph]', function (e) { e.setAttribute('placeholder', t(e.getAttribute('data-t-ph'))); });
     each('[data-t-alt]', function (e) { e.setAttribute('alt', t1(e.getAttribute('data-t-alt'))); });
-    each('[data-tag]', function (e) { var g = e.getAttribute('data-tag'); if (g === 'sp') { g = spFlat() ? 'bron' : 'zelf'; e.className = 'tag ' + g; } e.textContent = t1('tag.' + g); });
+    each('[data-tag]', function (e) { var g = e.getAttribute('data-tag'); if (g === 'sp') { g = spFlat() ? 'bron' : 'zelf'; e.className = 'tag ' + g; } var tu = g === 'bron' ? tagUrl(e.getAttribute('data-tag'), e.getAttribute('data-fk')) : ''; if (tu) e.innerHTML = '<a href="' + tu + '" target="_blank" rel="noopener">' + esc(t1('tag.' + g)) + '<span aria-hidden="true"> ↗</span></a>'; else e.textContent = t1('tag.' + g); e.classList.toggle('lnk', !!tu); });
     each('[data-stepk]', function (e) { e.textContent = t1('stepOf', { n: e.getAttribute('data-stepk'), m: STEPS.length }); });
     each('[data-ph-n]', function (e) { e.setAttribute('placeholder', e.getAttribute('data-ph-n') === '1' ? t1('p.you') : t1('p.partner')); });
     each('#stepper button', function (b) { var i = parseInt(b.getAttribute('data-go'), 10); b.setAttribute('aria-label', t1('stepOf', { n: i, m: STEPS.length }) + ': ' + t1(STEPS[i - 1].t)); });
