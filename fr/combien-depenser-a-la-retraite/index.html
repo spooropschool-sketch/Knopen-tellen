@@ -41,7 +41,7 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-600.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="/fonts/inter-400.woff" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="/fonts/inter-600.woff" crossorigin>
-<link rel="stylesheet" href="/app.css?v=7491812d">
+<link rel="stylesheet" href="/app.css?v=0b080886">
 <link rel="preload" as="image" href="/img/hero-overzicht.webp" fetchpriority="high">
 <script data-goatcounter="https://countingbuttons.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -489,11 +489,11 @@
 <div class="modal" id="share" hidden>
   <div class="modal-card share-dlg" role="dialog" aria-modal="true" aria-labelledby="share-h">
     <div class="modal-body">
-      <div class="fb-top"><h2 id="share-h" data-t="sh.h">Partager ou enregistrer votre résultat</h2><button class="fb-x" type="button" id="share-close" data-t-aria="b.close" aria-label="Fermer">✕</button></div>
-      <p class="sub" data-t="sh.sub">Pour votre partenaire, votre conseiller ou pour plus tard.</p>
+      <div class="fb-top"><h2 id="share-h" data-t="sh.h">Partager ou conserver votre plan</h2><button class="fb-x" type="button" id="share-close" data-t-aria="b.close" aria-label="Fermer">✕</button></div>
+      <p class="sub" data-t="sh.sub">Continuer à deux, ou obtenir votre plan en document.</p>
       <div class="share-list">
-        <button type="button" class="share-opt" id="sh-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span><b data-t="sh.link">Copier le lien</b><span data-t="sh.linkS">Le lien contient les chiffres saisis. Toute personne ayant le lien peut les voir.</span></span></button>
-        <button type="button" class="share-opt" id="sh-print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H4.5v-8h15v8H17M7 14h10v6H7z"/></svg><span><b><span data-t="sh.print">Imprimer ou enregistrer en PDF</span><span class="pro-tag" data-pro="print"></span></b><span data-t="sh.printS">Une page soignée avec votre résultat et le graphique.</span></span></button>
+        <button type="button" class="share-opt" id="sh-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span><b data-t="sh.link">Partager votre plan avec votre partenaire</b><span data-t="sh.linkS">Copiez un lien. Votre partenaire ouvre l’appli avec vos chiffres et peut continuer les calculs. Le lien contient vos chiffres.</span></span></button>
+        <button type="button" class="share-opt" id="sh-print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H4.5v-8h15v8H17M7 14h10v6H7z"/></svg><span><b><span data-t="sh.print">Rapport financier</span><span class="pro-tag" data-pro="print"></span></b><span data-t="sh.printS">Votre plan en document, à imprimer, à enregistrer en PDF ou à partager.</span></span></button>
         <button type="button" class="share-opt" id="sh-copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11.5" height="11.5" rx="2"/><path d="M16 8V6.5a2 2 0 0 0-2-2H6.5a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2H8"/></svg><span><b><span data-t="sh.copy">Copier le résumé</span><span class="pro-tag" data-pro="summary"></span></b><span data-t="sh.copyS">Un court texte pour un message ou un e-mail.</span></span></button>
       </div>
       <textarea id="share-out" rows="7" readonly hidden></textarea>
@@ -520,7 +520,7 @@
 </div>
 
 <script src="/model.js?v=ea3a5a30" data-model></script>
-<script src="/i18n/fr.js?v=d5c40500"></script>
+<script src="/i18n/fr.js?v=3e71519b"></script>
 <script>
 (function () {
   /* ================= landen, talen en gegevens ================= */
@@ -784,7 +784,7 @@
     stopLeeftijd: 0,   /* leeftijd waarop je stopt met werken (opbouw); 0 = op je pensioenleeftijd (versie 25) */
     exCap: 0, exBud: 0, exInl: 0, exAge: 0   /* voorbeeldplan (versie 25): de bedragen die de knop 'Probeer eerst een voorbeeld' heeft ingevuld; 0 = geen voorbeeld */
   };
-  var APPV = '34 · 2026-12', TV = true;   /* versie 30: leeftijd eerst, route 18–34, Pro zachter zonder slotjes, speelknoppen, grote schuld mee, Over met het verhaal, AOW samen, Engelse review */   /* versie 29: snelle start, telling bij elke vraag, Overzicht als ring, één Pro-patroon (was testversie 8); versie 26: de hele app rond je telling (was testversie 6); versie 27: Invullen in drie lagen (was testversie 7); versie 28: inschatting per land bij belasting, hints bij staatspensioen */
+  var APPV = '35 · 2026-12', TV = true;   /* versie 30: leeftijd eerst, route 18–34, Pro zachter zonder slotjes, speelknoppen, grote schuld mee, Over met het verhaal, AOW samen, Engelse review */   /* versie 29: snelle start, telling bij elke vraag, Overzicht als ring, één Pro-patroon (was testversie 8); versie 26: de hele app rond je telling (was testversie 6); versie 27: Invullen in drie lagen (was testversie 7); versie 28: inschatting per land bij belasting, hints bij staatspensioen */
   document.documentElement.classList.add('tv3'); document.documentElement.classList.add('tv12');   /* testversie 12: weer in de huisstijl van de draaiende app (Paul, 25 dec); de muntknoop-laag van testversie 11 staat uit */   /* testversie 11: muntknoop-huisstijl, twee doelgroepen, rekenspoor, abonnement */
   var state = {};
   /* stopleeftijd in de opbouw: zelf gekozen, of anders de leeftijd waarop je pensioen ingaat */
@@ -2749,15 +2749,14 @@ var TRK = {
   function closeShare() { $('share').hidden = true; if (shFocus && shFocus.focus) shFocus.focus(); }
   if ($('share')) {
     each('.share-open', function (b) { b.addEventListener('click', openShare); });
+    document.addEventListener('click', function (ev) { if (ev.target.closest && ev.target.closest('[data-shplan]')) { track('reach-share-open'); openShare(); } });
     $('share-close').addEventListener('click', closeShare);
     $('share').addEventListener('click', function (ev) { if (ev.target === $('share')) closeShare(); });
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !$('share').hidden) closeShare(); });
     $('sh-link').addEventListener('click', function () { copyText(shareUrl(), t1('sh.done')); });
     $('sh-copy').addEventListener('click', function () { whenReady(function () { copyText(shareText(), t1('sh.done')); }); });
-    $('sh-print').addEventListener('click', function () {
-      closeShare();
-      if (location.hash !== '#overview' && location.hash !== '') navTo('#overview');
-      setTimeout(function () { each('details.table-view', function (d) { d.open = false; }); try { window.print(); } catch (e) {} }, 250);
+    $('sh-print').addEventListener('click', function () {   /* versie 35: dit is het Financieel eindrapport; de oude losse afdruk is vervallen */
+      closeShare(); if (typeof rpOpen === 'function') rpOpen();
     });
   }
   /* een gedeelde link (?plan=...) laadt de cijfers en haalt ze daarna uit de adresbalk */
@@ -3123,16 +3122,16 @@ var TRK = {
     else openInst(isIOS ? 'ios' : 'other');
   });
   /* versies met hun punten; nieuwe versie = regel bovenaan toevoegen plus teksten rel.<v>.* */
-  var RELEASES = [{ v: 34, n: 8, f: 0, s: 1, h: 1 },   /* versie 34 (Paul, 26 dec): dankwoord bovenaan; neemt de regels van 32 en 33 over, zodat niemand ze dubbel ziet */
+  var RELEASES = [{ v: 35, n: 2, f: 1 }, { v: 34, n: 8, f: 0, s: 1, h: 1 },   /* versie 34 (Paul, 26 dec): dankwoord bovenaan; neemt de regels van 32 en 33 over, zodat niemand ze dubbel ziet */
      { v: 31, n: 0, f: 2 }, { v: 30, n: 5, f: 3, t: 1 }, { v: 29, n: 6, f: 2 }, { v: 28, n: 1, f: 0 }, { v: 27, n: 4, f: 5 }, { v: 26, n: 7, f: 0 }, { v: 25, n: 8, f: 0 }, { v: 24, n: 2, f: 0 }, { v: 23, n: 7, f: 0 }, { v: 22, n: 3, f: 0 }, { v: 21, n: 6, f: 0 }, { v: 20, n: 7, f: 0 }, { v: 19, n: 1, f: 0 }, { v: 18, n: 2, f: 0 }, { v: 17, n: 2, f: 0 }, { v: 16, n: 3, f: 0 }, { v: 15, n: 1, f: 0 }, { v: 14, n: 2, f: 0 },{ v: 12, n: 1, f: 0 }, { v: 11, n: 1, f: 0 }, { v: 9, n: 2, f: 0 }, { v: 8, n: 2, f: 0 }, { v: 7, n: 6, f: 5 }], REL_LAST = RELEASES[0].v;
   function relMissed() { var seen = typeof ui.relSeen === 'number' ? ui.relSeen : 6; return RELEASES.filter(function (r) { return r.v > seen; }); }
   function relList(r, kind, cnt) { var h = ''; for (var i = 1; i <= cnt; i++) h += '<li>' + t1('rel.' + r.v + '.' + kind + i) + '</li>'; return h; }
   function openRel() {
     if (LEAVING) return;
     var list = relMissed(); if (!list.length) return;
-    $('rel-vers').innerHTML = list.map(function (r) {
+    var shout = list.filter(function (r) { return r.s; }).map(function (r) { return '<div class="rel-shout"><span class="rel-sk">' + t1('rel.' + r.v + '.sk') + '</span><b class="rel-sn">' + t1('rel.' + r.v + '.sn') + '</b><p>' + t1('rel.' + r.v + '.st') + '</p></div>'; }).join('');   /* versie 35: het dankwoord staat altijd bovenaan */
+    $('rel-vers').innerHTML = shout + list.map(function (r) {
       return '<section class="rel-ver"><span class="rel-v">' + t1('rel.' + r.v + '.v') + '</span>' +
-        (r.s ? '<div class="rel-shout"><span class="rel-sk">' + t1('rel.' + r.v + '.sk') + '</span><b class="rel-sn">' + t1('rel.' + r.v + '.sn') + '</b><p>' + t1('rel.' + r.v + '.st') + '</p></div>' : '') +
         (r.n ? '<h3>' + t1(r.h ? 'rel.' + r.v + '.h' : 'rel.newH') + '</h3><ul class="rel-list">' + relList(r, 'n', r.n) + '</ul>' : '') +
         (r.f ? '<h3>' + t1('rel.fixH') + '</h3><ul class="rel-list fix">' + relList(r, 'f', r.f) + '</ul>' : '') +
         (r.t ? '<p class="rel-thanks">' + t1('rel.' + r.v + '.t') + '</p>' : '') + '</section>';   /* versie 30: dankwoord (Paul, 8 dec) */
@@ -3559,7 +3558,6 @@ var TRK = {
       return;
     }
     else if (t.closest('#pots-box > summary')) w = 'pots';
-    else if (t.closest('#sh-print')) w = 'print';
     else if (t.closest('#sh-copy')) w = 'summary';
     else { var wk = t.closest('.wk-tog'); if (wk && wk.querySelector('.pro-tag')) w = 'period'; }
     if (!w) { var o = t.closest('.curve-f .seg-opt'); if (o) { var i = o.querySelector('input'); if (i && i.value !== '0') w = 'spend-curve'; } }
@@ -5392,7 +5390,9 @@ var TRK = {
     }
     hk += '<h2 class="tvh-g">' + esc(t1('tv.ck.more')) + '</h2><div class="tvk-cards">';
     if (tv.fin && tv.tot > 0) hk += '<button type="button" class="tvk-card" data-sp="1"><img src="/img/knoop-cream.webp" alt="" width="96" height="96"><b>' + esc(t1('sp.go')) + '</b><svg class="tvk-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></button>' +
-      '<button type="button" class="tvk-card" data-rp="1"><img src="/img/pro-slot.webp" alt="" width="96" height="96"><b>' + esc(t1('rp.title')) + '</b><i class="rp-tag">Pro</i><svg class="tvk-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></button>';
+      '<button type="button" class="tvk-card" data-rp="1"><img src="/img/pro-slot.webp" alt="" width="96" height="96"><b>' + esc(t1('rp.title')) + '</b><i class="rp-tag">Pro</i><svg class="tvk-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></button>' +
+      /* versie 35 (Paul, 26 dec): je plan delen met je partner staat ook op de telefoon in de lijst; het deelvenster was daar niet te bereiken */
+      '<button type="button" class="tvk-card" data-shplan="1"><span class="tvk-inst shp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><b>' + esc(t1('sh.plan')) + '</b><svg class="tvk-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></button>';
     C.forEach(function (c) { if (c.g === 'zien' && TVK_IMG[c.id]) hk += '<button type="button" class="tvk-card" data-tvh="c:' + c.id + '"><img src="/img/knoop-' + TVK_KN[c.id] + '.webp" alt="" loading="lazy" width="96" height="96"><b>' + esc(tvChTitle(c)) + '</b><svg class="tvk-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></button>'; });   /* versie 30, B: geen slotjes bij je eerste uitkomst; het slot staat pas in het scherm zelf */
     /* testversie 12 (Paul, 26 dec): installeren staat ook als regel in de lijst, met hetzelfde pijltje als de knop bovenin, zodat je het icoon leert kennen */
     var ibn = $('btn-install'); if (ibn && !ibn.hidden) hk += '<button type="button" class="tvk-card inst" data-tvh="a:install"><span class="tvk-inst" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5v11M7 10l5 5 5-5M5 20h14"/></svg></span><b>' + esc(t1('inst.h')) + '</b><svg class="tvk-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></button>';

@@ -3445,3 +3445,6 @@ html.tv3 .tvh-box.tipk.tipk1 .btn.primary { margin-top: 10px; min-height: 40px; 
 
 /* versie 34.1: geen flits van het Overzicht tussen de route en het eerste verfijnscherm */
 html.tv-swap body > *:not(.app-bg) { visibility: hidden !important; }
+
+/* versie 35: rij 'Deel je plan' in de lijst op het Overzicht */
+.tvk-card .tvk-inst.shp svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
