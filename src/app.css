@@ -3255,3 +3255,17 @@ html.tv12.tv3 .tvr #tvr-pic { top: 0; background: var(--bg) !important; padding:
 .xl-bar { height: 12px; }
 .sex-seg ~ .xp, .field + .xp { margin-top: 16px; margin-bottom: 0; }
 .pot-segs[hidden], .debt-done[hidden], .pot-taxh[hidden] { display: none !important; }
+
+/* testversie 12 (Paul, 26 dec): de installeerknop valt meer op. Eén stevig pijltje omlaag in plaats van het fijne telefoontje,
+   het woord App erbij (ook op de telefoon) en twee rustige pulsen als de knop verschijnt. */
+html.tv12 .icon-btn.install { width: auto; min-width: 0; height: 36px; padding: 0 12px 0 10px; gap: 5px; border-radius: 99px; font-weight: 700; font-size: 13.5px; letter-spacing: 0.01em; position: relative; }
+html.tv12 .icon-btn.install .ib-l { display: inline; }
+html.tv12 .icon-btn.install svg { width: 18px; height: 18px; stroke-width: 2.6; }
+html.tv12 .icon-btn.install::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; border: 2px solid var(--accent); opacity: 0; pointer-events: none; animation: instPulse 1.6s ease-out 1.2s 2; }
+@keyframes instPulse { 0% { opacity: .7; transform: scale(1); } 100% { opacity: 0; transform: scale(1.35, 1.6); } }
+@media (max-width: 359px) { html.tv12 .icon-btn.install { padding: 0; width: 34px; } html.tv12 .icon-btn.install .ib-l { display: none; } }
+@media (prefers-reduced-motion: reduce) { html.tv12 .icon-btn.install::after { animation: none; } }
+/* op de telefoon blijft de knop bovenin een rond, gevuld icoon, zodat de naam van de app heel blijft; het woord staat in de lijst op het Overzicht */
+@media (max-width: 429px) { html.tv12 .icon-btn.install { padding: 0; width: 38px; height: 38px; } html.tv12 .icon-btn.install .ib-l { display: none; } html.tv12 .icon-btn.install svg { width: 20px; height: 20px; stroke-width: 2.8; } }
+html.tv12 .tvk-inst { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--on-accent); }
+html.tv12 .tvk-inst svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
