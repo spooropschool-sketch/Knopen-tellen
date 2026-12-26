@@ -3209,3 +3209,7 @@ html.tv12 #tvh-pic.ring .tv-big::after { content: none; }
 .tag.lnk { padding: 0; }
 .tag.lnk a { display: inline-block; padding: 5px 10px; color: inherit; text-decoration: none; border-radius: 99px; }
 .tag.lnk a:hover, .tag.lnk a:focus-visible { text-decoration: underline; }
+/* testversie 12: de Pro-knop in het voorbeeldrapport past binnen de kaart, ook met een lange tekst */
+.rp-cta { align-items: stretch; }
+.rp-cta .btn { box-sizing: border-box; width: 100%; max-width: 100%; height: auto; min-height: 48px; padding: 12px 18px; white-space: normal; text-align: center; line-height: 1.25; text-wrap: balance; }
+.rp-acts .btn { max-width: 46vw; overflow: hidden; text-overflow: ellipsis; }
