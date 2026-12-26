@@ -3205,3 +3205,7 @@ html.tv12 .tv-pvh { margin-top: -6px; }
 html.tv12 #tvr-pic .tv-big, html.tv12 #tvc-pic .tv-big { flex-wrap: wrap; }
 html.tv12 #tvr-pic .tv-delta, html.tv12 #tvc-pic .tv-delta { margin: 4px auto 0 0; }
 html.tv12 #tvh-pic.ring .tv-big::after { content: none; }
+/* testversie 12: het label 'bron' is een echte link naar de bron */
+.tag.lnk { padding: 0; }
+.tag.lnk a { display: inline-block; padding: 5px 10px; color: inherit; text-decoration: none; border-radius: 99px; }
+.tag.lnk a:hover, .tag.lnk a:focus-visible { text-decoration: underline; }
