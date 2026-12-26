@@ -3397,3 +3397,8 @@ html.tv12 .tvk-inst svg { width: 15px; height: 15px; fill: none; stroke: current
 /* voorblad: vaste kleuren, ook in het lichte thema */
 .rp-paper.rp-doc .rp-cover h2.rp-title, .rp-paper.rp-doc .rp-cover .rp-brand, .rp-paper.rp-doc .rp-cover .rp-meta dd { color: #fff !important; }
 .rp-paper.rp-doc .rp-cover .rp-kick, .rp-paper.rp-doc .rp-cover .rp-meta dt { color: #BFE0D2 !important; }
+/* testversie 12 (Paul, 26 dec): doorstuurkaartje versimpeld: één vraag en één knop, geen zin over je cijfers */
+html.tv3 .tvh-box.tipk.tipk1 { padding: 14px 44px 14px 16px; }
+html.tv3 .tvh-box.tipk.tipk1 p { margin: 0; }
+html.tv3 .tvh-box.tipk.tipk1 p b { font-size: 15.5px; line-height: 1.3; }
+html.tv3 .tvh-box.tipk.tipk1 .btn.primary { margin-top: 10px; min-height: 40px; }

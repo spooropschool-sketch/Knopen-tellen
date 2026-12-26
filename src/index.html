@@ -5290,7 +5290,7 @@ var TRK = {
     var st2 = '';
     if (tv.fin && !tv.hint && !wait.length) st2 += '<p class="tvh-hint">' + esc(t1('tv.home.hint', { t: t1('tab.input') })) + '</p>';
     /* testversie 12 (Paul, 26 dec): het doorstuurkaartje staat weer direct onder je telling, zoals live, zodat de meting gelijk blijft */
-    if (tv.fin && !ui.tipV9 && !wait.length) st += '<div class="tvh-box tipk"><p><b>' + esc(t1('tc.h')) + '</b><span>' + esc(t1('tc.s')) + '</span></p><button type="button" class="btn primary" data-tvh="a:tip9">' + esc(t1('tc.btn')) + '</button><button type="button" class="tvh-x" data-tvh="a:tip9x" aria-label="' + esc(t1('tc.x')) + '"><span aria-hidden="true">✕</span></button></div>';
+    if (tv.fin && !ui.tipV9 && !wait.length) st += '<div class="tvh-box tipk tipk1"><p><b>' + esc(t1('tc.h')) + '</b></p><button type="button" class="btn primary" data-tvh="a:tip9">' + esc(t1('tc.btn')) + '</button><button type="button" class="tvh-x" data-tvh="a:tip9x" aria-label="' + esc(t1('tc.x')) + '"><span aria-hidden="true">✕</span></button></div>';
     var sb = $('tvh-status'); if (sb.getAttribute('data-s') !== st) { sb.innerHTML = st; sb.setAttribute('data-s', st); }
     sb.classList.toggle('low', wait.length > 0 && !(tv.on && !tv.fin) && wait.every(function (q) { return tv.jobs[q.id].t > Date.now(); }));   /* testversie 4: nog niet aan de beurt, dan onder de cijfers */
     /* je knopen: de vragen van de route, met wat elk antwoord bijdraagt */
