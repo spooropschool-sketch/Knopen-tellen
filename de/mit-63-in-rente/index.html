@@ -36,7 +36,7 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-600.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="/fonts/inter-400.woff" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="/fonts/inter-600.woff" crossorigin>
-<link rel="stylesheet" href="/app.css?v=41f72eb8">
+<link rel="stylesheet" href="/app.css?v=109f55af">
 <link rel="preload" as="image" href="/img/hero-overzicht.webp" fetchpriority="high">
 <script data-goatcounter="https://countingbuttons.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -515,7 +515,7 @@
 </div>
 
 <script src="/model.js?v=48efeeaa" data-model></script>
-<script src="/i18n/de.js?v=d88eac88"></script>
+<script src="/i18n/de.js?v=b71c06e0"></script>
 <script>
 (function () {
   /* ================= landen, talen en gegevens ================= */
@@ -4547,7 +4547,7 @@ var TRK = {
       q('.xl-lg').innerHTML = (yw > 0 ? '<span><i class="xl-w"></i>' + esc(t1('xp.lg.w')) + '</span>' : '') + (yg > 0 ? '<span><i class="xl-g"></i>' + esc(t1('xp.lg.g')) + '</span>' : '') + '<span><i class="xl-a"></i>' + esc(t1('xp.lg.a', { sp: cap1(sp) })) + '</span>';
     }
     if (kind === 'stop') {
-      set('.xp-why', t1('xp.stop.why'));
+      set('.xp-why', '');   /* opgeruimd: de som zegt het al */
       set('.xp-s1', t1('xp.stop.sum', { w: n(yw), r: n(yg + ya) }));
       set('.xp-s2', yg >= 1 ? t1('xp.stop.gap', { g: n(yg), sp: sp }) : t1('xp.stop.nogap', { sp: sp }));
       var d0 = tvPvWith(function () { state.stopLeeftijd = 0; applyAuto(); }, function () { return stopAge(); }), ef = tvSmall(tv.led.stop || 0);
@@ -4556,7 +4556,7 @@ var TRK = {
       var S = (CTRY[prefs.country] || {}).sp || {};
       set('.xp-why', t1('xp.pers.why', { sp: sp }));
       set('.xp-s1', S.flat && S.one && S.two ? t1('xp.pers.sum', { one: eur(S.one), two: eur(S.two), tot: eur(S.two * 2) }) : '');
-      set('.xp-s2', t1('xp.pers.share'));
+      set('.xp-s2', '');
       set('.xp-eff', '');
     } else if (kind === 'sex') {
       set('.xp-why', t1('xp.sex.why'));

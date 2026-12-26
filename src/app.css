@@ -3243,3 +3243,14 @@ html.tv12 #tvr-pic .tv-big:has(.tv-delta.sum:not([hidden])) .tv-pm, html.tv12 #t
 .xl .xl-lg { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
 .xl-lg span { display: inline-flex; align-items: center; gap: 6px; } .xl-lg i { width: 10px; height: 10px; border-radius: 50%; }
 @media (prefers-reduced-motion: reduce) { .xl-bar i, .xl-ages span.mid, html.tv12 .tv-delta.sum { transition: none; } }
+
+/* testversie 12, ronde 4b (Paul, 26 dec, opruimen): de telling bovenaan dekt af wat eronder door schuift; het uitklapveld is een rustige regel, geen vak in een vak */
+html.tv12.tv3 .tvr #tvr-pic { top: 0; background: var(--bg) !important; padding: 10px 2px 12px !important; margin: 0 0 10px !important; box-shadow: 0 12px 14px -12px var(--bg) !important; }
+.xp { margin: 14px 0 16px; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
+.xp > summary { min-height: 44px; padding: 0 2px; font-size: 14px; color: var(--accent); justify-content: flex-start; gap: 6px; }
+.xp > summary svg { width: 14px; height: 14px; }
+.xp-b { padding: 2px 2px 4px; }
+.xp-b p { font-size: 14px; color: var(--ink2, var(--ink)); }
+.xl { margin: 4px 0 6px; }
+.xl-bar { height: 12px; }
+.sex-seg ~ .xp, .field + .xp { margin-top: 16px; margin-bottom: 0; }
