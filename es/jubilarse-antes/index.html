@@ -4573,6 +4573,8 @@ var TRK = {
     }
   }
   function tvXp(host, id) {
+    /* de regel bij een schuld (klaar voor je stopt, of niet) loopt mee met elke herberekening, ook als je elders je stopleeftijd of leeftijd verandert */
+    try { (lists.debts || []).forEach(function (q, i) { debtSum(i); }); } catch (e) {}
     if (host && host.id === 'tvc-pic' && tvFocusCh && tvFocusCh.id === 'nm') {
       var seg = document.querySelector('.sex-seg');
       if (seg && !document.querySelector('details[data-xp="sex"]')) { var holder = seg.closest('.field') || seg.parentNode, w = document.createElement('div'); w.innerHTML = tvXpHtml('sex'); holder.parentNode.insertBefore(w.firstChild, holder.nextSibling); }
