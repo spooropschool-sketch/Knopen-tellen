@@ -41,7 +41,7 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-600.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="/fonts/inter-400.woff" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="/fonts/inter-600.woff" crossorigin>
-<link rel="stylesheet" href="/app.css?v=b1bef271">
+<link rel="stylesheet" href="/app.css?v=733daf02">
 <link rel="preload" as="image" href="/img/hero-overzicht.webp" fetchpriority="high">
 <script data-goatcounter="https://countingbuttons.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -520,7 +520,7 @@
 </div>
 
 <script src="/model.js?v=37896027" data-model></script>
-<script src="/i18n/nl.js?v=77e3c537"></script>
+<script src="/i18n/nl.js?v=1e12e6c6"></script>
 <script>
 (function () {
   /* ================= landen, talen en gegevens ================= */
@@ -5751,88 +5751,132 @@ var TRK = {
   TRK['pro-rapport-voorbeeld'] = ['pro', 'Eindrapport: voorbeeldrapport geopend (testversie 12)'];
   TRK['pro-rapport-wil'] = ['pro', 'Eindrapport: op de Pro-knop in het voorbeeldrapport getikt (testversie 12)'];
   function rpT(a, ci) { return stopAge() - state.leeftijdPaul >= 1 ? opbBud({ inleg: state.inleg }, ci) : 0; }
+  /* ronde 5 (Paul, 26 dec): het rapport is een echt document. Vellen als in een pdf, op het scherm en op papier hetzelfde,
+     altijd licht papier, met op elk vel een kop en een voet. Meer beeld: een balk naar je doel, je levenslijn, een gestapelde balk
+     van waar je maandbedrag vandaan komt, wat-als als balken en een grafiek van je vermogen. De inhoud is die van ronde 1. */
+  var RP_COL = ['#1E5A49', '#C96F4A', '#6E8CA0', '#D9B95B', '#9A8FB8', '#7FA892', '#B98A6A', '#4F6F86'];
+  function rpScSet(row, v, d, T) {
+    if (!row || v === null || v === undefined) return;
+    var bar = row.querySelector('.rp-scb i'), w = Math.max(3, Math.min(100, Math.abs(d) / Math.max(1, T * 0.3) * 100));
+    row.querySelector('.rp-scv').textContent = eur(v);
+    var df = row.querySelector('.rp-scd'); df.textContent = tvPvTxt(d); df.className = 'rp-scd ' + tvPvCls(d);
+    row.className = 'rp-scr ' + tvPvCls(d); if (bar) bar.style.width = (Math.abs(d) < 20 ? 0 : w).toFixed(0) + '%';
+  }
   function rpBuild(sample, T, acc) {
-    var ob = !!state.opbouw, two2 = two(), ix = effIdx(), ps = portStat(ix), h = '', n = 0;
+    var ob = !!state.opbouw, two2 = two(), ix = effIdx(), ps = portStat(ix), n = 0, PG = [], sp = spName();
     if (!(ix >= 1 && ix <= 4)) { ix = 2; ps = portStat(2); }
     var cap0 = ob || state.startkapitaal > 0 ? capEff() : 0;
     var p = params({ budget: T, startkapitaal: cap0 }), m = runModel(p), gr = m.g, w = state.budget;
     function pm(v) { return t1('tv.v.pm', { v: eur(Math.round(v)) }); }
     function yr(a) { return t1('tv.v.age', { v: Math.round(a) }); }
     function H(t, s) { n++; return '<h3 class="rp-h"><span aria-hidden="true">' + n + '</span>' + esc(t) + '</h3>' + (s ? '<p class="rp-lead">' + esc(s) + '</p>' : ''); }
-    function R(l, v, cls) { return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th scope="row">' + esc(l) + '</th><td>' + esc(v) + '</td></tr>'; }
-    function TB(rows) { return '<table class="rp-kv"><tbody>' + rows + '</tbody></table>'; }
+    function R(l, v, cls, dot) { return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th scope="row">' + (dot ? '<i class="rp-dot" style="background:' + dot + '"></i>' : '') + esc(l) + '</th><td>' + esc(v) + '</td></tr>'; }
+    function TB(rows, cls) { return '<table class="rp-kv' + (cls ? ' ' + cls : '') + '"><tbody>' + rows + '</tbody></table>'; }
     var dt = ''; try { dt = new Date().toLocaleDateString(loc(), { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) {}
     var who = two2 ? nm1() + ' & ' + nm2() : nm1(), ctry = ''; try { var cs = $('country-intro'); ctry = cs && cs.selectedIndex >= 0 ? cs.options[cs.selectedIndex].text : ''; } catch (e) {}
-    if (sample) h += '<div class="rp-wm" aria-hidden="true">' + esc(t1('rp.wm')) + '</div>';
-    h += '<header class="rp-head"><div class="rp-brand"><img src="/img/knoop-sage.webp" alt="" width="40" height="40" onerror="this.remove()"><span>' + esc(t1('rp.brand')) + '</span></div><p class="rp-kick">' + esc(t1('rp.kick')) + '</p><h2 class="rp-title">' + esc(t1('rp.title')) + '</h2>' +
-      '<dl class="rp-meta"><div><dt>' + esc(t1('rp.m.for')) + '</dt><dd>' + esc(who) + '</dd></div><div><dt>' + esc(t1('rp.m.date')) + '</dt><dd>' + esc(dt) + '</dd></div>' + (ctry ? '<div><dt>' + esc(t1('rp.m.ctry')) + '</dt><dd>' + esc(ctry) + '</dd></div>' : '') + '</dl></header>';
-    if (sample) h += '<p class="rp-note">' + esc(t1('rp.sample')) + '</p>';
-    /* 1. samenvatting */
     var succ = null; try { succ = w > 0 ? (ob ? opbSucc({ inleg: state.inleg }, ix, w) : (sample ? null : curSucc)) : null; } catch (e) {}
     var sim = null; try { sim = simulate(m, ps, p); } catch (e) {}
-    var kStop = ob ? Math.max(0, Math.min(m.N, Math.round(stopAge() - state.leeftijdPaul))) : 0;
+    var a0 = state.leeftijdPaul, stop = ob ? stopAge() : a0, aow = state.aowAanP !== 0 ? state.aowPaul : stop, end = state.eindleeftijd;
+    var kStop = ob ? Math.max(0, Math.min(m.N, Math.round(stop - a0))) : 0;
+
+    /* ---- vel 1: samenvatting ---- */
+    var h = '<div class="rp-cover"><div class="rp-brand"><img src="/img/knoop-sage.webp" alt="" width="40" height="40" onerror="this.remove()"><span>' + esc(t1('rp.brand')) + '</span></div><p class="rp-kick">' + esc(t1('rp.kick')) + '</p><h2 class="rp-title">' + esc(t1('rp.title')) + '</h2>' +
+      '<dl class="rp-meta"><div><dt>' + esc(t1('rp.m.for')) + '</dt><dd>' + esc(who) + '</dd></div><div><dt>' + esc(t1('rp.m.date')) + '</dt><dd>' + esc(dt) + '</dd></div>' + (ctry ? '<div><dt>' + esc(t1('rp.m.ctry')) + '</dt><dd>' + esc(ctry) + '</dd></div>' : '') + '</dl></div>';
+    if (sample) h += '<p class="rp-note">' + esc(t1('rp.sample')) + '</p>';
     h += H(t1('rp.h1'));
-    h += '<div class="rp-sum"><div class="rp-big"><span>' + esc(ob ? t1('tv.pic.opb', { a: tvAgeTxt(stopAge()), y: fmtAge(stopAge()) }) : t1('tv.pic.now')) + '</span><b>' + esc(eur(T)) + '</b><em>' + esc(t1('rp.pm9')) + '</em></div><div class="rp-cells">' +
-      (w > 0 ? '<div><span>' + esc(t1('sp.r.want')) + '</span><b>' + esc(eur(w)) + '</b></div><div class="' + (T >= w ? 'ok' : 'gap') + '"><span>' + esc(t1(T >= w ? 'rp.over' : 'rp.short')) + '</span><b>' + esc(eur(Math.abs(T - w))) + '</b></div>' : '') +
+    h += '<div class="rp-hero"><span class="rp-hk">' + esc(ob ? t1('tv.pic.opb', { a: tvAgeTxt(stop), y: fmtAge(stop) }) : t1('tv.pic.now')) + '</span><b class="rp-hn">' + esc(eur(T)) + '</b><span class="rp-hs">' + esc(t1('rp.pm9')) + '</span>';
+    if (w > 0) { var fr = Math.max(2, Math.min(100, T / Math.max(w, T) * 100)), gl = Math.min(100, w / Math.max(w, T) * 100);
+      h += '<div class="rp-goal" aria-hidden="true"><div class="rp-gbar"><i class="' + (T >= w ? 'ok' : '') + '" style="width:' + fr.toFixed(1) + '%"></i><u style="left:' + gl.toFixed(1) + '%"></u></div><div class="rp-glab"><span>' + esc(t1('rp.you')) + ' ' + esc(eur(T)) + '</span><span>' + esc(t1('sp.r.want')) + ' ' + esc(eur(w)) + '</span></div></div>'; }
+    h += '</div><div class="rp-cells">' +
+      (w > 0 ? '<div class="' + (T >= w ? 'ok' : 'gap') + '"><span>' + esc(t1(T >= w ? 'rp.over' : 'rp.short')) + '</span><b>' + esc(eur(Math.abs(T - w))) + '</b></div>' : '') +
       (succ !== null && isFinite(succ) ? '<div><span>' + esc(t1('rp.succ')) + '</span><b>' + esc(kans(succ)) + '</b></div>' : '') +
-      (sim && ob ? '<div><span>' + esc(t1('rp.capStop', { a: Math.round(stopAge()) })) + '</span><b>' + esc(eur(Math.round(sim.q(kStop, 0.5) / 1000) * 1000)) + '</b></div>' : '') + '</div></div>';
-    h += '<p class="rp-p">' + esc(w > 0 ? t1(T >= w ? 'rp.v.ok' : 'rp.v.gap', { t: eur(T), w: eur(w), d: eur(Math.abs(T - w)) }) : t1('rp.v.none', { t: eur(T) })) + '</p>';
-    /* 2. uitgangspunten */
+      (sim && ob ? '<div><span>' + esc(t1('rp.capStop', { a: Math.round(stop) })) + '</span><b>' + esc(eur(Math.round(sim.q(kStop, 0.5) / 1000) * 1000)) + '</b></div>' : '') + '</div>';
+    h += '<p class="rp-say">' + esc(w > 0 ? t1(T >= w ? 'rp.v.ok' : 'rp.v.gap', { t: eur(T), w: eur(w), d: eur(Math.abs(T - w)) }) : t1('rp.v.none', { t: eur(T) })) + '</p>';
+    /* levenslijn */
+    var yw = Math.max(0, stop - a0), yg = Math.max(0, Math.min(end, aow) - Math.max(stop, a0)), ya = Math.max(0, end - Math.max(stop, aow, a0)), ty = (yw + yg + ya) || 1, r0 = function (v) { return String(Math.round(v)); };
+    h += '<h4 class="rp-sub">' + esc(t1('rp.life.h')) + '</h4><p class="rp-lead">' + esc(t1('rp.life.l')) + '</p><div class="rp-life" aria-hidden="true"><div class="rp-lbar">' + (yw > 0 ? '<i class="w" style="flex-grow:' + yw + '"></i>' : '') + (yg > 0 ? '<i class="g" style="flex-grow:' + yg + '"></i>' : '') + '<i class="a" style="flex-grow:' + ya + '"></i></div><div class="rp-lages"><span style="left:0">' + r0(a0) + '</span>' +
+      (yw > 2 && yg + ya > 2 ? '<span class="mid" style="left:' + (yw / ty * 100).toFixed(1) + '%">' + r0(stop) + '</span>' : '') + (yg > 3 && ya > 3 ? '<span class="mid" style="left:' + ((yw + yg) / ty * 100).toFixed(1) + '%">' + r0(aow) + '</span>' : '') + '<span style="right:0">' + r0(end) + '</span></div></div>' +
+      '<p class="rp-leg">' + (yw > 0 ? '<span><i class="rp-dot" style="background:#1E5A49"></i>' + esc(t1('xp.lg.w')) + ' · ' + esc(yr(yw).replace(/^\D*/, '')) + '</span>' : '') + (yg > 0 ? '<span><i class="rp-dot" style="background:#D9A441"></i>' + esc(t1('xp.lg.g')) + ' · ' + esc(yr(yg)) + '</span>' : '') + '<span><i class="rp-dot" style="background:#A9C7BA"></i>' + esc(t1('xp.lg.a', { sp: cap1(sp) })) + ' · ' + esc(yr(ya)) + '</span></p>';
+    h += '<p class="rp-readme">' + esc(t1('rp.read')) + '</p>';
+    PG.push(h);
+
+    /* ---- vel 2: waar komt het vandaan + wat als ---- */
+    h = H(t1('rp.h3'), t1('rp.l3'));
+    var pos = acc.filter(function (a) { return a[1] > 0; }), neg = acc.filter(function (a) { return a[1] < 0; }), psum = pos.reduce(function (x, a) { return x + a[1]; }, 0) || 1, tot3 = 0, r3 = '', ci = 0, colOf = {};
+    h += '<div class="rp-stack" aria-hidden="true">' + pos.map(function (a) { var c = RP_COL[ci++ % RP_COL.length]; colOf[a[0]] = c; return '<i style="flex-grow:' + a[1] + ';background:' + c + '"><b>' + (a[1] / psum > 0.14 ? esc(eur(a[1])) : '') + '</b></i>'; }).join('') + '</div>';
+    acc.forEach(function (a) { if (!a[1] && !a[2]) return; tot3 += a[1]; r3 += R(a[0], a[2] ? eur(a[1]) : tvPvTxt(a[1]), a[2] ? '' : (a[1] > 0 ? 'up' : (a[1] < 0 ? 'down' : '')), a[1] > 0 ? colOf[a[0]] : (a[1] < 0 ? '#B4532A' : '')); });
+    if (Math.abs(T - tot3) >= 1) r3 += R(t1('tv.fin.oth'), tvPvTxt(T - tot3));
+    r3 += R(t1('rp.tot'), pm(T), 'sum');
+    h += TB(r3, 'rp-acc');
+    if (neg.length) h += '<p class="rp-small">' + esc(t1('rp.neg')) + '</p>';
+    var SC = ob ? [['inleg', state.inleg + 100, t1('rp.s.inl', { v: eur(100) })], ['stopLeeftijd', Math.round(stopAge()) + 1, t1('rp.s.later')], ['stopLeeftijd', Math.round(stopAge()) - 1, t1('rp.s.early')], ['startkapitaal', state.startkapitaal + 10000, t1('rp.s.cap', { v: eur(10000) })]]
+      : [['startkapitaal', state.startkapitaal + 50000, t1('rp.s.cap', { v: eur(50000) })], ['startkapitaal', Math.max(0, state.startkapitaal - 50000), t1('rp.s.capless', { v: eur(50000) })], ['eindleeftijd', state.eindleeftijd + 5, t1('rp.s.long', { n: 5 })]];
+    if (ob && Math.round(stopAge()) - 1 <= state.leeftijdPaul + 1) SC.splice(2, 1);
+    h += H(t1('rp.h6'), t1('rp.l6')) + '<div class="rp-scs">' + SC.map(function (c, i) { return '<div class="rp-scr" data-rpsc="' + i + '"><span class="rp-scl">' + esc(c[2]) + '</span><span class="rp-scb"><i></i></span><b class="rp-scv">…</b><em class="rp-scd">…</em></div>'; }).join('') + '</div>';
+    rpBuild.sc = SC; rpBuild.T = T;
+    PG.push(h);
+
+    /* ---- vel 3: je vermogen in beeld ---- */
+    if (sim) {
+      var N = m.N, W = 640, Hh = 300, L = 104, Rr = 14, Tp = 14, B = 40, mx = 1, k;
+      for (k = 0; k <= N; k++) mx = Math.max(mx, sim.q(k, 0.9));
+      var X = function (kk) { return L + (W - L - Rr) * kk / N; }, Y = function (v) { return Tp + (Hh - Tp - B) * (1 - Math.max(0, v) / mx); }, up = '', dn = '', md = '';
+      for (k = 0; k <= N; k++) { up += (k ? 'L' : 'M') + X(k).toFixed(1) + ' ' + Y(sim.q(k, 0.9)).toFixed(1); md += (k ? 'L' : 'M') + X(k).toFixed(1) + ' ' + Y(sim.q(k, 0.5)).toFixed(1); }
+      for (k = N; k >= 0; k--) dn += 'L' + X(k).toFixed(1) + ' ' + Y(sim.q(k, 0.1)).toFixed(1);
+      var step = Math.pow(10, Math.floor(Math.log(mx) / Math.LN10)), tick = mx / step >= 5 ? step * 2 : (mx / step >= 2.5 ? step : step / 2), grid = '', gv;
+      for (gv = 0; gv <= mx * 1.001; gv += tick) grid += '<line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + Y(gv).toFixed(1) + '" y2="' + Y(gv).toFixed(1) + '" class="g"/><text x="' + (L - 6) + '" y="' + (Y(gv) + 4).toFixed(1) + '" text-anchor="end">' + esc(eur(gv)) + '</text>';
+      var xl = '<text x="' + L + '" y="' + (Hh - 8) + '">' + r0(a0) + '</text><text x="' + (W - Rr) + '" y="' + (Hh - 8) + '" text-anchor="end">' + r0(a0 + N) + '</text>';
+      if (ob && kStop > 2 && kStop < N - 2) xl += '<line x1="' + X(kStop).toFixed(1) + '" x2="' + X(kStop).toFixed(1) + '" y1="' + Tp + '" y2="' + (Hh - B) + '" class="s"/><text x="' + X(kStop).toFixed(1) + '" y="' + (Hh - 8) + '" text-anchor="middle" class="st">' + r0(stop) + ' · ' + esc(t1('sp.c.stop')) + '</text>';
+      var ks = [], seen = {};
+      [kStop, Math.round(75 - a0), Math.round(85 - a0), N].forEach(function (kk) { if (kk >= 0 && kk <= N && !seen[kk] && (kk > 0 || !ob)) { seen[kk] = 1; ks.push(kk); } });
+      ks.sort(function (x, y) { return x - y; });
+      var rk = function (v) { return eur(Math.max(0, Math.round(v / 1000) * 1000)); };
+      h = H(t1('rp.h5'), t1('rp.l5', { n: grp(SIMN) })) + '<svg class="rp-fan" viewBox="0 0 ' + W + ' ' + Hh + '" role="img" aria-label="' + esc(t1('rp.h5')) + '">' + grid + '<path class="band" d="' + up + dn + 'Z"/><path class="med" d="' + md + '"/>' + xl + '</svg>' +
+        '<p class="rp-leg"><span><i class="rp-dot" style="background:#1E5A49"></i>' + esc(t1('rp.q50')) + '</span><span><i class="rp-dot sq" style="background:#CFE3DA"></i>' + esc(t1('rp.q10')) + ' – ' + esc(t1('rp.q90')) + '</span></p><p class="rp-say">' + esc(t1('rp.fan.l')) + '</p>' +
+        '<div class="rp-tw"><table class="rp-t"><thead><tr><th scope="col">' + esc(t1('sp.c.age')) + '</th><th scope="col">' + esc(t1('rp.q10')) + '</th><th scope="col">' + esc(t1('rp.q50')) + '</th><th scope="col">' + esc(t1('rp.q90')) + '</th></tr></thead><tbody>' +
+        ks.map(function (kk) { return '<tr><th scope="row">' + Math.round(a0 + kk) + (ob && kk === kStop ? '<small>' + esc(t1('sp.c.stop')) + '</small>' : '') + '</th><td>' + esc(rk(sim.q(kk, 0.1))) + '</td><td>' + esc(rk(sim.q(kk, 0.5))) + '</td><td>' + esc(rk(sim.q(kk, 0.9))) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+      if (ob) { var hf = null; try { hf = opbBud({ inleg: state.inleg }, ix, 'h', 0.5); } catch (e) {} if (hf > T) h += '<p class="rp-small">' + esc(t1('rp.half', { v: eur(hf), t: eur(T) })) + '</p>'; }
+      PG.push(h);
+    }
+
+    /* ---- vel 4: uitgangspunten en aannames ---- */
     var r2 = R(t1('sp.r.pers'), t1(two2 ? 'sp.v.two' : 'sp.v.one')) + R(t1('sp.r.age'), two2 ? yr(state.leeftijdPaul) + ' · ' + yr(state.leeftijdDiana) : yr(state.leeftijdPaul));
     if (w > 0) r2 += R(t1('sp.r.want'), pm(w));
     r2 += R(t1('sp.r.cap'), eur(cap0));
     if (ob) r2 += R(t1('sp.r.inl'), pm(state.inleg)) + R(t1('sp.r.stop'), yr(stopAge()));
     r2 += R(t1('sp.r.end'), yr(state.eindleeftijd));
     if (state.restkapitaal > 0) r2 += R(t1('sp.r.rest'), eur(state.restkapitaal));
-    var wh = function (k) { return two2 ? (k ? nm2() : nm1()) + ' · ' : ''; };
-    [[state.spP, state.aowPaul, state.aowAanP !== 0, 0], [state.spD, state.aowDiana, state.aowAanD !== 0, 1]].forEach(function (r) { if ((r[3] && !two2) || !r[2] || !(r[0] > 0)) return; r2 += R(wh(r[3]) + cap1(spName()), t1('sp.from', { v: pm(r[0]), a: Math.round(r[1]) })); });
+    var wh = function (kk) { return two2 ? (kk ? nm2() : nm1()) + ' · ' : ''; };
+    [[state.spP, state.aowPaul, state.aowAanP !== 0, 0], [state.spD, state.aowDiana, state.aowAanD !== 0, 1]].forEach(function (r) { if ((r[3] && !two2) || !r[2] || !(r[0] > 0)) return; r2 += R(wh(r[3]) + cap1(sp), t1('sp.from', { v: pm(r[0]), a: Math.round(r[1]) })); });
     [[state.pensioenPaul, state.pensioenLeeftijd, state.pensAanP !== 0, 0], [state.pensioenDiana, state.pensioenLeeftijdDiana !== undefined ? state.pensioenLeeftijdDiana : state.pensioenLeeftijd, state.pensAanD !== 0, 1]].forEach(function (r) { if ((r[3] && !two2) || !r[2] || !(r[0] > 0)) return; r2 += R(wh(r[3]) + cap1(penName()), t1('sp.from', { v: pm(r[0]), a: Math.round(r[1]) })); });
     [[state.werkP, state.werkTotP, 0], [state.werkD, state.werkTotD, 1]].forEach(function (r) { if ((r[2] && !two2) || !(r[0] > 0)) return; r2 += R(wh(r[2]) + t1('sp.r.wk'), t1('sp.until', { v: pm(r[0]), a: Math.round(r[1] || 67) })); });
     var dl = debtsList(); if (dl.length) r2 += R(t1('tv.c.debt'), String(dl.length));
     if (lists.pots && lists.pots.length) r2 += R(t1('sp.r.pot'), String(lists.pots.length));
     if (lists.big && lists.big.length) r2 += R(t1('big.h'), String(lists.big.length));
-    h += H(t1('rp.h2'), t1('rp.l2')) + TB(r2);
-    /* 3. zo is je maandbedrag opgebouwd */
-    var r3 = '', tot3 = 0;
-    acc.forEach(function (a) { if (!a[1] && !a[2]) return; tot3 += a[1]; r3 += R(a[0], a[2] ? eur(a[1]) : tvPvTxt(a[1]), a[2] ? '' : (a[1] > 0 ? 'up' : (a[1] < 0 ? 'down' : ''))); });
-    if (Math.abs(T - tot3) >= 1) r3 += R(t1('tv.fin.oth'), tvPvTxt(T - tot3));
-    r3 += R(t1('rp.tot'), pm(T), 'sum');
-    h += H(t1('rp.h3'), t1('rp.l3')) + TB(r3);
-    /* 4. aannames */
     var cEff = state.kosten / 100 * (1 - ps.w[2]), inf = state.inflatie / 100;
-    var mixParts = [0, 1, 2].filter(function (k) { return ps.w[k] > 0; }).map(function (k) { return t1(ASSET[k].k) + ' ' + pct(ps.w[k], 0); }).join(' · ');
+    var mixHtml = '<div class="rp-mix" aria-hidden="true">' + [0, 1, 2].filter(function (kk) { return ps.w[kk] > 0; }).map(function (kk) { return '<i style="flex-grow:' + ps.w[kk] + ';background:' + ['#1E5A49', '#6E8CA0', '#D9B95B'][kk] + '"><b>' + (ps.w[kk] >= 0.12 ? esc(pct(ps.w[kk], 0)) : '') + '</b></i>'; }).join('') + '</div><p class="rp-leg">' + [0, 1, 2].filter(function (kk) { return ps.w[kk] > 0; }).map(function (kk) { return '<span><i class="rp-dot" style="background:' + ['#1E5A49', '#6E8CA0', '#D9B95B'][kk] + '"></i>' + esc(t1(ASSET[kk].k)) + ' ' + esc(pct(ps.w[kk], 0)) + '</span>'; }).join('') + '</p>';
     var tax = isNL() ? (state.box3 === 0 ? t1('sp.tax.none') : t1('sp.tax.nl')) : (state.taxRate > 0 ? t1('sp.tax.pct', { p: pct(state.taxRate / 100, 0), a: eur(state.taxAllow) }) : t1('sp.tax.none'));
-    h += H(t1('rp.h4'), t1('rp.l4')) + TB(R(t1('sp.r.mix'), ps.n + ' (' + mixParts + ')') + R(t1('sp.r.ret'), pct(ps.mu, 1)) + R(t1('sp.r.cost'), pct(cEff, 2)) + R(t1('sp.r.inf'), pct(inf, 1)) + R(t1('sp.r.tax'), tax) + R(t1('sp.r.real'), pct(gr, 2), 'sum'));
-    h += '<p class="rp-f"><code>(1 + ' + esc(pct(ps.mu, 1)) + ' − ' + esc(pct(cEff, 2)) + ') ÷ (1 + ' + esc(pct(inf, 1)) + ') − 1 = ' + esc(pct(gr, 2)) + '</code></p>';
-    /* 5. bandbreedte */
-    if (sim) {
-      var a0 = state.leeftijdPaul, ks = [], seen = {};
-      [kStop, Math.round(75 - a0), Math.round(85 - a0), m.N].forEach(function (k) { if (k >= 0 && k <= m.N && !seen[k] && (k > 0 || !ob)) { seen[k] = 1; ks.push(k); } });
-      ks.sort(function (x, y) { return x - y; });
-      var rk = function (v) { return eur(Math.max(0, Math.round(v / 1000) * 1000)); };
-      h += H(t1('rp.h5'), t1('rp.l5', { n: grp(SIMN) })) + '<div class="rp-tw"><table class="rp-t"><thead><tr><th scope="col">' + esc(t1('sp.c.age')) + '</th><th scope="col">' + esc(t1('rp.q10')) + '</th><th scope="col">' + esc(t1('rp.q50')) + '</th><th scope="col">' + esc(t1('rp.q90')) + '</th></tr></thead><tbody>' +
-        ks.map(function (k) { return '<tr><th scope="row">' + Math.round(a0 + k) + (ob && k === kStop ? '<small>' + esc(t1('sp.c.stop')) + '</small>' : '') + '</th><td>' + esc(rk(sim.q(k, 0.1))) + '</td><td>' + esc(rk(sim.q(k, 0.5))) + '</td><td>' + esc(rk(sim.q(k, 0.9))) + '</td></tr>'; }).join('') + '</tbody></table></div>';
-      if (ob) { var hf = null; try { hf = opbBud({ inleg: state.inleg }, ix, 'h', 0.5); } catch (e) {} if (hf > T) h += '<p class="rp-p">' + esc(t1('rp.half', { v: eur(hf), t: eur(T) })) + '</p>'; }
-    }
-    /* 6. wat als */
-    var SC = ob ? [['inleg', state.inleg + 100, t1('rp.s.inl', { v: eur(100) })], ['stopLeeftijd', Math.round(stopAge()) + 1, t1('rp.s.later')], ['stopLeeftijd', Math.round(stopAge()) - 1, t1('rp.s.early')], ['startkapitaal', state.startkapitaal + 10000, t1('rp.s.cap', { v: eur(10000) })]]
-      : [['startkapitaal', state.startkapitaal + 50000, t1('rp.s.cap', { v: eur(50000) })], ['startkapitaal', Math.max(0, state.startkapitaal - 50000), t1('rp.s.capless', { v: eur(50000) })], ['eindleeftijd', state.eindleeftijd + 5, t1('rp.s.long', { n: 5 })]];
-    if (ob && Math.round(stopAge()) - 1 <= state.leeftijdPaul + 1) SC.splice(2, 1);
-    h += H(t1('rp.h6'), t1('rp.l6')) + '<div class="rp-tw"><table class="rp-t rp-sc"><thead><tr><th scope="col">' + esc(t1('rp.c.what')) + '</th><th scope="col">' + esc(t1('rp.c.new')) + '</th><th scope="col">' + esc(t1('rp.c.diff')) + '</th></tr></thead><tbody>' +
-      SC.map(function (c, i) { return '<tr data-rpsc="' + i + '"><th scope="row">' + esc(c[2]) + '</th><td>…</td><td>…</td></tr>'; }).join('') + '</tbody></table></div>';
-    rpBuild.sc = SC; rpBuild.T = T;
-    /* 7. jaar voor jaar: elk jaar */
-    var rows = '', N = m.N, aa = state.leeftijdPaul, stopT = ob ? Math.round(stopAge() - aa) : -1;
-    for (var t = 0; t < N; t++) {
+    h = H(t1('rp.h2'), t1('rp.l2')) + TB(r2) + H(t1('rp.h4'), t1('rp.l4')) + mixHtml + TB(R(t1('sp.r.mix'), ps.n) + R(t1('sp.r.ret'), pct(ps.mu, 1)) + R(t1('sp.r.cost'), pct(cEff, 2)) + R(t1('sp.r.inf'), pct(inf, 1)) + R(t1('sp.r.tax'), tax) + R(t1('sp.r.real'), pct(gr, 2), 'sum')) +
+      '<p class="rp-f"><code>(1 + ' + esc(pct(ps.mu, 1)) + ' − ' + esc(pct(cEff, 2)) + ') ÷ (1 + ' + esc(pct(inf, 1)) + ') − 1 = ' + esc(pct(gr, 2)) + '</code></p>';
+    PG.push(h);
+
+    /* ---- vel 5: jaar voor jaar + verantwoording ---- */
+    var rows = '', NN = m.N, stopT = ob ? Math.round(stop - a0) : -1;
+    for (var t = 0; t < NN; t++) {
       var flow = -m.draws[t] / 12, kE = m.K[t + 1];
-      rows += '<tr' + (t === stopT ? ' class="stop"' : '') + '><th scope="row">' + Math.round(aa + t) + (t === stopT ? '<small>' + esc(t1('sp.c.stop')) + '</small>' : '') + '</th><td>' + esc(eur(Math.round(m.K[t] / 100) * 100)) + '</td><td>' + (flow >= 0 ? '+ ' : '− ') + esc(eur(Math.abs(flow))) + '</td><td>' + esc(eur(m.taxes[t] || 0)) + '</td><td' + (kE < 0 ? ' class="neg"' : '') + '>' + esc(eur(Math.round(kE / 100) * 100)) + '</td></tr>';
+      rows += '<tr' + (t === stopT ? ' class="stop"' : '') + '><th scope="row">' + Math.round(a0 + t) + (t === stopT ? '<small>' + esc(t1('sp.c.stop')) + '</small>' : '') + '</th><td>' + esc(eur(Math.round(m.K[t] / 100) * 100)) + '</td><td>' + (flow >= 0 ? '+ ' : '− ') + esc(eur(Math.abs(flow))) + '</td><td>' + esc(eur(m.taxes[t] || 0)) + '</td><td' + (kE < 0 ? ' class="neg"' : '') + '>' + esc(eur(Math.round(kE / 100) * 100)) + '</td></tr>';
     }
-    h += H(t1('rp.h7'), t1('sp.t4')) + '<div class="rp-tw"><table class="rp-t rp-y"><thead><tr><th scope="col">' + esc(t1('sp.c.age')) + '</th><th scope="col">' + esc(t1('sp.e.start')) + '</th><th scope="col">' + esc(t1('sp.c.flow')) + '</th><th scope="col">' + esc(t1('sp.c.tax')) + '</th><th scope="col">' + esc(t1('sp.c.cap')) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
-    /* 8. verantwoording */
-    h += H(t1('rp.h8')) + '<p class="rp-p">' + esc(t1(ob ? 'sp.whyO' : 'sp.why', { n: grp(SIMN), v: eur(T), e: state.eindleeftijd, s: Math.round(stopAge()) })) + '</p>' +
+    h = H(t1('rp.h7'), t1('sp.t4')) + '<div class="rp-tw"><table class="rp-t rp-y"><thead><tr><th scope="col">' + esc(t1('sp.c.age')) + '</th><th scope="col">' + esc(t1('sp.e.start')) + '</th><th scope="col">' + esc(t1('sp.c.flow')) + '</th><th scope="col">' + esc(t1('sp.c.tax')) + '</th><th scope="col">' + esc(t1('sp.c.cap')) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+    PG.push(h);
+    h = H(t1('rp.h8')) + '<p class="rp-p">' + esc(t1(ob ? 'sp.whyO' : 'sp.why', { n: grp(SIMN), v: eur(T), e: state.eindleeftijd, s: Math.round(stopAge()) })) + '</p>' +
       '<p class="rp-small">' + esc(t1('sp.src', { eq: pct(ASSET[0].mu / 100, 1), eqs: pct(ASSET[0].sd / 100, 0), bo: pct(ASSET[1].mu / 100, 1), bos: pct(ASSET[1].sd / 100, 1), ca: pct(ASSET[2].mu / 100, 1) })) + '</p>' +
-      '<p class="rp-small">' + esc(t1('rp.disc')) + '</p><footer class="rp-foot"><span>' + esc(t1('rp.brand')) + ' · countingbuttons.com</span><span>' + esc(dt) + '</span></footer>';
-    return h;
+      '<div class="rp-disc"><b>' + esc(t1('rp.kick')) + '</b><p>' + esc(t1('rp.disc')) + '</p></div>';
+    PG.push(h);
+    return PG.map(function (body, i) {
+      return '<section class="rp-sheet' + (i === 0 ? ' first' : '') + '">' + (sample ? '<div class="rp-wm" aria-hidden="true">' + esc(t1('rp.wm')) + '</div>' : '') +
+        (i === 0 ? '' : '<header class="rp-run"><span><img src="/img/knoop-sage.webp" alt="" width="18" height="18" onerror="this.remove()">' + esc(t1('rp.brand')) + ' · ' + esc(t1('rp.title')) + '</span><span>' + esc(who) + '</span></header>') +
+        '<div class="rp-body">' + body + '</div><footer class="rp-foot"><span>countingbuttons.com · ' + esc(dt) + '</span><span>' + esc(t1('rp.pg', { n: i + 1, m: PG.length })) + '</span></footer></section>';
+    }).join('');
   }
   /* de wat-als-regels: dezelfde berekening als de voorproef bij je keuzes */
   function rpScFill(tok) {
@@ -5842,7 +5886,7 @@ var TRK = {
       var c = SC[i], row = $('rp-paper').querySelector('[data-rpsc="' + i + '"]'); i++;
       tvPvT(c[0], c[1], function (v) {
         if (tok !== rpTok) return;
-        if (row && v !== null) { var d = v - T; row.children[1].textContent = eur(v); row.children[2].textContent = tvPvTxt(d); row.children[2].className = tvPvCls(d); }
+        if (v !== null) rpScSet(row, v, v - T, T);
         setTimeout(next, 0);
       });
     })();
@@ -5889,11 +5933,11 @@ var TRK = {
     rpM.classList.toggle('is-sample', !real);
     var pp = $('rp-paper');
     try {
-      if (real) { pp.innerHTML = rpBuild(false, tv.tot || 0, rpAcc()); rpScFill(tok); }
+      if (real) { pp.innerHTML = rpBuild(false, tv.tot || 0, rpAcc()); pp.classList.add('rp-doc'); rpScFill(tok); }
       else {
         var sm = rpSample(); if (!sm.html) throw new Error('leeg');
-        pp.innerHTML = cta + sm.html + cta;
-        Array.prototype.forEach.call(pp.querySelectorAll('[data-rpsc]'), function (row, i) { var d = sm.sc[i * 2], v = sm.sc[i * 2 + 1]; if (v !== null && v !== undefined) { row.children[1].textContent = eur(v); row.children[2].textContent = tvPvTxt(d); row.children[2].className = tvPvCls(d); } });
+        pp.innerHTML = cta + sm.html + cta; pp.classList.add('rp-doc');
+        Array.prototype.forEach.call(pp.querySelectorAll('[data-rpsc]'), function (row, i) { var d = sm.sc[i * 2], v = sm.sc[i * 2 + 1]; if (v !== null && v !== undefined) rpScSet(row, v, d, v - d); });
       }
     } catch (e) { pp.innerHTML = '<p class="rp-p">' + esc(t1('sp.err')) + '</p>'; }
     rpBack = document.activeElement; rpM.hidden = false; document.documentElement.classList.add('rp-on'); $('rp-scroll').scrollTop = 0;
