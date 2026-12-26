@@ -3213,3 +3213,33 @@ html.tv12 #tvh-pic.ring .tv-big::after { content: none; }
 .rp-cta { align-items: stretch; }
 .rp-cta .btn { box-sizing: border-box; width: 100%; max-width: 100%; height: auto; min-height: 48px; padding: 12px 18px; white-space: normal; text-align: center; line-height: 1.25; text-wrap: balance; }
 .rp-acts .btn { max-width: 46vw; overflow: hidden; text-overflow: ellipsis; }
+
+/* testversie 12, ronde 4 (Paul, 26 dec): plusgetal dat optelt in het totaal + uitklapveld "Wat doet dit antwoord?" */
+html.tv12 #tvr-pic .tv-big, html.tv12 #tvc-pic .tv-big { flex-wrap: nowrap; }
+html.tv12 .tv-big::after { content: none; }
+html.tv12 #tvr-pic .tv-delta.sum, html.tv12 #tvc-pic .tv-delta.sum { order: 0; flex: none; margin: 0 0 0 2px; padding: 0; background: none; border: 0; white-space: nowrap; font: 700 22px/1 var(--f-num, var(--f-body)); font-variant-numeric: tabular-nums; transition: transform .55s cubic-bezier(.4, 0, .2, 1), opacity .55s ease; }
+html.tv12 .tv-delta.sum.up { color: var(--good); } html.tv12 .tv-delta.sum.down { color: var(--warn); }
+html.tv12 .tv-delta.sum.go { transform: translateX(-46px) scale(.6); opacity: 0; }
+html.tv12 #tvr-pic .tv-pm { order: 2; }
+html.tv12 #tvr-pic .tv-big:has(.tv-delta.sum:not([hidden])) .tv-pm, html.tv12 #tvc-pic .tv-big:has(.tv-delta.sum:not([hidden])) .tv-pm { display: none; }
+.xp { margin: 4px 0 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface2, var(--surface)); }
+.xp > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 46px; padding: 0 14px; cursor: pointer; list-style: none; font: 600 14.5px var(--f-body); color: var(--ink2, var(--ink)); }
+.xp > summary::-webkit-details-marker { display: none; }
+.xp > summary svg { flex: none; width: 16px; height: 16px; fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s ease; }
+.xp[open] > summary svg { transform: rotate(180deg); }
+.xp > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 14px; }
+.xp-b { padding: 2px 14px 14px; }
+.xp-b p { margin: 8px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--ink); }
+.xp-b p[hidden] { display: none; }
+.xp-b .xp-why { color: var(--ink2, var(--ink)); }
+.xp-b .xp-eff { font-weight: 600; }
+.xl { margin: 6px 0 4px; }
+.xl-bar { display: flex; height: 16px; border-radius: 99px; overflow: hidden; background: var(--line); }
+.xl-bar i, .xl-lg i { display: block; }
+.xl-bar i { flex: 0 0 0; min-width: 0; transition: flex-grow .7s cubic-bezier(.4, 0, .2, 1); }
+.xl-w { background: var(--accent); } .xl-g { background: var(--warn); } .xl-a { background: color-mix(in srgb, var(--accent) 38%, var(--surface)); }
+.xl-ages { position: relative; height: 20px; margin-top: 4px; font: 600 12px var(--f-body); color: var(--muted); font-variant-numeric: tabular-nums; }
+.xl-ages span { position: absolute; top: 0; } .xl-ages span.mid { transform: translateX(-50%); transition: left .7s cubic-bezier(.4, 0, .2, 1); }
+.xl .xl-lg { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+.xl-lg span { display: inline-flex; align-items: center; gap: 6px; } .xl-lg i { width: 10px; height: 10px; border-radius: 50%; }
+@media (prefers-reduced-motion: reduce) { .xl-bar i, .xl-ages span.mid, html.tv12 .tv-delta.sum { transition: none; } }
