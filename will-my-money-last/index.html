@@ -41,7 +41,7 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-600.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="/fonts/inter-400.woff" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="/fonts/inter-600.woff" crossorigin>
-<link rel="stylesheet" href="/app.css?v=d16763ab">
+<link rel="stylesheet" href="/app.css?v=271951e6">
 <link rel="preload" as="image" href="/img/hero-overzicht.webp" fetchpriority="high">
 <script data-goatcounter="https://countingbuttons.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -520,7 +520,7 @@
 </div>
 
 <script src="/model.js?v=ea3a5a30" data-model></script>
-<script src="/i18n/en.js?v=773487ce"></script>
+<script src="/i18n/en.js?v=df0fa8a8"></script>
 <script>
 (function () {
   /* ================= landen, talen en gegevens ================= */
@@ -784,7 +784,7 @@
     stopLeeftijd: 0,   /* leeftijd waarop je stopt met werken (opbouw); 0 = op je pensioenleeftijd (versie 25) */
     exCap: 0, exBud: 0, exInl: 0, exAge: 0   /* voorbeeldplan (versie 25): de bedragen die de knop 'Probeer eerst een voorbeeld' heeft ingevuld; 0 = geen voorbeeld */
   };
-  var APPV = '32 · 2026-12', TV = true;   /* versie 30: leeftijd eerst, route 18–34, Pro zachter zonder slotjes, speelknoppen, grote schuld mee, Over met het verhaal, AOW samen, Engelse review */   /* versie 29: snelle start, telling bij elke vraag, Overzicht als ring, één Pro-patroon (was testversie 8); versie 26: de hele app rond je telling (was testversie 6); versie 27: Invullen in drie lagen (was testversie 7); versie 28: inschatting per land bij belasting, hints bij staatspensioen */
+  var APPV = '33 · 2026-12', TV = true;   /* versie 30: leeftijd eerst, route 18–34, Pro zachter zonder slotjes, speelknoppen, grote schuld mee, Over met het verhaal, AOW samen, Engelse review */   /* versie 29: snelle start, telling bij elke vraag, Overzicht als ring, één Pro-patroon (was testversie 8); versie 26: de hele app rond je telling (was testversie 6); versie 27: Invullen in drie lagen (was testversie 7); versie 28: inschatting per land bij belasting, hints bij staatspensioen */
   document.documentElement.classList.add('tv3'); document.documentElement.classList.add('tv12');   /* testversie 12: weer in de huisstijl van de draaiende app (Paul, 25 dec); de muntknoop-laag van testversie 11 staat uit */   /* testversie 11: muntknoop-huisstijl, twee doelgroepen, rekenspoor, abonnement */
   var state = {};
   /* stopleeftijd in de opbouw: zelf gekozen, of anders de leeftijd waarop je pensioen ingaat */
@@ -2574,10 +2574,29 @@ var TRK = {
     try { return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } catch (e) { return 'light'; }
   }
   function themeMode() { return prefs.theme === 'dark' || prefs.theme === 'light' ? prefs.theme : 'auto'; }
+  /* versie 33 (Paul, 26 dec): seizoenstint op datum, zonder nieuwe versie. 20 t/m 30 december kerst, 31 december oud en nieuw, daarna weer gewoon.
+     Proberen kan met #tint-kerst, #tint-oudennieuw of #tint-uit achter het adres. */
+  function seasonNow() {
+    var h = ''; try { h = location.hash; } catch (e) {}
+    if (h === '#tint-kerst') return 'kerst'; if (h === '#tint-oudennieuw') return 'nye'; if (h === '#tint-uit') return '';
+    var d = new Date(), m = d.getMonth(), dd = d.getDate();
+    if (m === 11 && dd >= 20 && dd <= 30) return 'kerst';
+    if (m === 11 && dd === 31) return 'nye';
+    return '';
+  }
+  var SEASON = seasonNow();
+  function applySeason() {
+    var R = document.documentElement; R.classList.toggle('sz-kerst', SEASON === 'kerst'); R.classList.toggle('sz-nye', SEASON === 'nye');
+  }
+  /* loopt de dag om terwijl de app openstaat, dan wisselt de tint mee */
+  setInterval(function () { var n = seasonNow(); if (n !== SEASON) { SEASON = n; applyTheme(); } }, 60000);
+  window.addEventListener('hashchange', function () { var n = seasonNow(); if (n !== SEASON) { SEASON = n; applyTheme(); } });
   function applyTheme() {
     var th = themeMode();
-    if (th !== 'auto') document.documentElement.setAttribute('data-theme', th); else document.documentElement.removeAttribute('data-theme');
-    var mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.setAttribute('content', themeNow() === 'dark' ? '#141816' : '#F6F2EB');
+    applySeason();
+    if (SEASON === 'nye') document.documentElement.setAttribute('data-theme', 'dark');   /* oud en nieuw is altijd een nachtthema; je eigen keuze blijft bewaard */
+    else if (th !== 'auto') document.documentElement.setAttribute('data-theme', th); else document.documentElement.removeAttribute('data-theme');
+    var mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.setAttribute('content', SEASON === 'nye' ? '#0E1526' : (themeNow() === 'dark' ? '#141816' : '#F6F2EB'));
     var b = $('btn-theme');
     if (b) { var lbl = t1('th.btn') + ': ' + t1('th.' + th); b.setAttribute('data-mode', th); b.setAttribute('aria-label', lbl); b.setAttribute('title', lbl); }
   }
@@ -3104,7 +3123,7 @@ var TRK = {
     else openInst(isIOS ? 'ios' : 'other');
   });
   /* versies met hun punten; nieuwe versie = regel bovenaan toevoegen plus teksten rel.<v>.* */
-  var RELEASES = [{ v: 32, n: 6, f: 0 }, { v: 31, n: 0, f: 2 }, { v: 30, n: 5, f: 3, t: 1 }, { v: 29, n: 6, f: 2 }, { v: 28, n: 1, f: 0 }, { v: 27, n: 4, f: 5 }, { v: 26, n: 7, f: 0 }, { v: 25, n: 8, f: 0 }, { v: 24, n: 2, f: 0 }, { v: 23, n: 7, f: 0 }, { v: 22, n: 3, f: 0 }, { v: 21, n: 6, f: 0 }, { v: 20, n: 7, f: 0 }, { v: 19, n: 1, f: 0 }, { v: 18, n: 2, f: 0 }, { v: 17, n: 2, f: 0 }, { v: 16, n: 3, f: 0 }, { v: 15, n: 1, f: 0 }, { v: 14, n: 2, f: 0 },{ v: 12, n: 1, f: 0 }, { v: 11, n: 1, f: 0 }, { v: 9, n: 2, f: 0 }, { v: 8, n: 2, f: 0 }, { v: 7, n: 6, f: 5 }], REL_LAST = RELEASES[0].v;
+  var RELEASES = [{ v: 33, n: 1, f: 0 }, { v: 32, n: 6, f: 0 }, { v: 31, n: 0, f: 2 }, { v: 30, n: 5, f: 3, t: 1 }, { v: 29, n: 6, f: 2 }, { v: 28, n: 1, f: 0 }, { v: 27, n: 4, f: 5 }, { v: 26, n: 7, f: 0 }, { v: 25, n: 8, f: 0 }, { v: 24, n: 2, f: 0 }, { v: 23, n: 7, f: 0 }, { v: 22, n: 3, f: 0 }, { v: 21, n: 6, f: 0 }, { v: 20, n: 7, f: 0 }, { v: 19, n: 1, f: 0 }, { v: 18, n: 2, f: 0 }, { v: 17, n: 2, f: 0 }, { v: 16, n: 3, f: 0 }, { v: 15, n: 1, f: 0 }, { v: 14, n: 2, f: 0 },{ v: 12, n: 1, f: 0 }, { v: 11, n: 1, f: 0 }, { v: 9, n: 2, f: 0 }, { v: 8, n: 2, f: 0 }, { v: 7, n: 6, f: 5 }], REL_LAST = RELEASES[0].v;
   function relMissed() { var seen = typeof ui.relSeen === 'number' ? ui.relSeen : 6; return RELEASES.filter(function (r) { return r.v > seen; }); }
   function relList(r, kind, cnt) { var h = ''; for (var i = 1; i <= cnt; i++) h += '<li>' + t1('rel.' + r.v + '.' + kind + i) + '</li>'; return h; }
   function openRel() {
