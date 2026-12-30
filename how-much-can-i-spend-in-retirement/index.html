@@ -519,8 +519,8 @@
   </div>
 </div>
 
-<script src="/model.js?v=ea3a5a30" data-model></script>
-<script src="/i18n/en.js?v=36eafe3d"></script>
+<script src="/model.js?v=bb600264" data-model></script>
+<script src="/i18n/en.js?v=ba7aac61"></script>
 <script>
 (function () {
   /* ================= landen, talen en gegevens ================= */
@@ -784,7 +784,7 @@
     stopLeeftijd: 0,   /* leeftijd waarop je stopt met werken (opbouw); 0 = op je pensioenleeftijd (versie 25) */
     exCap: 0, exBud: 0, exInl: 0, exAge: 0   /* voorbeeldplan (versie 25): de bedragen die de knop 'Probeer eerst een voorbeeld' heeft ingevuld; 0 = geen voorbeeld */
   };
-  var APPV = '34 · 2026-12', TV = true;   /* versie 30: leeftijd eerst, route 18–34, Pro zachter zonder slotjes, speelknoppen, grote schuld mee, Over met het verhaal, AOW samen, Engelse review */   /* versie 29: snelle start, telling bij elke vraag, Overzicht als ring, één Pro-patroon (was testversie 8); versie 26: de hele app rond je telling (was testversie 6); versie 27: Invullen in drie lagen (was testversie 7); versie 28: inschatting per land bij belasting, hints bij staatspensioen */
+  var APPV = '36 · 2026-12', TV = true;   /* versie 30: leeftijd eerst, route 18–34, Pro zachter zonder slotjes, speelknoppen, grote schuld mee, Over met het verhaal, AOW samen, Engelse review */   /* versie 29: snelle start, telling bij elke vraag, Overzicht als ring, één Pro-patroon (was testversie 8); versie 26: de hele app rond je telling (was testversie 6); versie 27: Invullen in drie lagen (was testversie 7); versie 28: inschatting per land bij belasting, hints bij staatspensioen */
   document.documentElement.classList.add('tv3'); document.documentElement.classList.add('tv12');   /* testversie 12: weer in de huisstijl van de draaiende app (Paul, 25 dec); de muntknoop-laag van testversie 11 staat uit */   /* testversie 11: muntknoop-huisstijl, twee doelgroepen, rekenspoor, abonnement */
   var state = {};
   /* stopleeftijd in de opbouw: zelf gekozen, of anders de leeftijd waarop je pensioen ingaat */
@@ -1285,6 +1285,18 @@
   function potsOn() { return lists.pots.filter(function (q) { return q.a > 0 && (q.w !== 1 || two()); }); }
   /* versie 30, B5: zolang Pro op slot zit, telt alleen de eerste grote schuld mee (één hypotheek of lening is gratis) */
   function debtsList() { return plLocked() ? lists.debts.slice(0, 1) : lists.debts; }
+  /* 29 dec: een studieschuld, lening of betalingsregeling telt mee in de uitkomst zolang je nog aflost nadat je stopt met werken */
+  function ktTermijn(d, q) {
+    var y0 = new Date().getFullYear(), rate = d === 'stud' ? slRate(q) : (q.i >= 0 ? q.i : 0);
+    if (q.m > 0) { var c = slCalc(q, rate); return { m: q.m, n: c.k === 'free' ? c.n : c.k === 'open' ? (q.e - y0) * 12 : 720, k: c.k, yr: c.yr }; }
+    var n = 12 * (q.e > y0 ? q.e - y0 : (d === 'stud' ? 35 : 10)), r = rate / 1200;
+    return { m: r > 0 ? q.r * r / (1 - Math.pow(1 + r, -n)) : q.r / n, n: n, k: 'schat', yr: y0 + n / 12 };
+  }
+  function ktDebts(L, pers) {
+    var out = []; L = L || lists; pers = pers || state.personen;
+    ['stud', 'oth'].forEach(function (d) { (L[d] || []).forEach(function (q, k) { if (k < (pers === 1 ? 1 : 2) && q && q.r > 0) { var t = ktTermijn(d, q); out.push({ n: '', m: t.m, y: t.n / 12, v: 0, b: 0 }); } }); });
+    return out;
+  }
   function debtsOn() { return debtsList().filter(function (q) { return debtCalc(q).ok; }); }
   document.addEventListener('input', function (ev) {
     var e = ev.target, l = e.getAttribute && e.getAttribute('data-l'); if (!l || !lists[l]) return;
@@ -1356,7 +1368,8 @@
   var LVL = [1750, 2450, 3900];
   function lvlOk() { return !!(CTRY[prefs.country] && CTRY[prefs.country].cur === 'EUR' && PLI[prefs.country]); }
   function lvlAmt(n) { return Math.round(LVL[n - 1] * (PLI[prefs.country][0] / PLI.NL[0]) * (two() ? 1.42 : 1) / 25) * 25; }
-  function capEff() { return state.startkapitaal > 0 || state.opbouw ? state.startkapitaal : (adv ? adv.c90 : 0); }
+  function capNul() { return !(state.startkapitaal > 0) && !!(tv && tv.done && tv.done.cap); }
+  function capEff() { return state.startkapitaal > 0 || state.opbouw || capNul() ? state.startkapitaal : (adv ? adv.c90 : 0); }
   function applyAuto() {
     if (state.inlegD > state.inleg) state.inlegD = state.inleg;
     var capA = ageCap(); if (state.leeftijdPaul > capA) { state.leeftijdPaul = capA; ageCapHit = true; }
@@ -1382,7 +1395,7 @@
     var p = {};
     Object.keys(DEF).forEach(function (k) { p[k] = isFinite(state[k]) ? state[k] : DEF[k]; });
     p.startkapitaal = capEff();
-    p.perP = lists.perP; p.perD = lists.perD; p.pots = lists.pots; p.debts = debtsList(); p.big = lists.big;
+    p.perP = lists.perP; p.perD = lists.perD; p.pots = lists.pots; p.debts = debtsList().concat(ktDebts()); p.big = lists.big;
     p.inlRows = state.opbouw && bandOf(state.leeftijdPaul) === 0 ? lists.inl : []; p.inlBase = state.inleg;
     p.taxMode = isNL() ? 'nlbox3' : 'returns';
     if (isNL()) p.box3 = state.box3;
@@ -1840,7 +1853,7 @@
     if (on.penLow) { ov.pensioenPaul = state.pensioenPaul * 0.8; ov.pensioenDiana = state.pensioenDiana * 0.8; }
     if (on.crash) ov.startkapitaal = state.startkapitaal * 0.7;
     if (on.gift) ov.startkapitaal = (ov.startkapitaal !== undefined ? ov.startkapitaal : state.startkapitaal) + 25000;
-    if (opbWi.debt) ov.inleg += dv;
+    if (opbWi.debt) { ov.inleg += dv; ov.debts = debtsList(); }
     var want = state.budget > 0 ? state.budget : 0;
     /* met z'n tweeën: een partner van dezelfde leeftijd met hetzelfde pensioen, die evenveel opzij legt; het budget gaat mee naar twee personen (1,42 keer, zoals bij de levensstijl) */
     if (opbWi.two && !two()) {
@@ -2279,10 +2292,10 @@
   function hvCtx() {
     var st = {}, ports = {};
     Object.keys(DEF).forEach(function (k) { st[k] = isFinite(state[k]) ? state[k] : DEF[k]; });
-    st.perP = lists.perP; st.perD = lists.perD; st.pots = lists.pots; st.debts = debtsList(); st.big = lists.big;
+    st.perP = lists.perP; st.perD = lists.perD; st.pots = lists.pots; st.debts = debtsList().concat(ktDebts()); st.big = lists.big;
     st.inlRows = state.opbouw && bandOf(state.leeftijdPaul) === 0 ? lists.inl : []; st.inlBase = state.inleg;
     [1, 2, 3, 4].forEach(function (i) { var ps = portStat(i); ports[i] = { w: ps.w, mu: ps.mu, sd: ps.sd }; });
-    return { st: st, cap: state.startkapitaal, nl: isNL(), pfUser: state.portfolio, autoIdx: autoIdx, ports: ports, alts: [0, 1, 2].filter(function (k) { return k !== state.uitgaveDaling; }) };
+    return { st: st, cap: state.startkapitaal, zero: capNul(), nl: isNL(), pfUser: state.portfolio, autoIdx: autoIdx, ports: ports, alts: [0, 1, 2].filter(function (k) { return k !== state.uitgaveDaling; }) };
   }
   /* Elke berekening krijgt een eigen nummer. De hoofduitslag gebruikt alleen het antwoord op de laatste vraag;
      scenario's rekenen in dezelfde worker mee zonder de hoofduitslag te verstoren. */
@@ -2637,7 +2650,7 @@ var TRK = {
     var key = planKey(pl);
     if (planCache[key] || planBusy[key]) return planCache[key] || null;
     var st = loadNums({}, pl.state), L = cleanLists(pl.lists), ports = {};
-    st.perP = L.perP; st.perD = L.perD; st.pots = L.pots; st.debts = plLocked() ? L.debts.slice(0, 1) : L.debts;
+    st.perP = L.perP; st.perD = L.perD; st.pots = L.pots; st.debts = (plLocked() ? L.debts.slice(0, 1) : L.debts).concat(ktDebts(L, st.personen));
     [1, 2, 3, 4].forEach(function (i) { var ps = portStat(i); ports[i] = { w: ps.w, mu: ps.mu, sd: ps.sd }; });
     planBusy[key] = 1;
     calcX({ st: st, cap: st.startkapitaal, nl: pl.country === 'NL', pfUser: st.portfolio, autoIdx: 2, ports: ports }, function (r) {
@@ -3125,7 +3138,8 @@ var TRK = {
     else openInst(isIOS ? 'ios' : 'other');
   });
   /* versies met hun punten; nieuwe versie = regel bovenaan toevoegen plus teksten rel.<v>.* */
-  var RELEASES = [{ v: 35.1, k: 34, n: 9, f: 0, b: 1, s: 1, h: 1 },   /* Paul, 26 dec: alles van vandaag staat onder versie 34, met het dankwoord. v telt intern door (35.1, want 35 heeft kort live gestaan) zodat ook wie 34 al zag de lijst krijgt; k is de versie die je ziet. */   /* versie 34 (Paul, 26 dec): dankwoord bovenaan; neemt de regels van 32 en 33 over, zodat niemand ze dubbel ziet */
+  var RELEASES = [{ v: 36, n: 0, f: 0, b: 2 },   /* versie 36 (Paul, 30 dec): alleen bugfixes; b: 2 = de regel staat op zichzelf */
+     { v: 35.1, k: 34, n: 9, f: 0, b: 1, s: 1, h: 1 },   /* Paul, 26 dec: alles van vandaag staat onder versie 34, met het dankwoord. v telt intern door (35.1, want 35 heeft kort live gestaan) zodat ook wie 34 al zag de lijst krijgt; k is de versie die je ziet. */   /* versie 34 (Paul, 26 dec): dankwoord bovenaan; neemt de regels van 32 en 33 over, zodat niemand ze dubbel ziet */
      { v: 31, n: 0, f: 2 }, { v: 30, n: 5, f: 3, t: 1 }, { v: 29, n: 6, f: 2 }, { v: 28, n: 1, f: 0 }, { v: 27, n: 4, f: 5 }, { v: 26, n: 7, f: 0 }, { v: 25, n: 8, f: 0 }, { v: 24, n: 2, f: 0 }, { v: 23, n: 7, f: 0 }, { v: 22, n: 3, f: 0 }, { v: 21, n: 6, f: 0 }, { v: 20, n: 7, f: 0 }, { v: 19, n: 1, f: 0 }, { v: 18, n: 2, f: 0 }, { v: 17, n: 2, f: 0 }, { v: 16, n: 3, f: 0 }, { v: 15, n: 1, f: 0 }, { v: 14, n: 2, f: 0 },{ v: 12, n: 1, f: 0 }, { v: 11, n: 1, f: 0 }, { v: 9, n: 2, f: 0 }, { v: 8, n: 2, f: 0 }, { v: 7, n: 6, f: 5 }], REL_LAST = RELEASES[0].v;
   function relMissed() { var seen = typeof ui.relSeen === 'number' ? ui.relSeen : 6; return RELEASES.filter(function (r) { return r.v > seen; }); }
   function relList(r, kind, cnt) { var h = ''; for (var i = 1; i <= cnt; i++) h += '<li>' + t1('rel.' + (r.k || r.v) + '.' + kind + i) + '</li>'; return h; }
@@ -3137,7 +3151,7 @@ var TRK = {
       return '<section class="rel-ver"><span class="rel-v">' + t1('rel.' + (r.k || r.v) + '.v') + '</span>' +
         (r.n ? '<h3>' + t1(r.h ? 'rel.' + (r.k || r.v) + '.h' : 'rel.newH') + '</h3><ul class="rel-list">' + relList(r, 'n', r.n) + '</ul>' : '') +
         (r.f ? '<h3>' + t1('rel.fixH') + '</h3><ul class="rel-list fix">' + relList(r, 'f', r.f) + '</ul>' : '') +
-        (r.b ? '<p class="rel-bug">' + t1('rel.bug') + '</p>' : '') +   /* Paul, 26 dec: opgeloste rekenfouten niet beschrijven, dat maakt ongerust; alleen 'bugfixes' noemen */
+        (r.b ? '<p class="rel-bug">' + t1(r.b === 2 ? 'rel.bugOnly' : 'rel.bug') + '</p>' : '') +   /* Paul, 26 dec: opgeloste rekenfouten niet beschrijven, dat maakt ongerust; alleen 'bugfixes' noemen */
         (r.t ? '<p class="rel-thanks">' + t1('rel.' + (r.k || r.v) + '.t') + '</p>' : '') + '</section>';   /* versie 30: dankwoord (Paul, 8 dec) */
     }).join('');
     var sn = $('rel-since'); sn.hidden = list.length < 2; if (list.length > 1) sn.textContent = t1('rel.since', { n: list.length });
@@ -3332,7 +3346,7 @@ var TRK = {
   var LPBAND = { free: 0, invest: 0, retire: 1 };
   if (LPG && (LPP ? !!GTXT[LPG] : GOALS.indexOf(LPG) >= 0) && !planFromLink) {
     var lpFirst = !ui.introSeen;
-    if (!LPP) { if (state.opbouw) { state.opbouw = 0; update(); } ui.goal = LPG; }
+    if (!LPP) { if (lpFirst || exEmpty()) { if (state.opbouw) { state.opbouw = 0; update(); } ui.goal = LPG; } }   /* een bestaand plan blijft zoals het is */
     else {
       TRK['reach-landing-' + LPP] = ['bereik', 'Binnengekomen via vraagpagina ' + LPP];
       if (lpFirst || exEmpty()) {
@@ -3936,7 +3950,7 @@ var TRK = {
     if (f === 'e') { v = parseInt(String(e.value).replace(/\D/g, ''), 10); q.e = v >= 1900 && v <= 2200 ? v : 0; }
     else if (f === 'i') { v = e.value === '' ? NaN : numOf(e); q.i = isFinite(v) ? Math.max(0, Math.min(30, v)) : -1; }
     else { v = e.value === '' ? 0 : numOf(e); if (!isFinite(v)) return; v = Math.max(0, v); if (f === 'r' && v > OTH_MAX) { v = OTH_MAX; over = true; } q[f] = v; }
-    othSum(k, f === 'r' ? over : undefined); othHead(); persist(); scheduleSim(false);
+    othSum(k, f === 'r' ? over : undefined); othHead(); persist(); updateSoon();
   });
   document.addEventListener('focusout', function (ev) {
     var e = ev.target; if (!e.getAttribute || e.getAttribute('data-oth') == null || e.getAttribute('data-f') !== 'r') return;

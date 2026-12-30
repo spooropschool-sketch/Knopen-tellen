@@ -253,7 +253,7 @@ function hvRun(X) {
   function prm(over) {
     var p = {}, k;
     for (k in X.st) p[k] = X.st[k];
-    p.startkapitaal = X.cap > 0 ? X.cap : (adv ? adv.c90 : 0);
+    p.startkapitaal = X.cap > 0 || X.st.opbouw || X.zero ? X.cap : (adv ? adv.c90 : 0);   /* 29 dec: vulde iemand 0 in, dan rekenen we met 0 en niet met wat er nodig zou zijn */
     p.taxMode = X.nl ? 'nlbox3' : 'returns';
     var ps = X.ports[eff()];
     p.bruto = ps.mu * 100; p.spaarDeel = ps.w[2] * 100;
