@@ -775,7 +775,7 @@
     stopLeeftijd: 0,   /* leeftijd waarop je stopt met werken (opbouw); 0 = op je pensioenleeftijd (versie 25) */
     exCap: 0, exBud: 0, exInl: 0, exAge: 0   /* voorbeeldplan (versie 25): de bedragen die de knop 'Probeer eerst een voorbeeld' heeft ingevuld; 0 = geen voorbeeld */
   };
-  var APPV = '36 · 2026-12', TV = true;   /* versie 30: leeftijd eerst, route 18–34, Pro zachter zonder slotjes, speelknoppen, grote schuld mee, Over met het verhaal, AOW samen, Engelse review */   /* versie 29: snelle start, telling bij elke vraag, Overzicht als ring, één Pro-patroon (was testversie 8); versie 26: de hele app rond je telling (was testversie 6); versie 27: Invullen in drie lagen (was testversie 7); versie 28: inschatting per land bij belasting, hints bij staatspensioen */
+  var APPV = '34 · 2026-12', TV = true;   /* versie 30: leeftijd eerst, route 18–34, Pro zachter zonder slotjes, speelknoppen, grote schuld mee, Over met het verhaal, AOW samen, Engelse review */   /* versie 29: snelle start, telling bij elke vraag, Overzicht als ring, één Pro-patroon (was testversie 8); versie 26: de hele app rond je telling (was testversie 6); versie 27: Invullen in drie lagen (was testversie 7); versie 28: inschatting per land bij belasting, hints bij staatspensioen */
   document.documentElement.classList.add('tv3'); document.documentElement.classList.add('tv12');   /* testversie 12: weer in de huisstijl van de draaiende app (Paul, 25 dec); de muntknoop-laag van testversie 11 staat uit */   /* testversie 11: muntknoop-huisstijl, twee doelgroepen, rekenspoor, abonnement */
   var state = {};
   /* stopleeftijd in de opbouw: zelf gekozen, of anders de leeftijd waarop je pensioen ingaat */
@@ -3129,8 +3129,8 @@ var TRK = {
     else openInst(isIOS ? 'ios' : 'other');
   });
   /* versies met hun punten; nieuwe versie = regel bovenaan toevoegen plus teksten rel.<v>.* */
-  var RELEASES = [{ v: 36, n: 0, f: 0, b: 2 },   /* versie 36 (Paul, 30 dec): alleen bugfixes; b: 2 = de regel staat op zichzelf */
-     { v: 35.1, k: 34, n: 9, f: 0, b: 1, s: 1, h: 1 },   /* Paul, 26 dec: alles van vandaag staat onder versie 34, met het dankwoord. v telt intern door (35.1, want 35 heeft kort live gestaan) zodat ook wie 34 al zag de lijst krijgt; k is de versie die je ziet. */   /* versie 34 (Paul, 26 dec): dankwoord bovenaan; neemt de regels van 32 en 33 over, zodat niemand ze dubbel ziet */
+  /* Paul, 30 dec: bugfixes gaan voortaan onaangekondigd door. Geen nieuw versienummer en geen regel in Wat is er nieuw. */
+  var RELEASES = [{ v: 35.1, k: 34, n: 9, f: 0, b: 1, s: 1, h: 1 },   /* Paul, 26 dec: alles van vandaag staat onder versie 34, met het dankwoord. v telt intern door (35.1, want 35 heeft kort live gestaan) zodat ook wie 34 al zag de lijst krijgt; k is de versie die je ziet. */   /* versie 34 (Paul, 26 dec): dankwoord bovenaan; neemt de regels van 32 en 33 over, zodat niemand ze dubbel ziet */
      { v: 31, n: 0, f: 2 }, { v: 30, n: 5, f: 3, t: 1 }, { v: 29, n: 6, f: 2 }, { v: 28, n: 1, f: 0 }, { v: 27, n: 4, f: 5 }, { v: 26, n: 7, f: 0 }, { v: 25, n: 8, f: 0 }, { v: 24, n: 2, f: 0 }, { v: 23, n: 7, f: 0 }, { v: 22, n: 3, f: 0 }, { v: 21, n: 6, f: 0 }, { v: 20, n: 7, f: 0 }, { v: 19, n: 1, f: 0 }, { v: 18, n: 2, f: 0 }, { v: 17, n: 2, f: 0 }, { v: 16, n: 3, f: 0 }, { v: 15, n: 1, f: 0 }, { v: 14, n: 2, f: 0 },{ v: 12, n: 1, f: 0 }, { v: 11, n: 1, f: 0 }, { v: 9, n: 2, f: 0 }, { v: 8, n: 2, f: 0 }, { v: 7, n: 6, f: 5 }], REL_LAST = RELEASES[0].v;
   function relMissed() { var seen = typeof ui.relSeen === 'number' ? ui.relSeen : 6; return RELEASES.filter(function (r) { return r.v > seen; }); }
   function relList(r, kind, cnt) { var h = ''; for (var i = 1; i <= cnt; i++) h += '<li>' + t1('rel.' + (r.k || r.v) + '.' + kind + i) + '</li>'; return h; }
@@ -3142,7 +3142,7 @@ var TRK = {
       return '<section class="rel-ver"><span class="rel-v">' + t1('rel.' + (r.k || r.v) + '.v') + '</span>' +
         (r.n ? '<h3>' + t1(r.h ? 'rel.' + (r.k || r.v) + '.h' : 'rel.newH') + '</h3><ul class="rel-list">' + relList(r, 'n', r.n) + '</ul>' : '') +
         (r.f ? '<h3>' + t1('rel.fixH') + '</h3><ul class="rel-list fix">' + relList(r, 'f', r.f) + '</ul>' : '') +
-        (r.b ? '<p class="rel-bug">' + t1(r.b === 2 ? 'rel.bugOnly' : 'rel.bug') + '</p>' : '') +   /* Paul, 26 dec: opgeloste rekenfouten niet beschrijven, dat maakt ongerust; alleen 'bugfixes' noemen */
+        (r.b ? '<p class="rel-bug">' + t1('rel.bug') + '</p>' : '') +   /* Paul, 26 dec: opgeloste rekenfouten niet beschrijven, dat maakt ongerust; alleen 'bugfixes' noemen */
         (r.t ? '<p class="rel-thanks">' + t1('rel.' + (r.k || r.v) + '.t') + '</p>' : '') + '</section>';   /* versie 30: dankwoord (Paul, 8 dec) */
     }).join('');
     var sn = $('rel-since'); sn.hidden = list.length < 2; if (list.length > 1) sn.textContent = t1('rel.since', { n: list.length });
