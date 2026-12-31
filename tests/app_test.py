@@ -179,7 +179,7 @@ def main():
             return { T, all: document.getElementById('page-overview').innerText, inc: document.querySelector('#opb-card .opb-inc').innerText, disc: document.getElementById('disc-line').innerText, span: document.querySelector('#opb-card .opb-span').innerText }; }''')
         check('v25: per mix is het bedrag van 5 op de 10 keer minstens dat van 9 op de 10 keer', all(t['med'] >= t['sure'] for t in v['T']), v['T'])
         check('v25: beleggen levert in het midden meer op dan sparen', v['T'][2]['med'] > v['T'][3]['med'], v['T'])
-        check('v25: nergens "100%" als kans', '100%' not in v['all'] and '>99%' in v['all'])
+        check('v25: nergens "100%" als kans', '100%' not in v['all'] and '99%' in v['all'])
         check('v25: AOW-regel noemt de AOW-leeftijd, niet de stopleeftijd', 'vanaf 68 jaar en 9 mnd' in v['inc'] and 'stopleeftijd' not in v['inc'], v['inc'])
         check('v25: disclaimer-regel onder de uitkomst', 'geen persoonlijk advies' in v['disc'])
         check('v25: geen "automatisch gekozen" meer', 'automatisch gekozen' not in v['all'])

@@ -139,7 +139,7 @@ I18N.de = {
   'fact.pli': 'Preisniveau', 'fact.pliV': '{v} (EU = 100, 2025)', 'fact.pliNone': 'nicht im Eurostat-Vergleich', 'fact.check': 'Eigene Zahlen prüfen',
   'src.h': 'Quellen:', 'src.pli': 'Eurostat, Preisniveaus 2025', 'src.pli2': 'Eurostat-Preisniveaus nach Kategorie', 'src.le': 'Eurostat-Lebenserwartung 2023', 'src.cbs': 'CBS-Sterbetafel 2024 (lifetable.de)',
   'src.invesco': 'Invesco, Marktannahmen 2026', 'src.vanguard': 'Vanguard, Marktprognosen', 'src.amundi': 'Amundi, Marktannahmen 2026', 'src.consensus': 'Konsens von 18 Häusern (Portfoliolab)',
-  'src.box3': 'SRA, niederländische Box 3 2026', 'src.ie': 'Irland, Haushalt 2026 Sozialschutz', 'src.fr': 'Frankreich, Rentenalter nach der Aussetzung', 'src.uk': 'GOV.UK, neue State Pension',
+  'src.box3': 'SRA, niederländische Box 3 2026', 'src.ie': 'Irland, Haushalt 2027 Sozialschutz', 'src.fr': 'Frankreich, Rentenalter nach der Aussetzung', 'src.uk': 'GOV.UK, neue State Pension',
   'sup.text': 'Hilft Ihnen Button Counter?', 'sup.btn': 'Einen Kaffee spendieren',
   'b.prev': 'Zurück', 'b.next': 'Weiter', 'b.nextStep': 'Weiter: {s}', 'b.toOverview': 'Zur Übersicht', 'b.skip': 'Überspringen', 'b.showHow': 'Zeigen, wie es funktioniert', 'b.close': 'Schließen', 'b.start': 'Los geht’s',
   'tour.1.h': 'Schnell rechnen', 'tour.1.p': 'Geben Sie Land, Alter und Monatsbudget ein. Den Rest ergänzt die App, etwa gesetzliche Rente und Lebenserwartung und zeigt sofort, wie viel Vermögen Sie brauchen.',

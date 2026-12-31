@@ -140,7 +140,7 @@ I18N.en = {
   'fact.pli': 'Price level', 'fact.pliV': '{v} (EU = 100, 2025)', 'fact.pliNone': 'not in the Eurostat comparison', 'fact.check': 'Check your own figures',
   'src.h': 'Sources:', 'src.pli': 'Eurostat, price levels 2025', 'src.pli2': 'Eurostat price levels per category', 'src.le': 'Eurostat life expectancy 2023', 'src.cbs': 'CBS life table 2024 (lifetable.de)',
   'src.invesco': 'Invesco market assumptions 2026', 'src.vanguard': 'Vanguard market forecasts', 'src.amundi': 'Amundi market assumptions 2026', 'src.consensus': 'Consensus of 18 firms (Portfoliolab)',
-  'src.box3': 'SRA, Dutch box 3 in 2026', 'src.ie': 'Ireland, Budget 2026 social protection', 'src.fr': 'France, retirement age after the suspension', 'src.uk': 'GOV.UK, new State Pension',
+  'src.box3': 'SRA, Dutch box 3 in 2026', 'src.ie': 'Ireland, Budget 2027 social protection', 'src.fr': 'France, retirement age after the suspension', 'src.uk': 'GOV.UK, new State Pension',
   'sup.text': 'Is Button Counter useful to you?', 'sup.btn': 'Buy me a coffee',
   'b.prev': 'Previous', 'b.next': 'Next', 'b.nextStep': 'Next: {s}', 'b.toOverview': 'See the overview', 'b.skip': 'Skip', 'b.showHow': 'Show me how it works', 'b.close': 'Close', 'b.start': 'Get started',
   'tour.1.h': 'Quick estimate', 'tour.1.p': 'Enter your country, age and what you want to spend per month. The app fills in the rest, such as your state pension and life expectancy and shows right away how much you need.',

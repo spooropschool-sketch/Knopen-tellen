@@ -21,5 +21,13 @@ Deze tak (`testversie-35`) is voor kleine verbeteringen aan de online app counti
 ## Voorbeeldapp
 Nog niet gemaakt.
 
+## Klaar in deze tak, nog niet online
+Reparaties van 31 december 2026. Ze staan ook al in Mint. Online zetten mag pas na uitdrukkelijke ok van de eigenaar.
+- AOW vanaf 1 januari 2027: 1613 alleen en 1105 samen, per persoon (was 1582 en 1084).
+- Staatspensioen Ierland vanaf 1 januari 2027: 1340 per maand (was 1297).
+- Het geboortejaar schuift elk jaar mee (`bornIn()`); eerst stond er een vast 2026. Test: `node tests/geboortejaar_test.js`.
+
+Bekend bij `tests/app_test.py`: "je vraag: staat als kop van de cockpit" gaat fout en de test stopt daarna bij de welkomst. Dat is in `main` precies zo: de test past niet meer bij de app.
+
 ## Nog over te nemen in Mint
 Niets.

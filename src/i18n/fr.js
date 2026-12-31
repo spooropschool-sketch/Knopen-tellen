@@ -139,7 +139,7 @@ I18N.fr = {
   'fact.pli': 'Niveau des prix', 'fact.pliV': '{v} (UE = 100, 2025)', 'fact.pliNone': 'absent de la comparaison Eurostat', 'fact.check': 'Vérifier vos propres chiffres',
   'src.h': 'Sources :', 'src.pli': 'Eurostat, niveaux de prix 2025', 'src.pli2': 'Niveaux de prix Eurostat par catégorie', 'src.le': 'Espérance de vie Eurostat 2023', 'src.cbs': 'Table de mortalité CBS 2024 (lifetable.de)',
   'src.invesco': 'Invesco, hypothèses de marché 2026', 'src.vanguard': 'Vanguard, prévisions de marché', 'src.amundi': 'Amundi, hypothèses de marché 2026', 'src.consensus': 'Consensus de 18 maisons (Portfoliolab)',
-  'src.box3': 'SRA, box 3 néerlandaise 2026', 'src.ie': 'Irlande, budget 2026 protection sociale', 'src.fr': 'France, âge légal après la suspension', 'src.uk': 'GOV.UK, nouvelle State Pension',
+  'src.box3': 'SRA, box 3 néerlandaise 2026', 'src.ie': 'Irlande, budget 2027 protection sociale', 'src.fr': 'France, âge légal après la suspension', 'src.uk': 'GOV.UK, nouvelle State Pension',
   'sup.text': 'Button Counter vous est utile ?', 'sup.btn': 'Offrir un café',
   'b.prev': 'Précédent', 'b.next': 'Suivant', 'b.nextStep': 'Suivant : {s}', 'b.toOverview': 'Voir l’aperçu', 'b.skip': 'Passer', 'b.showHow': 'Montrez-moi comment ça marche', 'b.close': 'Fermer', 'b.start': 'C’est parti',
   'tour.1.h': 'Calcul rapide', 'tour.1.p': 'Indiquez votre pays, votre âge et votre budget mensuel. L’app complète le reste, comme la retraite de base et l’espérance de vie et montre aussitôt le patrimoine nécessaire.',

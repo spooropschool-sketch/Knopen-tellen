@@ -142,7 +142,7 @@ I18N.nl = {
   'fact.pli': 'Prijsniveau', 'fact.pliV': '{v} (EU = 100, 2025)', 'fact.pliNone': 'niet in de vergelijking van Eurostat', 'fact.check': 'Controleer je eigen cijfers',
   'src.h': 'Bronnen:', 'src.pli': 'Eurostat, prijsniveaus 2025', 'src.pli2': 'Eurostat-prijsniveaus per categorie', 'src.le': 'Eurostat-levensverwachting 2023', 'src.cbs': 'CBS-levenstafel 2024 (lifetable.de)',
   'src.invesco': 'Invesco, marktverwachtingen 2026', 'src.vanguard': 'Vanguard, marktverwachtingen', 'src.amundi': 'Amundi, marktverwachtingen 2026', 'src.consensus': 'Consensus van 18 bureaus (Portfoliolab)',
-  'src.box3': 'SRA, box 3 in 2026', 'src.ie': 'Ierland, begroting 2026 sociale zekerheid', 'src.fr': 'Frankrijk, pensioenleeftijd na de opschorting', 'src.uk': 'GOV.UK, nieuw State Pension',
+  'src.box3': 'SRA, box 3 in 2026', 'src.ie': 'Ierland, begroting 2027 sociale zekerheid', 'src.fr': 'Frankrijk, pensioenleeftijd na de opschorting', 'src.uk': 'GOV.UK, nieuw State Pension',
   'sup.text': 'Heb je iets aan Knopenteller?', 'sup.btn': 'Trakteer op een koffie',
   'b.prev': 'Vorige', 'b.next': 'Volgende', 'b.nextStep': 'Volgende: {s}', 'b.toOverview': 'Bekijk het overzicht', 'b.skip': 'Overslaan', 'b.showHow': 'Laat zien hoe het werkt', 'b.close': 'Sluiten', 'b.start': 'Aan de slag',
   'tour.1.h': 'Snel rekenen', 'tour.1.p': 'Vul je land, je leeftijd en je maandbudget in. De app vult de rest zelf in, zoals staatspensioen en levensverwachting en laat meteen zien hoeveel vermogen je nodig hebt.',
