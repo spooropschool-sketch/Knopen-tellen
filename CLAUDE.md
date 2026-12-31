@@ -21,8 +21,8 @@ Deze tak (`testversie-35`) is voor kleine verbeteringen aan de online app counti
 ## Voorbeeldapp
 Nog niet gemaakt.
 
-## Klaar in deze tak, nog niet online
-Reparaties van 31 december 2026. Ze staan ook al in Mint. Online zetten mag pas na uitdrukkelijke ok van de eigenaar.
+## Online gezet op 31 december 2026, met ok van de eigenaar
+Reparaties, dus geen nieuw nummer. Ze staan ook in Mint.
 - AOW vanaf 1 januari 2027: 1613 alleen en 1105 samen, per persoon (was 1582 en 1084).
 - Staatspensioen Ierland vanaf 1 januari 2027: 1340 per maand (was 1297).
 - Het geboortejaar schuift elk jaar mee (`bornIn()`); eerst stond er een vast 2026. Test: `node tests/geboortejaar_test.js`.
