@@ -515,7 +515,7 @@
 </div>
 
 <script src="/model.js?v=bb600264" data-model></script>
-<script src="/i18n/de.js?v=9d29e64b"></script>
+<script src="/i18n/de.js?v=e019d8d8"></script>
 <script>
 (function () {
   /* ================= landen, talen en gegevens ================= */
@@ -534,18 +534,20 @@
   /* Landinstellingen. sp: staatspensioen (flat = vast bedrag per persoon, netto per maand). tax: belasting op beleggingen.
      e0: levensverwachting bij geboorte man/vrouw (Eurostat 2023; GB ONS 2021-23; US CDC 2023), om de NL-levenstafel te schalen. */
   var CTRY = {
-    NL: { cur: 'EUR', sp: { flat: true, one: 1582, two: 1084 }, tax: { mode: 'nlbox3' }, e0: [80.4, 83.4], le: 'NL', site: 'svb.nl', url: 'https://www.svb.nl/nl/aow/bedragen-aow/aow-bedragen', pen: 'https://www.mijnpensioenoverzicht.nl' },
+    NL: { cur: 'EUR', sp: { flat: true, one: 1613, two: 1105 }, tax: { mode: 'nlbox3' }, e0: [80.4, 83.4], le: 'NL', site: 'svb.nl', url: 'https://www.svb.nl/nl/aow/bedragen-aow/aow-bedragen', pen: 'https://www.mijnpensioenoverzicht.nl' },
     BE: { cur: 'EUR', sp: { flat: false }, tax: { rate: 10, allow: 10000 }, e0: [80.4, 84.5], le: 'eu', site: 'mypension.be', url: 'https://www.mypension.be' },
     DE: { cur: 'EUR', sp: { flat: false }, tax: { rate: 26.375, allow: 1000 }, e0: [78.7, 83.5], le: 'eu', site: 'deutsche-rentenversicherung.de', url: 'https://www.deutsche-rentenversicherung.de' },
     FR: { cur: 'EUR', sp: { flat: false }, tax: { rate: 31.4, allow: 0 }, e0: [80.1, 85.7], le: 'eu', site: 'info-retraite.fr', url: 'https://www.info-retraite.fr' },
     ES: { cur: 'EUR', sp: { flat: false }, tax: { rate: 21, allow: 0 }, e0: [81.3, 86.7], le: 'eu', site: 'seg-social.es', url: 'https://www.seg-social.es' },
     IT: { cur: 'EUR', sp: { flat: false }, tax: { rate: 26, allow: 0 }, e0: [81.4, 85.4], le: 'eu', site: 'inps.it', url: 'https://www.inps.it' },
     PT: { cur: 'EUR', sp: { flat: false }, tax: { rate: 28, allow: 0 }, e0: [79.5, 85.3], le: 'eu', site: 'seg-social.pt', url: 'https://www.seg-social.pt' },
-    IE: { cur: 'EUR', sp: { flat: true, one: 1297, two: 1297 }, tax: { rate: 33, allow: 1270 }, e0: [81.1, 84.6], le: 'eu', site: 'gov.ie', url: 'https://www.gov.ie/SPC' },
+    IE: { cur: 'EUR', sp: { flat: true, one: 1340, two: 1340 }, tax: { rate: 33, allow: 1270 }, e0: [81.1, 84.6], le: 'eu', site: 'gov.ie', url: 'https://www.gov.ie/SPC' },
     GB: { cur: 'GBP', sp: { flat: true, wk: 241.30, yr: '2026/27' }, tax: { rate: 0, allow: 0 }, e0: [78.8, 82.8], le: 'gb', site: 'gov.uk', url: 'https://www.gov.uk/check-state-pension' },
     US: { cur: 'USD', sp: { flat: false }, tax: { rate: 15, allow: 0 }, e0: [75.8, 81.1], le: 'us', site: 'ssa.gov', url: 'https://www.ssa.gov/myaccount/' },
     XX: { cur: 'EUR', sp: { flat: false }, tax: { rate: 0, allow: 0 }, e0: [80.4, 83.4], le: 'xx', site: '', url: '' }
   };
+  /* Bedragen vanaf 1 januari 2027. Nederland: AOW netto met loonheffingskorting, zonder vakantiegeld (SVB), alleen 1.612,57 en samen 1.104,96 per persoon;
+     verandert weer op 1 juli. Ierland: State Pension (Contributory) 309,30 per week, keer 52 gedeeld door 12; verandert elk jaar in januari. */
   /* Het volledige nieuwe State Pension wordt per week vastgesteld (wk, belastingjaar yr). Het maandbedrag van de app (1046) en de
      bedragen op de vraagpagina over het State Pension komen allebei uit dat ene getal. */
   CTRY.GB.sp.one = CTRY.GB.sp.two = Math.round(CTRY.GB.sp.wk * 52 / 12);
@@ -610,8 +612,11 @@
   /* staatspensioenleeftijd per land en geboortejaar */
   var AOWP = [[1959, 67], [1960, 67], [1961, 67.25], [1966, 67.25], [1974, 68], [1980, 68.5], [1987, 69], [1995, 69.75], [2010, 70.75]];
   var FRA = { 1961: 62.25, 1962: 62.5, 1963: 62.75, 1964: 62.75, 1965: 63, 1966: 63.25, 1967: 63.5, 1968: 63.75 };
+  /* Geboortejaar uit de leeftijd. In de eerste helft van het jaar zijn de meeste mensen nog niet jarig geweest: dan telt vorig jaar.
+     Zo schuift het elk jaar vanzelf mee (31 dec 2026; eerst stond hier een vast 2026). */
+  function bornIn(age) { var d = new Date(); return d.getFullYear() - age - (d.getMonth() < 6 ? 1 : 0); }
   function spAgeFor(age) {
-    var by = 2026 - age, c = prefs.country;
+    var by = bornIn(age), c = prefs.country;
     if (c === 'NL') {
       if (by <= 1959) return 67;
       for (var i = 1; i < AOWP.length; i++) if (by <= AOWP[i][0]) {
@@ -2253,7 +2258,7 @@
       L('https://research-center.amundi.com/article/capital-market-assumptions-2026', 'src.amundi'),
       L('https://www.portfoliolab.app/blog/capital-market-assumptions-consensus', 'src.consensus'),
       L('https://www.sra.nl/nieuws/259001/2026/01/box-3-percentages-vrijstellingen-en-bedragen-2026', 'src.box3'),
-      L('https://www.svp.ie/wp-content/uploads/2025/10/Department-of-Social-Protection-Budget-2026-Factsheet.pdf', 'src.ie'),
+      L('https://www.irishexaminer.com/news/politics/arid-41920645.html', 'src.ie'),
       L('https://www.lafinancepourtous.com/2026/08/31/retraite-decalage-de-lage-legal-et-lage-de-depart-pour-carriere-longue-au-1er-septembre-2026/', 'src.fr'),
       L('https://www.gov.uk/new-state-pension/what-youll-get', 'src.uk'),
       L('https://www.pwc.nl/nl/assets/documents/bestedingen-van-ouderen-nibud-pwc.pdf', 'src.nibud'),
