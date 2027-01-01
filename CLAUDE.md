@@ -13,7 +13,7 @@ Deze tak (`testversie-35`) is voor kleine verbeteringen aan de online app counti
 - Laat het resultaat zien in een eigen voorbeeldapp in Claude, niet in die van Mint. Zet de link hieronder zodra die er is.
 - Zet elke afgeronde stap meteen op `testversie-35` in GitHub, met een duidelijke Nederlandse omschrijving.
 - Reparaties krijgen geen nummer en komen niet in "Wat is er nieuw".
-- Een grote verandering hoort niet hier maar in Mint, de nieuwe app in aanbouw (nu testversie 2).
+- Een grote verandering hoort niet hier maar in Mint, de nieuwe app in aanbouw (nu testversie 3).
 - Antwoord kort, in het Nederlands, zonder vaktaal. Nooit een komma voor "en". Meld eerlijk wat niet getest is of niet lukte.
 - Bij "afronden" of "we stoppen": volg `.claude/skills/afronden/SKILL.md`.
 - Deze repository is openbaar. Zet er geen persoonlijke gegevens in.
