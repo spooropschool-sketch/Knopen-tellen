@@ -19,7 +19,7 @@ Deze tak (`testversie-35`) is voor kleine verbeteringen aan de online app counti
 - Deze repository is openbaar. Zet er geen persoonlijke gegevens in.
 
 ## Voorbeeldapp
-Nog niet gemaakt.
+https://claude.ai/artifact/TV1F4smM4i6DTRK3DbKsWU (besloten). De bestanden zijn die uit `src/`, met `fonts/`, `img/` en de icoontjes erbij. Alleen de paginatitel is anders en de bezoekteller zit er niet in.
 
 ## Online gezet op 31 december 2026, met ok van de eigenaar
 Reparaties, dus geen nieuw nummer. Ze staan ook in Mint.
@@ -28,7 +28,7 @@ Reparaties, dus geen nieuw nummer. Ze staan ook in Mint.
 - Het geboortejaar schuift elk jaar mee (`bornIn()`); eerst stond er een vast 2026. Test: `node tests/geboortejaar_test.js`.
 
 ## Klaargezet op 1 januari 2027, nog niet online
-Wacht op de uitdrukkelijke ok van de eigenaar. Reparaties, dus geen nieuw nummer en niets in "Wat is er nieuw". Ze zitten al in Mint.
+De eigenaar wil eerst de voorbeeldapp zien. Daarna is zijn uitdrukkelijke ok nodig. Reparaties, dus geen nieuw nummer en niets in "Wat is er nieuw". Ze zitten al in Mint.
 - Je uitkomst verandert niet meer als je alleen je doel verandert: bij sparen kiest de app altijd de mix met het hoogste vaste bedrag. Geeft een andere mix meer kans op je doel, dan staan beide kansen er, bijvoorbeeld 46–61% (`kansTxt()`).
 - "Ander maandbudget" rekent nu even streng als het overzicht (`renderLadder()`, `X.lad` in `model.js`).
 - De vuistregel van 25 keer je jaaruitgaven ("1,2 miljoen") is weg: die telt AOW en pensioen niet mee en sprak de uitkomst tegen.
