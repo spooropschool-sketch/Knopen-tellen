@@ -4158,7 +4158,7 @@ var TRK = {
   function stopSync() {
     var e = $('q-stop'), h = $('q-stop-hint'); if (!e) return;
     var lo = Math.ceil(state.leeftijdPaul) + 1;
-    if (state.stopLeeftijd > 0 && state.stopLeeftijd < lo && state.opbouw) state.stopLeeftijd = 0;
+    if (state.stopLeeftijd > 0 && state.stopLeeftijd < lo && state.opbouw) { state.stopLeeftijd = 0; setTimeout(update, 0); }   /* opnieuw rekenen: anders hoort de kans nog bij de oude stopleeftijd (1 jan 2027) */
     if (document.activeElement !== e) e.value = state.stopLeeftijd > 0 ? Math.round(state.stopLeeftijd) : '';
     e.min = lo; e.placeholder = String(Math.floor(state.pensioenLeeftijd + 1e-6));
     var a = fmtAge(state.aowPaul); if (/^\d+$/.test(a)) a += ' ' + t1('u.years');
