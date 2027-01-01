@@ -43,7 +43,7 @@ function runModel(p) {
     /* versie 31 (Paul, 26 dec): spaar je nog en is de schuld afbetaald voordat je stopt met werken, dan zit de maandlast niet in het bedrag
        dat je later wilt besteden. De vraag 'zit dit al in je maandbudget' telt dan niet; anders viel je uitkomst te hoog uit. */
     var stop0 = p.opbouw ? (p.stopLeeftijd > 0 ? p.stopLeeftijd : (p.pensioenLeeftijd || 67)) : 0;
-    if (dd.b !== 0 && !(p.opbouw && ageP + dc.n / 12 <= stop0 + 1e-9)) debtIn += dc.pm;
+    if (dd.b !== 0 && !(p.opbouw && ageP + dc.n / 12 <= stop0 + 1e-9)) debtIn += dc.pm;   /* de app zet b sinds 1 januari 2027 altijd op 0: de hypotheek staat los van je doel en komt er tot de laatste termijn bij */
     for (var dtT = 0; dtT < N; dtT++) { var act = Math.max(0, Math.min(12, dc.n - 12 * dtT)); if (act > 0) debtM[dtT] += act * dc.pm / Math.pow(1 + i, dtT); }
     var tb = Math.round(dc.n / 12);
     if (dc.v > 0 && tb < N) debtL[tb] += dc.v / Math.pow(1 + i, dc.n / 12);
@@ -56,8 +56,12 @@ function runModel(p) {
     if (tq >= 0 && tq < N) debtL[tq] += q.a;
   });
   function baseOf(bud) { return Math.max(0, bud - debtIn); }
+  /* doel per periode (1 januari 2027): vanaf leeftijd a een ander maandbedrag m. doelBase is het ingevulde doel; de verhouding m / doelBase schaalt het budget,
+     zodat de uitkomst in elke periode hetzelfde deel van het doel haalt. Zonder rijen verandert er niets. */
+  var dRows = p.doelRows && p.doelRows.length && p.doelBase > 0 ? p.doelRows.slice().sort(function (x, y) { return x.a - y.a; }) : [];
+  function doelFac(age) { var f = 1; for (var r = 0; r < dRows.length; r++) if (age + 1e-9 >= dRows[r].a) f = Math.max(0, dRows[r].m) / p.doelBase; return f; }
   var fac = [], spend = [];
-  for (var uy = 0; uy < N; uy++) { fac.push(Math.pow(1 - uDec, Math.max(0, uRef + uy - uStart))); spend.push(baseOf(p.budget) * fac[uy] + debtM[uy] / 12); }
+  for (var uy = 0; uy < N; uy++) { fac.push(Math.pow(1 - uDec, Math.max(0, uRef + uy - uStart)) * (dRows.length ? doelFac(ageP + uy) : 1)); spend.push(baseOf(p.budget) * fac[uy] + debtM[uy] / 12); }
 
   function clamp01(x) { return Math.max(0, Math.min(1, x)); }
   /* deel van het levensjaar [age, age+1) dat binnen [a, b) valt */
@@ -283,12 +287,19 @@ function hvRun(X) {
     });
     return best;
   }
+  /* het bedrag dat met mix i in 9 van de 10 gevallen lukt, op hele tientallen: eerst grof met een kwart van de simulaties, dan precies.
+     Dezelfde uitkomst als opbBud in de pagina. */
   function bud90(i) {
-    var pf = X.ports[i];
-    function q(b) { var p = prm({ budget: b, skipMax: true, bruto: pf.mu * 100, spaarDeel: pf.w[2] * 100 }); return simQuick(runModel(p), pf, p).succ; }
-    var lo = 0, hi = X.st.budget;
-    for (var k = 0; k < 11; k++) { var mid = (lo + hi) / 2; if (q(mid) >= 0.9) lo = mid; else hi = mid; }
-    return Math.floor(lo);
+    var pf = X.ports[i], NQ = Math.round(SIMN / 4);
+    function q(b, n) { var p = prm({ budget: b, skipMax: true, bruto: pf.mu * 100, spaarDeel: pf.w[2] * 100 }); return simQuick(runModel(p), pf, p, n).succ >= 0.9; }
+    var lo = 0, hi = Math.max((X.st.budget || 0) * 2, 1000), g = 0;
+    while (q(hi, NQ) && g++ < 12) { lo = hi; hi *= 1.6; }
+    while (hi - lo > 40) { var mq = (lo + hi) / 2; if (q(mq, NQ)) lo = mq; else hi = mq; }
+    var c = Math.round((lo + hi) / 20) * 10; lo = Math.max(0, c - 80); hi = c + 80; g = 0;
+    while (lo > 0 && !q(lo) && g++ < 12) { hi = lo; lo = Math.max(0, lo - 160 * g); }
+    g = 0; while (q(hi) && g++ < 12) { lo = hi; hi += 160 * g; }
+    while (hi - lo > 10) { var md = Math.round((lo + hi) / 20) * 10; if (q(md)) lo = md; else hi = md; }
+    return lo;
   }
   function pick() {
     var p = prm(), res = [];
@@ -298,11 +309,11 @@ function hvRun(X) {
     });
     var b = res.reduce(function (a, c) { return c.succ > a.succ ? c : a; });
     var near = res.filter(function (x) { return x.succ >= b.succ - 0.01; });
-    /* opbouw (versie 25): de uitkomst is daar het bedrag bij 9 op de 10. Haalt geen mix de wens in minstens de helft van de gevallen,
-       kies dan de mix met het hoogste bedrag bij 9 op de 10. Eerder won de mix met de grootste (kleine) kans op de wens, en die gaf juist het laagste bedrag. */
-    if (X.st.opbouw && b.succ < 0.5 && X.st.budget > 0) { near = res; near.forEach(function (x) { x.b90 = bud90(x.i); }); }
+    /* opbouw (1 januari 2027): de uitkomst is daar het bedrag bij 9 op de 10, dus wint altijd de mix met het hoogste bedrag.
+       Zo verandert je uitkomst niet meer als je alleen je doel verandert. De kans op je doel staat er als tweetal bij: met deze mix en met de mix die de meeste kans geeft. */
+    if (X.st.opbouw) { near = res; near.forEach(function (x) { x.b90 = bud90(x.i); }); }
     var pk = near.reduce(function (a, c) { return (a.b90 !== undefined ? c.b90 > a.b90 : c.med > a.med) ? c : a; });
-    return { idx: pk.i, succ: pk.succ };
+    return { idx: pk.i, succ: pk.succ, top: b.succ };
   }
   /* testversie 12: de voorproef bij een keuze wil alleen weten welke mix de app zou kiezen (X.pickOnly); dat slaat het overige rekenwerk over.
      Zonder pickOnly verandert er niets. */
@@ -311,13 +322,63 @@ function hvRun(X) {
     if (!X.pfUser) { autoInfo = pick(); autoIdx = autoInfo.idx; }
     return { autoIdx: autoIdx };
   }
+  /* Wat heb je nodig om je doel te halen (1 januari 2027)? t = het maandbedrag dat in 9 van de 10 gevallen moet lukken, met de beste mix of met je eigen keuze.
+     inl = zoveel per maand opzij (op tientallen), stop = de vroegste leeftijd in hele jaren. null = lukt niet binnen het bereik. */
+  if (X.nodig) {
+    var nd = X.nodig, mixen = X.pfUser ? [X.pfUser] : [1, 2, 3], NQ0 = Math.round(SIMN / 4), uit = { inl: null, stop: null };
+    var haalt = function (ov, n) {
+      return mixen.some(function (i) {
+        var pf = X.ports[i], o = { budget: nd.t, skipMax: true, bruto: pf.mu * 100, spaarDeel: pf.w[2] * 100 }, k; for (k in ov) o[k] = ov[k];
+        var p = prm(o); return simQuick(runModel(p), pf, p, n).succ >= 0.9;
+      });
+    };
+    /* zonder: wat zou er lukken zonder de grote uitgaven? Dat bedrag is dan meteen het doel: hoeveel meer opzij om het te houden */
+    if (nd.zonder) { var bg = X.st.big; X.st.big = []; nd.t = uit.zonder = Math.max.apply(null, mixen.map(function (i) { return bud90(i); })); X.st.big = bg; }
+    if (haalt({})) uit.inl = X.st.inleg;
+    else {
+      var l0 = X.st.inleg, h0 = Math.max(500, X.st.inleg * 1.5), g0 = 0;
+      while (!haalt({ inleg: h0 }, NQ0) && g0++ < 9 && h0 < 25000) { l0 = h0; h0 *= 1.6; }
+      if (h0 < 25000) {
+        while (h0 - l0 > 40) { var m0 = (l0 + h0) / 2; if (haalt({ inleg: m0 }, NQ0)) h0 = m0; else l0 = m0; }
+        l0 = Math.max(X.st.inleg, Math.floor(l0 / 10) * 10 - 40); h0 = Math.ceil(h0 / 10) * 10 + 20; g0 = 0;
+        while (!haalt({ inleg: h0 }) && g0++ < 8) { l0 = h0; h0 += 40 * g0; }
+        while (h0 - l0 > 10) { var mm = Math.round((l0 + h0) / 20) * 10; if (haalt({ inleg: mm })) h0 = mm; else l0 = mm; }
+        uit.inl = Math.ceil(h0 / 10) * 10;
+      }
+    }
+    if (nd.stop) {
+      var s0 = X.st.stopLeeftijd > 0 ? X.st.stopLeeftijd : X.st.pensioenLeeftijd, a0;
+      if (haalt({})) { for (a0 = Math.ceil(s0) - 1; a0 > X.st.leeftijdPaul + 1 && haalt({ stopLeeftijd: a0 }); a0--) uit.stop = a0; }
+      else for (a0 = Math.floor(s0) + 1; a0 <= 75; a0++) if (haalt({ stopLeeftijd: a0 })) { uit.stop = a0; break; }
+    }
+    return { nodig: uit };
+  }
+  /* Ander maandbudget (1 januari 2027): wat heb je nu nodig zodat elk bedrag in 9 van de 10 gevallen lukt, met de beste van de drie mixen of met je eigen keuze */
+  if (X.lad) {
+    return { lad: X.lad.map(function (b) {
+      var best = Infinity;
+      (X.pfUser ? [X.pfUser] : [1, 2, 3]).forEach(function (i) {
+        var pf = X.ports[i];
+        function q(c, n) { var p = prm({ budget: b, skipMax: true, startkapitaal: c, bruto: pf.mu * 100, spaarDeel: pf.w[2] * 100 }); return simQuick(runModel(p), pf, p, n).succ >= 0.9; }
+        if (q(0)) { best = 0; return; }
+        if (best < Infinity && !q(best * 0.995)) return;   /* deze mix heeft niet minder nodig dan de beste tot nu toe */
+        var NQ = Math.round(SIMN / 4), lo = 0, hi = best < Infinity ? best : 50000, g = 0;
+        while (!q(hi, NQ) && g++ < 14) { lo = hi; hi *= 2; }
+        while (hi - lo > Math.max(500, hi * 0.01)) { var m1 = (lo + hi) / 2; if (q(m1, NQ)) hi = m1; else lo = m1; }
+        lo = Math.max(0, lo - hi * 0.05); hi = hi * 1.05; g = 0; while (!q(hi) && g++ < 8) hi *= 1.05;
+        while (hi - lo > Math.max(250, hi * 0.003)) { var m2 = (lo + hi) / 2; if (q(m2)) hi = m2; else lo = m2; }
+        best = Math.min(best, hi);
+      });
+      return best;
+    }) };
+  }
   if (X.st.budget > 0) { adv = advice(0); adv.long = advice(5, adv.pf); }
   var altC90 = null;
   if (X.st.budget > 0 && X.alts && X.alts.length) { altC90 = {}; X.alts.forEach(function (k) { altC90[k] = advice(0, null, k).c90; }); }
   if (!X.pfUser) { autoInfo = pick(); autoIdx = autoInfo.idx; }
   var m = runModel(prm());
   var succ = simQuick(m, X.ports[eff()], prm()).succ;
-  return { adv: adv, altC90: altC90, autoInfo: autoInfo, autoIdx: autoIdx, curSucc: succ, max90: X.st.budget > 0 ? maxBud(m) : 0 };
+  return { adv: adv, altC90: altC90, autoInfo: autoInfo, autoIdx: autoIdx, curSucc: succ, topSucc: autoInfo && X.st.opbouw ? Math.max(succ, autoInfo.top) : succ, max90: X.st.budget > 0 ? maxBud(m) : 0 };
 }
 
 if (typeof module !== 'undefined') module.exports = runModel;

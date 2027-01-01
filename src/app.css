@@ -3450,3 +3450,4 @@ html.tv-swap body > *:not(.app-bg) { visibility: hidden !important; }
 .tvk-card .tvk-inst.shp svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 .rel-bug { margin: 2px 0 0; font-size: 14.5px; color: var(--muted); }
+.sp-h4 { margin: 16px 0 4px; font-weight: 600; font-size: 15px; line-height: 1.3; color: var(--ink2); } .gauge.tweetal .kr-c b { font-size: 20px; letter-spacing: -.02em; white-space: nowrap; }
