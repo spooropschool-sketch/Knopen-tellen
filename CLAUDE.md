@@ -40,8 +40,9 @@ Getest: de 105 rekentests, het geboortejaar en 16 plannen op het scherm in vijf 
 
 Bekend bij `tests/app_test.py`: "je vraag: staat als kop van de cockpit" gaat fout en de test stopt daarna bij de welkomst. Dat is in `main` precies zo: de test past niet meer bij de app.
 
-## Klaar, nog niet online (wacht op ok van de eigenaar)
-- Wordt je leeftijd hoger dan je stopleeftijd, dan schuift de app het stoppen door, maar bleef de oude kans staan: "je doel is gehaald" met "kans <1%". De app rekent nu opnieuw (`stopSync()`). Zit ook in Mint.
+## Online gezet op 1 januari 2027, tweede ronde, met ok van de eigenaar
+Een reparatie, dus geen nieuw nummer en niets in "Wat is er nieuw". Zit ook in Mint. Terug naar de versie van daarvoor: `f414be8` op `main`.
+- Wordt je leeftijd hoger dan je stopleeftijd, dan schuift de app het stoppen door. De kans op je doel rekent nu mee (`stopSync()`). Eerst stond er "je doel is gehaald" met "kans <1%".
 
 ## Nog over te nemen in Mint
 Niets.
