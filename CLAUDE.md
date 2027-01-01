@@ -44,5 +44,8 @@ Bekend bij `tests/app_test.py`: "je vraag: staat als kop van de cockpit" gaat fo
 Een reparatie, dus geen nieuw nummer en niets in "Wat is er nieuw". Zit ook in Mint. Terug naar de versie van daarvoor: `f414be8` op `main`.
 - Wordt je leeftijd hoger dan je stopleeftijd, dan schuift de app het stoppen door. De kans op je doel rekent nu mee (`stopSync()`). Eerst stond er "je doel is gehaald" met "kans <1%".
 
+## Klaar, nog niet online (wacht op ok van de eigenaar)
+- Bij de vormen van beleggen stond "rekenkeuze: hoogste kans" bij de mix waar de app mee rekent. Sinds de vaste uitkomst van 1 januari is dat de mix met het hoogste vaste bedrag, dus stond er bij een andere mix soms een hogere kans. Nu staat er "hier rekent de app mee" en legt het i'tje uit waarom (`pf.autoOp`). Alleen tekst, geen bedrag verandert. Zit ook in Mint. Getest: 105 rekentests en het scherm in vijf talen. Bij online zetten: `V` in `sw.js` naar `buttons-v48`.
+
 ## Nog over te nemen in Mint
 Niets.

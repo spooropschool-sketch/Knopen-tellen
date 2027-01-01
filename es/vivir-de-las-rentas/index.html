@@ -515,7 +515,7 @@
 </div>
 
 <script src="/model.js?v=a6c79cc7" data-model></script>
-<script src="/i18n/es.js?v=db815cbe"></script>
+<script src="/i18n/es.js?v=ab94ebb9"></script>
 <script>
 (function () {
   /* ================= landen, talen en gegevens ================= */
@@ -2218,7 +2218,7 @@
       ch.innerHTML = t1('curve.h' + cd, { a: 65, b: 85, x: pct(1 - Math.pow(1 - cd / 100, 20), 0) }) + (cd > 0 ? (two() ? ' ' + t1('curve.two') : '') + ' ' + t1('curve.note') : '');
     }
     var pst = portStat(effIdx()), pfh = $('pf-hint');
-    if (pfh) pfh.textContent = (autoInfo ? t1('pf.autoHint', { pf: pst.n, p: kans(autoInfo.succ) }) + ' ' : pst.n + ': ') + t1('pf.mixHint', { a: Math.round(pst.w[0] * 100), b: Math.round(pst.w[1] * 100), c: Math.round(pst.w[2] * 100), r: pct(pst.mu, 1), s: pct(pst.sd, 0) });
+    if (pfh) pfh.textContent = (autoInfo ? t1(state.opbouw ? 'pf.autoOp' : 'pf.autoHint', { pf: pst.n, p: kans(autoInfo.succ) }) + ' ' : pst.n + ': ') + t1('pf.mixHint', { a: Math.round(pst.w[0] * 100), b: Math.round(pst.w[1] * 100), c: Math.round(pst.w[2] * 100), r: pct(pst.mu, 1), s: pct(pst.sd, 0) });
     var bh = $('b3-hint');
     if (bh) { var h = function (v) { return eur(two() ? v : v / 2); }; bh.textContent = t1('b3.h' + state.box3, { a: h(118714), b: h(61692), c: h(78825), who: t1(two() ? 'b3.both' : 'b3.you') }); }
     var th = $('tax-hint'); if (th) th.innerHTML = t1('taxNote.' + prefs.country) + (prefs.country !== 'NL' && prefs.country !== 'XX' ? '<span class="tax-est">' + esc(t1('tax.est', { forCountry: G.inCountry.replace(/^in /, prefs.lang === 'nl' ? 'voor ' : 'for ').replace(/^en /, 'para ') })) + '</span>' : '');   /* versie 28: het tarief per land is onze inschatting */
